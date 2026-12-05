@@ -1,0 +1,1338 @@
+{
+  "generatedAt": "2026-11-29",
+  "note": "Fictional listings. Rules-only extraction. Built from main after merging the Deal Scout branch.",
+  "personas": [
+    {
+      "id": "jess",
+      "name": "Jess Morgan",
+      "segment": "First-time buyer (core P2)",
+      "scout": {
+        "funnel": {
+          "scanned": 238,
+          "unique": 211,
+          "duplicatesMerged": 27,
+          "matched": 18,
+          "onMarket": 14,
+          "offMarket": 4,
+          "topExclusions": [
+            {
+              "reason": "Location outside search",
+              "count": 136
+            },
+            {
+              "reason": "Price above range",
+              "count": 29
+            },
+            {
+              "reason": "Excluded industry",
+              "count": 13
+            },
+            {
+              "reason": "Cash flow (SDE) too low",
+              "count": 4
+            }
+          ]
+        },
+        "top": [
+          {
+            "title": "Residential Cleaning Company — 300 Recurring Clients",
+            "where": "Atlanta, GA",
+            "source": "BizQuest",
+            "market": "on",
+            "score": 78,
+            "verdict": "pursue",
+            "fit": 90,
+            "price": 520000,
+            "sde": 205000,
+            "estimated": false,
+            "dscr": 1.47,
+            "cashToClose": 59360,
+            "financeability": "SBA-financeable at asking (1.47x); works up to ~$620k",
+            "reasons": [
+              "+ Debt coverage 1.47x clears the SBA minimum",
+              "+ New: listed 5d ago",
+              "+ Seller financing offered",
+              "+ Recurring revenue"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Established Specialty Retail Store — Athens",
+            "where": "Athens, GA",
+            "source": "BizBuySell",
+            "market": "on",
+            "score": 78,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 580000,
+            "sde": 265000,
+            "estimated": false,
+            "dscr": 1.89,
+            "cashToClose": 68340,
+            "financeability": "SBA-financeable at asking (1.89x); works up to ~$915k",
+            "reasons": [
+              "+ Debt coverage 1.89x: plenty of room above the SBA 1.25x minimum",
+              "+ Seller financing offered",
+              "- Retail and restaurants have thin margins and high failure rates for first-time owners",
+              "- Listed at different prices on different sites ($580k–$585k)"
+            ],
+            "alsoOn": [
+              "DealStream"
+            ]
+          },
+          {
+            "title": "Landscaping Company — Residential Maintenance",
+            "where": "Naples, FL",
+            "source": "SMB Deal Hunter newsletter",
+            "market": "on",
+            "score": 78,
+            "verdict": "pursue",
+            "fit": 90,
+            "price": 740000,
+            "sde": 240000,
+            "estimated": false,
+            "dscr": 1.37,
+            "cashToClose": 81720,
+            "financeability": "Financeable but tight at asking (1.37x); works up to ~$810k",
+            "reasons": [
+              "+ Debt coverage 1.37x clears the SBA minimum",
+              "+ Seller financing offered",
+              "+ Recurring revenue"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Pest Control Company — Residential, Owner-Operated",
+            "where": "Orlando, FL",
+            "source": "SMB Deal Hunter newsletter",
+            "market": "on",
+            "score": 76,
+            "verdict": "pursue",
+            "fit": 90,
+            "price": 850000,
+            "sde": 265000,
+            "estimated": false,
+            "dscr": 1.42,
+            "cashToClose": 91150,
+            "financeability": "SBA-financeable at asking (1.42x); works up to ~$965k",
+            "reasons": [
+              "+ Debt coverage 1.42x clears the SBA minimum",
+              "+ New: listed 7d ago",
+              "+ Seller financing offered",
+              "+ Recurring revenue",
+              "- A certified pest-control operator must hold the licence after the sale"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Hardware Store — Gainesville",
+            "where": "Gainesville, FL",
+            "source": "Broker emails",
+            "market": "on",
+            "score": 75,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 420000,
+            "sde": 220000,
+            "estimated": false,
+            "dscr": 1.71,
+            "cashToClose": 55960,
+            "financeability": "SBA-financeable at asking (1.71x); works up to ~$620k",
+            "reasons": [
+              "+ Debt coverage 1.71x: plenty of room above the SBA 1.25x minimum",
+              "- Retail and restaurants have thin margins and high failure rates for first-time owners",
+              "- Listed at different prices on different sites ($420k–$425k)"
+            ],
+            "alsoOn": [
+              "BizBuySell"
+            ]
+          }
+        ],
+        "nextBestAction": {
+          "stageKey": "contact",
+          "draftId": "broker_intro",
+          "title": "Send the broker intro today",
+          "why": "Brokers answer funded, prepared buyers first, and good listings go under LOI within weeks. The intro asks for the NDA and CIM."
+        },
+        "firstDraft": "Subject: Residential Cleaning Company — 300 Recurring Clients (ref SAMPLE-S10): NDA and CIM request\n\nHi,\n\nI came across your listing for Residential Cleaning Company — 300 Recurring Clients on BizQuest and would love to learn more. I'm actively looking to buy a business in FL, GA, and this one fits what I'm looking for.\n\nA bit about me:\n• $110k available for the down payment and closing costs\n• Planning SBA 7(a) financing\n• [One line about your background]\n\nPlease send over the NDA. Once it's signed, I'd appreciate the CIM and the latest financial summary.\n\nDo you have 20 minutes this week for a quick call?\n\nThanks so much,\nJess\n[Phone]",
+        "lenderDraft": "Subject: SBA 7(a) pre-check: Cleaning / Janitorial acquisition, $520k\n\nHi,\n\nI'm evaluating the acquisition below and would value a quick read on SBA 7(a) financing before I submit an LOI.\n\n• Business: Residential Cleaning Company — 300 Recurring Clients, Atlanta, GA, established 2015\n• Asking price: $520,000\n• Revenue: $1,150,000 · SDE: $205,000 (from the listing; tax returns to follow)\n• Buyer cash available: $110k · seller financing offered\n• My math: debt coverage 1.47x after a $80k owner salary, with $52k seller note and SBA loan ~$493k\n\nDoes this look financeable, and what would you need from me to issue a pre-qualification letter?\n\nThanks so much,\nJess"
+      }
+    },
+    {
+      "id": "mark",
+      "name": "Mark Delgado",
+      "segment": "Experienced acquirer (core P1)",
+      "scout": {
+        "funnel": {
+          "scanned": 238,
+          "unique": 211,
+          "duplicatesMerged": 27,
+          "matched": 16,
+          "onMarket": 11,
+          "offMarket": 5,
+          "topExclusions": [
+            {
+              "reason": "Industry not in search",
+              "count": 134
+            },
+            {
+              "reason": "Location outside search",
+              "count": 40
+            },
+            {
+              "reason": "Price below range",
+              "count": 13
+            },
+            {
+              "reason": "Owner role doesn't fit",
+              "count": 3
+            }
+          ]
+        },
+        "top": [
+          {
+            "title": "Residential HVAC Service Co. — 1,100 Maintenance Agreements",
+            "where": "San Antonio, TX",
+            "source": "BizBuySell",
+            "market": "on",
+            "score": 93,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 3400000,
+            "sde": 1050000,
+            "estimated": false,
+            "dscr": 1.71,
+            "cashToClose": 374700,
+            "financeability": "SBA-financeable at asking (1.71x); works up to ~$4.75M",
+            "reasons": [
+              "+ Debt coverage 1.71x: plenty of room above the SBA 1.25x minimum",
+              "+ Priced below the usual 3.5x–4.8x for HVAC / Plumbing / Electrical",
+              "+ New: listed 3d ago",
+              "+ Seller financing offered",
+              "+ Recurring revenue"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Commercial HVAC Maintenance Contractor",
+            "where": "Houston, TX",
+            "source": "Broker emails",
+            "market": "on",
+            "score": 85,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 2350000,
+            "sde": 720000,
+            "estimated": false,
+            "dscr": 1.57,
+            "cashToClose": 262550,
+            "financeability": "SBA-financeable at asking (1.57x); works up to ~$3M",
+            "reasons": [
+              "+ Debt coverage 1.57x clears the SBA minimum",
+              "+ Added 1d ago (Broker emails)",
+              "+ Seller financing offered",
+              "+ Recurring revenue",
+              "- Listed at different prices on different sites ($2.35M–$2.38M)"
+            ],
+            "alsoOn": [
+              "Marketplace saved-search alerts"
+            ]
+          },
+          {
+            "title": "Commercial Pest Control Route — Houston Metro",
+            "where": "Houston, TX",
+            "source": "Broker emails",
+            "market": "on",
+            "score": 85,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 2150000,
+            "sde": 640000,
+            "estimated": false,
+            "dscr": 1.53,
+            "cashToClose": 232950,
+            "financeability": "SBA-financeable at asking (1.53x); works up to ~$2.65M",
+            "reasons": [
+              "+ Debt coverage 1.53x clears the SBA minimum",
+              "+ New: listed 6d ago",
+              "+ Seller financing offered",
+              "+ Recurring revenue"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Turnkey Commercial Landscape Maintenance — Little Rock",
+            "where": "Little Rock, AR",
+            "source": "BusinessesForSale.com",
+            "market": "on",
+            "score": 85,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 3450000,
+            "sde": 1235000,
+            "estimated": false,
+            "dscr": 2.03,
+            "cashToClose": 380350,
+            "financeability": "SBA-financeable at asking (2.03x); the $5M SBA loan cap limits the price to ~$5.64M",
+            "reasons": [
+              "+ Debt coverage 2.03x: plenty of room above the SBA 1.25x minimum",
+              "+ Priced below the usual 3x–4.2x for Landscaping / Lawn care",
+              "- On the market 62 days: ask why it hasn't sold",
+              "+ Seller financing offered"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Commercial Landscaping & Grounds Maintenance",
+            "where": "Austin, TX",
+            "source": "BizQuest",
+            "market": "on",
+            "score": 83,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 2600000,
+            "sde": 760000,
+            "estimated": false,
+            "dscr": 1.53,
+            "cashToClose": 287300,
+            "financeability": "SBA-financeable at asking (1.53x); works up to ~$3.23M",
+            "reasons": [
+              "+ Debt coverage 1.53x clears the SBA minimum",
+              "+ New: listed 2d ago",
+              "+ Seller financing offered",
+              "+ Recurring revenue"
+            ],
+            "alsoOn": []
+          }
+        ],
+        "nextBestAction": {
+          "stageKey": "contact",
+          "draftId": "broker_intro",
+          "title": "Send the broker intro today",
+          "why": "Brokers answer funded, prepared buyers first, and good listings go under LOI within weeks. The intro asks for the NDA and CIM."
+        },
+        "firstDraft": "Subject: Residential HVAC Service Co. — 1,100 Maintenance Agreements (ref SAMPLE-S01): NDA and CIM request\n\nHi,\n\nI came across your listing for Residential HVAC Service Co. — 1,100 Maintenance Agreements on BizBuySell and would love to learn more. I'm actively looking to buy an HVAC, pest control or B2B services business in TX, OK, LA, AR, and this one fits what I'm looking for.\n\nA bit about me:\n• $650k available for the down payment and closing costs\n• Planning SBA 7(a) financing\n• [One line about your background]\n\nPlease send over the NDA. Once it's signed, I'd appreciate the CIM and the latest financial summary.\n\nDo you have 20 minutes this week for a quick call?\n\nThanks so much,\nMark\n[Phone]",
+        "lenderDraft": "Subject: SBA 7(a) pre-check: HVAC / Plumbing / Electrical acquisition, $3.4M\n\nHi,\n\nI'm evaluating the acquisition below and would value a quick read on SBA 7(a) financing before I submit an LOI.\n\n• Business: Residential HVAC Service Co. — 1,100 Maintenance Agreements, San Antonio, TX, established 2004\n• Asking price: $3,400,000\n• Revenue: $4,900,000 · SDE: $1,050,000 (from the listing; tax returns to follow)\n• Buyer cash available: $650k · seller financing offered\n• My math: debt coverage 1.71x after a $130k owner salary, with $340k seller note and SBA loan ~$3.1M\n\nDoes this look financeable, and what would you need from me to issue a pre-qualification letter?\n\nThanks so much,\nMark"
+      }
+    },
+    {
+      "id": "priya",
+      "name": "Priya Raman",
+      "segment": "Self-funded searcher (MBA)",
+      "scout": {
+        "funnel": {
+          "scanned": 238,
+          "unique": 211,
+          "duplicatesMerged": 27,
+          "matched": 14,
+          "onMarket": 7,
+          "offMarket": 7,
+          "topExclusions": [
+            {
+              "reason": "Industry not in search",
+              "count": 176
+            },
+            {
+              "reason": "Price below range",
+              "count": 18
+            },
+            {
+              "reason": "Cash flow (SDE) too low",
+              "count": 2
+            },
+            {
+              "reason": "Underwriting says pass",
+              "count": 1
+            }
+          ]
+        },
+        "top": [
+          {
+            "title": "Long-Standing Managed IT Services Provider — Jacksonville",
+            "where": "Jacksonville, FL",
+            "source": "BizQuest",
+            "market": "on",
+            "score": 87,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 4330000,
+            "sde": 1400000,
+            "estimated": false,
+            "dscr": 1.85,
+            "cashToClose": 470990,
+            "financeability": "SBA-financeable at asking (1.85x); the $5M SBA loan cap limits the price to ~$5.64M",
+            "reasons": [
+              "+ Debt coverage 1.85x: plenty of room above the SBA 1.25x minimum",
+              "+ New: listed 3d ago",
+              "+ Seller financing offered",
+              "+ Recurring revenue"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Managed IT Services Provider (MSP) — 60 SMB Clients",
+            "where": "Dallas, TX",
+            "source": "Local business brokers",
+            "market": "on",
+            "score": 83,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 4200000,
+            "sde": 1120000,
+            "estimated": false,
+            "dscr": 1.5,
+            "cashToClose": 451600,
+            "financeability": "SBA-financeable at asking (1.50x); works up to ~$5.08M",
+            "reasons": [
+              "+ Debt coverage 1.50x clears the SBA minimum",
+              "+ Seller financing offered",
+              "+ Recurring revenue"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Fire & Life Safety Inspection Company",
+            "where": "Dallas, TX",
+            "source": "Broker emails",
+            "market": "on",
+            "score": 82,
+            "verdict": "pursue",
+            "fit": 94,
+            "price": 2900000,
+            "sde": 810000,
+            "estimated": false,
+            "dscr": 1.46,
+            "cashToClose": 314700,
+            "financeability": "SBA-financeable at asking (1.46x); works up to ~$3.42M",
+            "reasons": [
+              "+ Debt coverage 1.46x clears the SBA minimum",
+              "+ Added 1d ago (Broker emails)",
+              "+ Seller financing offered",
+              "+ Recurring revenue"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Owner-Retiring Digital Marketing Agency — Baton Rouge",
+            "where": "Baton Rouge, LA",
+            "source": "BizBuySell",
+            "market": "on",
+            "score": 82,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 4240000,
+            "sde": 1400000,
+            "estimated": false,
+            "dscr": 1.89,
+            "cashToClose": 461720,
+            "financeability": "SBA-financeable at asking (1.89x); the $5M SBA loan cap limits the price to ~$5.64M",
+            "reasons": [
+              "+ Debt coverage 1.89x: plenty of room above the SBA 1.25x minimum",
+              "+ Seller financing offered",
+              "+ Recurring revenue"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Fire & Life Safety Inspection Company",
+            "where": "Oklahoma City, OK",
+            "source": "BizBuySell",
+            "market": "on",
+            "score": 81,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 2900000,
+            "sde": 780000,
+            "estimated": false,
+            "dscr": 1.41,
+            "cashToClose": 312200,
+            "financeability": "SBA-financeable at asking (1.41x); works up to ~$3.29M",
+            "reasons": [
+              "+ Debt coverage 1.41x clears the SBA minimum",
+              "+ Seller financing offered",
+              "+ Recurring revenue"
+            ],
+            "alsoOn": []
+          }
+        ],
+        "nextBestAction": {
+          "stageKey": "contact",
+          "draftId": "broker_intro",
+          "title": "Send the broker intro today",
+          "why": "Brokers answer funded, prepared buyers first, and good listings go under LOI within weeks. The intro asks for the NDA and CIM."
+        },
+        "firstDraft": "Subject: Long-Standing Managed IT Services Provider — Jacksonville (ref BIZ-663039): NDA and CIM request\n\nHi,\n\nI came across your listing for Long-Standing Managed IT Services Provider — Jacksonville on BizQuest and would love to learn more. I'm actively looking to buy a B2B services, insurance agency or accounting business in the US, and this one fits what I'm looking for.\n\nA bit about me:\n• $540k available for the down payment and closing costs\n• Planning SBA 7(a) financing\n• [One line about your background]\n\nPlease send over the NDA. Once it's signed, I'd appreciate the CIM and the latest financial summary.\n\nDo you have 20 minutes this week for a quick call?\n\nThanks so much,\nPriya\n[Phone]",
+        "lenderDraft": "Subject: SBA 7(a) pre-check: B2B services acquisition, $4.33M\n\nHi,\n\nI'm evaluating the acquisition below and would value a quick read on SBA 7(a) financing before I submit an LOI.\n\n• Business: Long-Standing Managed IT Services Provider — Jacksonville, Jacksonville, FL, established 1989\n• Asking price: $4,330,000\n• Revenue: $7,860,000 · SDE: $1,400,000 (from the listing; tax returns to follow)\n• Buyer cash available: $540k · seller financing offered\n• My math: debt coverage 1.85x after a $150k owner salary, with $433k seller note and SBA loan ~$3.89M\n\nDoes this look financeable, and what would you need from me to issue a pre-qualification letter?\n\nThanks so much,\nPriya"
+      }
+    },
+    {
+      "id": "dave",
+      "name": "Dave Kowalski",
+      "segment": "Career-change executive",
+      "scout": {
+        "funnel": {
+          "scanned": 238,
+          "unique": 211,
+          "duplicatesMerged": 27,
+          "matched": 2,
+          "onMarket": 1,
+          "offMarket": 1,
+          "topExclusions": [
+            {
+              "reason": "Industry not in search",
+              "count": 178
+            },
+            {
+              "reason": "Location outside search",
+              "count": 31
+            }
+          ]
+        },
+        "top": [
+          {
+            "title": "Precision CNC Machine Shop — Indianapolis",
+            "where": "Indianapolis, IN",
+            "source": "BizBuySell",
+            "market": "on",
+            "score": 73,
+            "verdict": "pursue",
+            "fit": 90,
+            "price": 2180000,
+            "sde": 640000,
+            "estimated": false,
+            "dscr": 1.4,
+            "cashToClose": 243740,
+            "financeability": "SBA-financeable at asking (1.40x); works up to ~$2.46M",
+            "reasons": [
+              "+ Debt coverage 1.40x clears the SBA minimum",
+              "- On the market 62 days: ask why it hasn't sold",
+              "+ Seller financing offered",
+              "+ Recurring revenue",
+              "- Listed at different prices on different sites ($2.15M–$2.18M)"
+            ],
+            "alsoOn": [
+              "DealStream"
+            ]
+          },
+          {
+            "title": "Southern Precision CNC Machine Shop — Columbus",
+            "where": "Columbus, OH",
+            "source": "Trade-association member lists",
+            "market": "off",
+            "score": 52,
+            "verdict": "dig_deeper",
+            "fit": 85,
+            "price": 1450000,
+            "sde": 460000,
+            "estimated": true,
+            "dscr": 1.33,
+            "cashToClose": 162350,
+            "financeability": "Financeable but tight at the estimated value (1.33x); works up to ~$1.55M",
+            "reasons": [
+              "- Debt coverage 1.33x: just above the SBA minimum",
+              "+ Off-market: few or no competing buyers",
+              "+ Association member since 1990",
+              "- Numbers are estimates until the owner shares financials"
+            ],
+            "alsoOn": []
+          }
+        ],
+        "nextBestAction": {
+          "stageKey": "contact",
+          "draftId": "broker_intro",
+          "title": "Send the broker intro today",
+          "why": "Brokers answer funded, prepared buyers first, and good listings go under LOI within weeks. The intro asks for the NDA and CIM."
+        },
+        "firstDraft": "Subject: Precision CNC Machine Shop — Indianapolis (ref BIZ-628885): NDA and CIM request\n\nHi,\n\nI came across your listing for Precision CNC Machine Shop — Indianapolis on BizBuySell and would love to learn more. I'm actively looking to buy a manufacturing, wholesale or B2B services business in OH, PA, MI, IN, and this one fits what I'm looking for.\n\nA bit about me:\n• $450k available for the down payment and closing costs\n• Planning SBA 7(a) financing\n• [One line about your background]\n\nPlease send over the NDA. Once it's signed, I'd appreciate the CIM and the latest financial summary.\n\nDo you have 20 minutes this week for a quick call?\n\nThanks so much,\nDave\n[Phone]",
+        "lenderDraft": "Subject: SBA 7(a) pre-check: Manufacturing acquisition, $2.18M\n\nHi,\n\nI'm evaluating the acquisition below and would value a quick read on SBA 7(a) financing before I submit an LOI.\n\n• Business: Precision CNC Machine Shop — Indianapolis, Indianapolis, IN, established 2020\n• Asking price: $2,180,000\n• Revenue: $3,840,000 · SDE: $640,000 (from the listing; tax returns to follow)\n• Buyer cash available: $450k · seller financing offered\n• My math: debt coverage 1.40x after a $150k owner salary, with $218k seller note and SBA loan ~$2.02M\n\nDoes this look financeable, and what would you need from me to issue a pre-qualification letter?\n\nThanks so much,\nDave"
+      }
+    },
+    {
+      "id": "sam",
+      "name": "Sam Ortiz",
+      "segment": "Aspiring buyer, under-capitalized",
+      "scout": {
+        "funnel": {
+          "scanned": 238,
+          "unique": 211,
+          "duplicatesMerged": 27,
+          "matched": 0,
+          "onMarket": 0,
+          "offMarket": 0,
+          "topExclusions": [
+            {
+              "reason": "Industry not in search",
+              "count": 196
+            },
+            {
+              "reason": "Location outside search",
+              "count": 13
+            },
+            {
+              "reason": "Price above range",
+              "count": 1
+            },
+            {
+              "reason": "Underwriting says pass",
+              "count": 1
+            }
+          ]
+        },
+        "top": [],
+        "nextBestAction": null,
+        "firstDraft": null,
+        "lenderDraft": null
+      }
+    },
+    {
+      "id": "maria",
+      "name": "Maria Chen",
+      "segment": "Strategic add-on buyer (owner-operator)",
+      "scout": {
+        "funnel": {
+          "scanned": 238,
+          "unique": 211,
+          "duplicatesMerged": 27,
+          "matched": 0,
+          "onMarket": 0,
+          "offMarket": 0,
+          "topExclusions": [
+            {
+              "reason": "Industry not in search",
+              "count": 196
+            },
+            {
+              "reason": "Location outside search",
+              "count": 14
+            },
+            {
+              "reason": "Price above range",
+              "count": 1
+            }
+          ]
+        },
+        "top": [],
+        "nextBestAction": null,
+        "firstDraft": null,
+        "lenderDraft": null
+      }
+    },
+    {
+      "id": "tanya",
+      "name": "Tanya Brooks",
+      "segment": "SBA loan officer (channel)",
+      "scout": {
+        "funnel": {
+          "scanned": 238,
+          "unique": 211,
+          "duplicatesMerged": 27,
+          "matched": 143,
+          "onMarket": 101,
+          "offMarket": 42,
+          "topExclusions": [
+            {
+              "reason": "Underwriting says pass",
+              "count": 33
+            },
+            {
+              "reason": "Customer concentration too high",
+              "count": 18
+            },
+            {
+              "reason": "Cash flow (SDE) too low",
+              "count": 12
+            },
+            {
+              "reason": "Price above range",
+              "count": 3
+            }
+          ]
+        },
+        "top": [
+          {
+            "title": "Established Scheduling Software for Clinics",
+            "where": ", remote",
+            "source": "Acquire.com",
+            "market": "on",
+            "score": 91,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 1830000,
+            "sde": 570000,
+            "estimated": false,
+            "dscr": 1.68,
+            "cashToClose": 199390,
+            "financeability": "SBA-financeable at asking (1.68x); works up to ~$2.5M",
+            "reasons": [
+              "+ Debt coverage 1.68x: plenty of room above the SBA 1.25x minimum",
+              "+ Priced below the usual 3.4x–6.4x for SaaS / Digital services",
+              "+ Seller financing offered",
+              "+ Recurring revenue"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Established Medical Facility Cleaning Contractor — Orlando",
+            "where": "Orlando, FL",
+            "source": "Broker emails",
+            "market": "on",
+            "score": 89,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 1570000,
+            "sde": 665000,
+            "estimated": false,
+            "dscr": 2.15,
+            "cashToClose": 186210,
+            "financeability": "SBA-financeable at asking (2.15x); works up to ~$2.88M",
+            "reasons": [
+              "+ Debt coverage 2.15x: plenty of room above the SBA 1.25x minimum",
+              "+ Seller financing offered",
+              "+ Recurring revenue"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Residential HVAC Service Co. — 1,100 Maintenance Agreements",
+            "where": "San Antonio, TX",
+            "source": "BizBuySell",
+            "market": "on",
+            "score": 88,
+            "verdict": "pursue",
+            "fit": 90,
+            "price": 3400000,
+            "sde": 1050000,
+            "estimated": false,
+            "dscr": 1.79,
+            "cashToClose": 374700,
+            "financeability": "SBA-financeable at asking (1.79x); works up to ~$4.96M",
+            "reasons": [
+              "+ Debt coverage 1.79x: plenty of room above the SBA 1.25x minimum",
+              "+ Priced below the usual 3.5x–4.8x for HVAC / Plumbing / Electrical",
+              "+ New: listed 3d ago",
+              "+ Seller financing offered",
+              "+ Recurring revenue"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Hardware Store — Greensboro",
+            "where": "Greensboro, NC",
+            "source": "Local business brokers",
+            "market": "on",
+            "score": 88,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 1170000,
+            "sde": 440000,
+            "estimated": false,
+            "dscr": 1.7,
+            "cashToClose": 143410,
+            "financeability": "SBA-financeable at asking (1.70x); works up to ~$1.67M",
+            "reasons": [
+              "+ Debt coverage 1.70x: plenty of room above the SBA 1.25x minimum",
+              "+ New: listed 7d ago",
+              "+ Seller financing offered"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Owner-Retiring Senior Care Franchise Resale — Indianapolis",
+            "where": "Indianapolis, IN",
+            "source": "Local business brokers",
+            "market": "on",
+            "score": 88,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 1500000,
+            "sde": 570000,
+            "estimated": false,
+            "dscr": 1.9,
+            "cashToClose": 172900,
+            "financeability": "SBA-financeable at asking (1.90x); works up to ~$2.38M",
+            "reasons": [
+              "+ Debt coverage 1.90x: plenty of room above the SBA 1.25x minimum",
+              "+ Priced below the usual 2.9x–4.6x for Home health / Senior care",
+              "+ Recurring revenue"
+            ],
+            "alsoOn": []
+          }
+        ],
+        "nextBestAction": {
+          "stageKey": "contact",
+          "draftId": "broker_intro",
+          "title": "Send the broker intro today",
+          "why": "Brokers answer funded, prepared buyers first, and good listings go under LOI within weeks. The intro asks for the NDA and CIM."
+        },
+        "firstDraft": "Subject: Established Scheduling Software for Clinics (ref ACQ-187543): NDA and CIM request\n\nHi,\n\nI came across your listing for Established Scheduling Software for Clinics on Acquire.com and would love to learn more. I'm actively looking to buy a business in the US, and this one fits what I'm looking for.\n\nA bit about me:\n• $200k available for the down payment and closing costs\n• Planning SBA 7(a) financing\n• [One line about your background]\n\nPlease send over the NDA. Once it's signed, I'd appreciate the CIM and the latest financial summary.\n\nDo you have 20 minutes this week for a quick call?\n\nThanks so much,\nTanya\n[Phone]",
+        "lenderDraft": "Subject: SBA 7(a) pre-check: SaaS / Digital services acquisition, $1.83M\n\nHi,\n\nI'm evaluating the acquisition below and would value a quick read on SBA 7(a) financing before I submit an LOI.\n\n• Business: Established Scheduling Software for Clinics, location not disclosed, established 1993\n• Asking price: $1,830,000\n• Revenue: $2,180,000 · SDE: $570,000 (from the listing; tax returns to follow)\n• Buyer cash available: $200k · seller financing offered\n• My math: debt coverage 1.68x after a $90k owner salary, with $183k seller note and SBA loan ~$1.65M\n\nDoes this look financeable, and what would you need from me to issue a pre-qualification letter?\n\nThanks so much,\nTanya"
+      }
+    },
+    {
+      "id": "rob",
+      "name": "Rob Harlan",
+      "segment": "Business broker (channel / gatekeeper)",
+      "scout": {
+        "funnel": {
+          "scanned": 238,
+          "unique": 211,
+          "duplicatesMerged": 27,
+          "matched": 35,
+          "onMarket": 29,
+          "offMarket": 6,
+          "topExclusions": [
+            {
+              "reason": "Location outside search",
+              "count": 157
+            },
+            {
+              "reason": "Price above range",
+              "count": 10
+            },
+            {
+              "reason": "Underwriting says pass",
+              "count": 9
+            }
+          ]
+        },
+        "top": [
+          {
+            "title": "Commercial HVAC Maintenance Contractor",
+            "where": "Houston, TX",
+            "source": "Broker emails",
+            "market": "on",
+            "score": 91,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 2350000,
+            "sde": 720000,
+            "estimated": false,
+            "dscr": 1.7,
+            "cashToClose": 262550,
+            "financeability": "SBA-financeable at asking (1.70x); works up to ~$3.27M",
+            "reasons": [
+              "+ Debt coverage 1.70x: plenty of room above the SBA 1.25x minimum",
+              "+ Added 1d ago (Broker emails)",
+              "+ Seller financing offered",
+              "+ Recurring revenue",
+              "- Listed at different prices on different sites ($2.35M–$2.38M)"
+            ],
+            "alsoOn": [
+              "Marketplace saved-search alerts"
+            ]
+          },
+          {
+            "title": "Commercial Pest Control Route — Houston Metro",
+            "where": "Houston, TX",
+            "source": "Broker emails",
+            "market": "on",
+            "score": 91,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 2150000,
+            "sde": 640000,
+            "estimated": false,
+            "dscr": 1.68,
+            "cashToClose": 232950,
+            "financeability": "SBA-financeable at asking (1.68x); works up to ~$2.92M",
+            "reasons": [
+              "+ Debt coverage 1.68x: plenty of room above the SBA 1.25x minimum",
+              "+ New: listed 6d ago",
+              "+ Seller financing offered",
+              "+ Recurring revenue"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Commercial Landscaping & Grounds Maintenance",
+            "where": "Austin, TX",
+            "source": "BizQuest",
+            "market": "on",
+            "score": 89,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 2600000,
+            "sde": 760000,
+            "estimated": false,
+            "dscr": 1.65,
+            "cashToClose": 287300,
+            "financeability": "SBA-financeable at asking (1.65x); works up to ~$3.5M",
+            "reasons": [
+              "+ Debt coverage 1.65x: plenty of room above the SBA 1.25x minimum",
+              "+ New: listed 2d ago",
+              "+ Seller financing offered",
+              "+ Recurring revenue"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Profitable Neighborhood Restaurant & Bar — Houston",
+            "where": "Houston, TX",
+            "source": "Broker emails",
+            "market": "on",
+            "score": 86,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 1360000,
+            "sde": 630000,
+            "estimated": false,
+            "dscr": 2.42,
+            "cashToClose": 158380,
+            "financeability": "SBA-financeable at asking (2.42x); works up to ~$2.8M",
+            "reasons": [
+              "+ Debt coverage 2.42x: plenty of room above the SBA 1.25x minimum",
+              "+ Seller financing offered"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Residential Cleaning Service — Dallas",
+            "where": "Dallas, TX",
+            "source": "SMB Deal Hunter newsletter",
+            "market": "on",
+            "score": 86,
+            "verdict": "dig_deeper",
+            "fit": 100,
+            "price": 1050000,
+            "sde": 495000,
+            "estimated": false,
+            "dscr": 2.29,
+            "cashToClose": 126150,
+            "financeability": "SBA-financeable at asking (2.29x); works up to ~$2.07M",
+            "reasons": [
+              "+ Debt coverage 2.29x: plenty of room above the SBA 1.25x minimum",
+              "+ Seller financing offered",
+              "+ Recurring revenue",
+              "- Revenue declining"
+            ],
+            "alsoOn": []
+          }
+        ],
+        "nextBestAction": {
+          "stageKey": "contact",
+          "draftId": "broker_intro",
+          "title": "Send the broker intro today",
+          "why": "Brokers answer funded, prepared buyers first, and good listings go under LOI within weeks. The intro asks for the NDA and CIM."
+        },
+        "firstDraft": "Subject: Commercial HVAC Maintenance Contractor (ref INBOX-s1-0): NDA and CIM request\n\nHi,\n\nI came across your listing for Commercial HVAC Maintenance Contractor on Broker emails and would love to learn more. I'm actively looking to buy a business in TX, and this one fits what I'm looking for.\n\nA bit about me:\n• $300k available for the down payment and closing costs\n• Planning SBA 7(a) financing\n• [One line about your background]\n\nPlease send over the NDA. Once it's signed, I'd appreciate the CIM and the latest financial summary.\n\nDo you have 20 minutes this week for a quick call?\n\nThanks so much,\nRob\n[Phone]",
+        "lenderDraft": "Subject: SBA 7(a) pre-check: HVAC / Plumbing / Electrical acquisition, $2.35M\n\nHi,\n\nI'm evaluating the acquisition below and would value a quick read on SBA 7(a) financing before I submit an LOI.\n\n• Business: Commercial HVAC Maintenance Contractor, Houston, TX, established 1998\n• Asking price: $2,350,000\n• Revenue: $4,100,000 · SDE: $720,000 (from the listing; tax returns to follow)\n• Buyer cash available: $300k · seller financing offered\n• My math: debt coverage 1.70x after a $80k owner salary, with $235k seller note and SBA loan ~$2.18M\n\nDoes this look financeable, and what would you need from me to issue a pre-qualification letter?\n\nThanks so much,\nRob"
+      }
+    },
+    {
+      "id": "kevin",
+      "name": "Kevin Walsh",
+      "segment": "Skeptic / DIY spreadsheet buyer",
+      "scout": {
+        "funnel": {
+          "scanned": 238,
+          "unique": 211,
+          "duplicatesMerged": 27,
+          "matched": 2,
+          "onMarket": 1,
+          "offMarket": 1,
+          "topExclusions": [
+            {
+              "reason": "Industry not in search",
+              "count": 153
+            },
+            {
+              "reason": "Location outside search",
+              "count": 54
+            },
+            {
+              "reason": "Price above range",
+              "count": 1
+            },
+            {
+              "reason": "Cash flow (SDE) too low",
+              "count": 1
+            }
+          ]
+        },
+        "top": [
+          {
+            "title": "Heritage Tree Care & Landscaping Company — Denver",
+            "where": "Denver, CO",
+            "source": "Referral partners (CPAs, attorneys, lenders, wealth managers)",
+            "market": "off",
+            "score": 74,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 850000,
+            "sde": 330000,
+            "estimated": true,
+            "dscr": 1.66,
+            "cashToClose": 96550,
+            "financeability": "SBA-financeable at the estimated value (1.66x); works up to ~$1.16M",
+            "reasons": [
+              "+ Debt coverage 1.66x: plenty of room above the SBA 1.25x minimum",
+              "+ Recurring revenue",
+              "+ Off-market: few or no competing buyers",
+              "+ Introduced by a CPA referral partner: owner plans to retire within ~2 years",
+              "+ No succession plan or second-generation owner visible",
+              "- Numbers are estimates until the owner shares financials"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Managed IT Services Provider — Denver",
+            "where": "Denver, CO",
+            "source": "DealStream",
+            "market": "on",
+            "score": 54,
+            "verdict": "dig_deeper",
+            "fit": 80,
+            "price": 840000,
+            "sde": 260000,
+            "estimated": false,
+            "dscr": 1.22,
+            "cashToClose": 91320,
+            "financeability": "Not SBA-financeable at $840k; works up to ~$820k",
+            "reasons": [
+              "- Debt coverage 1.22x is under the SBA 1.25x minimum at this price",
+              "- On the market 68 days: ask why it hasn't sold",
+              "+ Seller financing offered",
+              "+ Recurring revenue",
+              "- Below SBA minimum coverage"
+            ],
+            "alsoOn": []
+          }
+        ],
+        "nextBestAction": {
+          "stageKey": "approach",
+          "draftId": "owner_letter",
+          "title": "Mail the owner letter",
+          "why": "Owners who aren't selling read letters; cold emails get deleted. These numbers are estimates, so the goal is a conversation, not an offer."
+        },
+        "firstDraft": "Subject: A question about the future of Heritage Tree Care & Landscaping Company\n\nDear Owner,\n\nMy name is Kevin. I'm looking to buy one well-run landscaping / lawn care business in the Denver, CO area and run it for the long term. You've built something that has served customers since 1995, and that is exactly what I'm looking for.\n\nI'm not a broker and I'm not looking to flip the company. I'd keep the name, the team and the way you treat customers. If you ever think about retirement or stepping back, a sale can be structured around you: a gradual handover, staying on as an adviser, or carrying part of the price as a note.\n\nIf that's of any interest, now or in a few years, I'd value a confidential 20-minute conversation. No obligation, and nothing leaves the two of us.\n\nSincerely,\nKevin\n[Phone] · [Email]\n[Your mailing address]",
+        "lenderDraft": null
+      }
+    },
+    {
+      "id": "andrei",
+      "name": "Andrei Petrov",
+      "segment": "Immigrant investor (green-card holder)",
+      "scout": {
+        "funnel": {
+          "scanned": 238,
+          "unique": 211,
+          "duplicatesMerged": 27,
+          "matched": 0,
+          "onMarket": 0,
+          "offMarket": 0,
+          "topExclusions": [
+            {
+              "reason": "Industry not in search",
+              "count": 196
+            },
+            {
+              "reason": "Location outside search",
+              "count": 15
+            }
+          ]
+        },
+        "top": [],
+        "nextBestAction": null,
+        "firstDraft": null,
+        "lenderDraft": null
+      }
+    },
+    {
+      "id": "coach",
+      "name": "Renee Coleman",
+      "segment": "Buyer coach / advisory program (Advisor tier target)",
+      "clientShortlists": [
+        {
+          "client": "jess",
+          "matched": 18,
+          "top3": [
+            {
+              "title": "Residential Cleaning Company — 300 Recurring Clients",
+              "where": "Atlanta, GA",
+              "source": "BizQuest",
+              "market": "on",
+              "score": 78,
+              "verdict": "pursue",
+              "fit": 90,
+              "price": 520000,
+              "sde": 205000,
+              "estimated": false,
+              "dscr": 1.47,
+              "cashToClose": 59360,
+              "financeability": "SBA-financeable at asking (1.47x); works up to ~$620k",
+              "reasons": [
+                "+ Debt coverage 1.47x clears the SBA minimum",
+                "+ New: listed 5d ago",
+                "+ Seller financing offered",
+                "+ Recurring revenue"
+              ],
+              "alsoOn": []
+            },
+            {
+              "title": "Established Specialty Retail Store — Athens",
+              "where": "Athens, GA",
+              "source": "BizBuySell",
+              "market": "on",
+              "score": 78,
+              "verdict": "pursue",
+              "fit": 100,
+              "price": 580000,
+              "sde": 265000,
+              "estimated": false,
+              "dscr": 1.89,
+              "cashToClose": 68340,
+              "financeability": "SBA-financeable at asking (1.89x); works up to ~$915k",
+              "reasons": [
+                "+ Debt coverage 1.89x: plenty of room above the SBA 1.25x minimum",
+                "+ Seller financing offered",
+                "- Retail and restaurants have thin margins and high failure rates for first-time owners",
+                "- Listed at different prices on different sites ($580k–$585k)"
+              ],
+              "alsoOn": [
+                "DealStream"
+              ]
+            },
+            {
+              "title": "Landscaping Company — Residential Maintenance",
+              "where": "Naples, FL",
+              "source": "SMB Deal Hunter newsletter",
+              "market": "on",
+              "score": 78,
+              "verdict": "pursue",
+              "fit": 90,
+              "price": 740000,
+              "sde": 240000,
+              "estimated": false,
+              "dscr": 1.37,
+              "cashToClose": 81720,
+              "financeability": "Financeable but tight at asking (1.37x); works up to ~$810k",
+              "reasons": [
+                "+ Debt coverage 1.37x clears the SBA minimum",
+                "+ Seller financing offered",
+                "+ Recurring revenue"
+              ],
+              "alsoOn": []
+            }
+          ]
+        },
+        {
+          "client": "dave",
+          "matched": 2,
+          "top3": [
+            {
+              "title": "Precision CNC Machine Shop — Indianapolis",
+              "where": "Indianapolis, IN",
+              "source": "BizBuySell",
+              "market": "on",
+              "score": 73,
+              "verdict": "pursue",
+              "fit": 90,
+              "price": 2180000,
+              "sde": 640000,
+              "estimated": false,
+              "dscr": 1.4,
+              "cashToClose": 243740,
+              "financeability": "SBA-financeable at asking (1.40x); works up to ~$2.46M",
+              "reasons": [
+                "+ Debt coverage 1.40x clears the SBA minimum",
+                "- On the market 62 days: ask why it hasn't sold",
+                "+ Seller financing offered",
+                "+ Recurring revenue",
+                "- Listed at different prices on different sites ($2.15M–$2.18M)"
+              ],
+              "alsoOn": [
+                "DealStream"
+              ]
+            },
+            {
+              "title": "Southern Precision CNC Machine Shop — Columbus",
+              "where": "Columbus, OH",
+              "source": "Trade-association member lists",
+              "market": "off",
+              "score": 52,
+              "verdict": "dig_deeper",
+              "fit": 85,
+              "price": 1450000,
+              "sde": 460000,
+              "estimated": true,
+              "dscr": 1.33,
+              "cashToClose": 162350,
+              "financeability": "Financeable but tight at the estimated value (1.33x); works up to ~$1.55M",
+              "reasons": [
+                "- Debt coverage 1.33x: just above the SBA minimum",
+                "+ Off-market: few or no competing buyers",
+                "+ Association member since 1990",
+                "- Numbers are estimates until the owner shares financials"
+              ],
+              "alsoOn": []
+            }
+          ]
+        },
+        {
+          "client": "andrei",
+          "matched": 0,
+          "top3": []
+        }
+      ]
+    },
+    {
+      "id": "searchfund",
+      "name": "Owen Park & Lila Grant",
+      "segment": "Search-fund team (Team tier target)",
+      "scout": {
+        "funnel": {
+          "scanned": 238,
+          "unique": 211,
+          "duplicatesMerged": 27,
+          "matched": 6,
+          "onMarket": 2,
+          "offMarket": 4,
+          "topExclusions": [
+            {
+              "reason": "Industry not in search",
+              "count": 138
+            },
+            {
+              "reason": "Price below range",
+              "count": 46
+            },
+            {
+              "reason": "Location outside search",
+              "count": 15
+            },
+            {
+              "reason": "Owner role doesn't fit",
+              "count": 4
+            }
+          ]
+        },
+        "top": [
+          {
+            "title": "Residential HVAC Service Co. — 1,100 Maintenance Agreements",
+            "where": "San Antonio, TX",
+            "source": "BizBuySell",
+            "market": "on",
+            "score": 93,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 3400000,
+            "sde": 1050000,
+            "estimated": false,
+            "dscr": 1.62,
+            "cashToClose": 374700,
+            "financeability": "SBA-financeable at asking (1.62x); works up to ~$4.47M",
+            "reasons": [
+              "+ Debt coverage 1.62x: plenty of room above the SBA 1.25x minimum",
+              "+ Priced below the usual 3.5x–4.8x for HVAC / Plumbing / Electrical",
+              "+ New: listed 3d ago",
+              "+ Seller financing offered",
+              "+ Recurring revenue"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Long-Standing Managed IT Services Provider — Jacksonville",
+            "where": "Jacksonville, FL",
+            "source": "BizQuest",
+            "market": "on",
+            "score": 87,
+            "verdict": "pursue",
+            "fit": 100,
+            "price": 4330000,
+            "sde": 1400000,
+            "estimated": false,
+            "dscr": 1.81,
+            "cashToClose": 470990,
+            "financeability": "SBA-financeable at asking (1.81x); the $5M SBA loan cap limits the price to ~$5.64M",
+            "reasons": [
+              "+ Debt coverage 1.81x: plenty of room above the SBA 1.25x minimum",
+              "+ New: listed 3d ago",
+              "+ Seller financing offered",
+              "+ Recurring revenue"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Keystone Fire & Life Safety Inspections — Orlando",
+            "where": "Orlando, FL",
+            "source": "Secretary of State business registries",
+            "market": "off",
+            "score": 73,
+            "verdict": "dig_deeper",
+            "fit": 95,
+            "price": 3150000,
+            "sde": 1050000,
+            "estimated": true,
+            "dscr": 1.74,
+            "cashToClose": 349450,
+            "financeability": "SBA-financeable at the estimated value (1.74x); works up to ~$4.47M",
+            "reasons": [
+              "+ Debt coverage 1.74x: plenty of room above the SBA 1.25x minimum",
+              "+ Recurring revenue",
+              "+ Off-market: few or no competing buyers",
+              "+ Same registered officer for 29 years; no new entities filed",
+              "+ No succession plan or second-generation owner visible",
+              "- Numbers are estimates until the owner shares financials"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Keystone Electrical Service Contractor — Jacksonville",
+            "where": "Jacksonville, FL",
+            "source": "State trade-licence boards",
+            "market": "off",
+            "score": 72,
+            "verdict": "dig_deeper",
+            "fit": 95,
+            "price": 3850000,
+            "sde": 1290000,
+            "estimated": true,
+            "dscr": 1.84,
+            "cashToClose": 421550,
+            "financeability": "SBA-financeable at the estimated value (1.84x); the $5M SBA loan cap limits the price to ~$5.64M",
+            "reasons": [
+              "+ Debt coverage 1.84x: plenty of room above the SBA 1.25x minimum",
+              "+ Off-market: few or no competing buyers",
+              "+ Licence holder of record for 50 years",
+              "+ No succession plan or second-generation owner visible",
+              "- Numbers are estimates until the owner shares financials"
+            ],
+            "alsoOn": []
+          },
+          {
+            "title": "Allied Heating & Air Conditioning Company — El Paso",
+            "where": "El Paso, TX",
+            "source": "State trade-licence boards",
+            "market": "off",
+            "score": 72,
+            "verdict": "dig_deeper",
+            "fit": 95,
+            "price": 4000000,
+            "sde": 1340000,
+            "estimated": true,
+            "dscr": 1.85,
+            "cashToClose": 437000,
+            "financeability": "SBA-financeable at the estimated value (1.85x); the $5M SBA loan cap limits the price to ~$5.64M",
+            "reasons": [
+              "+ Debt coverage 1.85x: plenty of room above the SBA 1.25x minimum",
+              "+ Recurring revenue",
+              "+ Off-market: few or no competing buyers",
+              "+ Licence holder of record for 25 years",
+              "+ No succession plan or second-generation owner visible",
+              "- Numbers are estimates until the owner shares financials"
+            ],
+            "alsoOn": []
+          }
+        ],
+        "nextBestAction": {
+          "stageKey": "contact",
+          "draftId": "broker_intro",
+          "title": "Send the broker intro today",
+          "why": "Brokers answer funded, prepared buyers first, and good listings go under LOI within weeks. The intro asks for the NDA and CIM."
+        },
+        "firstDraft": "Subject: Residential HVAC Service Co. — 1,100 Maintenance Agreements (ref SAMPLE-S01): NDA and CIM request\n\nHi,\n\nI came across your listing for Residential HVAC Service Co. — 1,100 Maintenance Agreements on BizBuySell and would love to learn more. I'm actively looking to buy an HVAC, pest control or B2B services business in TX, OK, GA, FL, NC, TN, and this one fits what I'm looking for.\n\nA bit about me:\n• $1M available for the down payment and closing costs\n• Planning SBA 7(a) financing\n• [One line about your background]\n\nPlease send over the NDA. Once it's signed, I'd appreciate the CIM and the latest financial summary.\n\nDo you have 20 minutes this week for a quick call?\n\nThanks so much,\nOwen\n[Phone]",
+        "lenderDraft": "Subject: SBA 7(a) pre-check: HVAC / Plumbing / Electrical acquisition, $3.4M\n\nHi,\n\nI'm evaluating the acquisition below and would value a quick read on SBA 7(a) financing before I submit an LOI.\n\n• Business: Residential HVAC Service Co. — 1,100 Maintenance Agreements, San Antonio, TX, established 2004\n• Asking price: $3,400,000\n• Revenue: $4,900,000 · SDE: $1,050,000 (from the listing; tax returns to follow)\n• Buyer cash available: $1M · seller financing offered\n• My math: debt coverage 1.62x after a $180k owner salary, with $340k seller note and SBA loan ~$3.1M\n\nDoes this look financeable, and what would you need from me to issue a pre-qualification letter?\n\nThanks so much,\nOwen"
+      }
+    }
+  ]
+}

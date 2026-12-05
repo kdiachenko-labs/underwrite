@@ -1,0 +1,13 @@
+node_modules
+.next
+.next-build
+data
+config.env
+.env
+.env*
+.git
+.claude
+research/virtual-users/results
+research/extraction-eval/results
+research/extraction-eval/cases/*.json
+*.log

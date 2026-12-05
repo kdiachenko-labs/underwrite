@@ -1,0 +1,15 @@
+{
+  "id": "example-plumbing-tampa",
+  "text": "Profitable Plumbing & Drain Company — Tampa Bay Area, FL\n\nAsking Price: $1,250,000\nCash Flow (SDE): $412,000\nGross Revenue: $1,780,000\nEstablished: 2007\nEmployees: 10 (8 full-time)\n\nFictional example. Owner currently runs dispatch, estimates and bookkeeping (full-time). Seller financing available for qualified buyer.",
+  "expected": {
+    "askingPrice": 1250000,
+    "revenue": 1780000,
+    "sde": 412000,
+    "industry": "hvac_plumbing",
+    "state": "FL",
+    "yearEstablished": 2007,
+    "employees": 10,
+    "sellerFinancingOffered": true,
+    "ownerInvolvement": "full_time"
+  }
+}

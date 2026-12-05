@@ -1,0 +1,302 @@
+[
+ {
+  "id": "jess",
+  "name": "Jess Morgan",
+  "age": 34,
+  "segment": "First-time buyer (core P2)",
+  "bio": "Operations manager at a logistics company in Tampa. Watched Codie Sanchez and Acquiring Minds for a year. $150k saved, wants to keep $40k. Never bought a business; scared of overpaying and of the SBA process. Spends weekend evenings browsing BizBuySell.",
+  "buyBox": {
+   "experience": "first_time",
+   "liquidCash": 150000,
+   "personalReserve": 40000,
+   "minPrice": 250000,
+   "maxPrice": 1100000,
+   "minSde": 150000,
+   "ownerSalary": 80000,
+   "industries": [],
+   "excludedIndustries": [
+    "restaurant"
+   ],
+   "states": [
+    "FL",
+    "GA"
+   ],
+   "ownerRole": "owner_operator",
+   "riskAppetite": 1,
+   "notes": ""
+  },
+  "deal": "Profitable Pool Service Route \u2014 Tampa, FL\nAsking Price: $640,000\nCash Flow (SDE): $228,000\nGross Revenue: $610,000\nEstablished: 2013\nEmployees: 4\n420 weekly residential pool customers on monthly contracts. Owner runs one route himself and handles all sales. Seller financing available. Truck and equipment included. Home-based.\nReason for selling: Retirement"
+ },
+ {
+  "id": "mark",
+  "name": "Mark Delgado",
+  "age": 47,
+  "segment": "Experienced acquirer (core P1)",
+  "bio": "Bought a Dallas HVAC company in 2021 and a commercial cleaning company in 2023 with SBA + seller notes. Ex-PE associate. $900k liquid. Gets 30+ broker emails a week; has an analyst friend build models in Excel. Wants recurring-revenue home/B2B services with a manager in place in TX/OK.",
+  "buyBox": {
+   "experience": "experienced",
+   "liquidCash": 900000,
+   "personalReserve": 250000,
+   "minPrice": 1500000,
+   "maxPrice": 5000000,
+   "minSde": 500000,
+   "ownerSalary": 130000,
+   "industries": [
+    "hvac_plumbing",
+    "pest_control",
+    "b2b_services",
+    "landscaping",
+    "insurance_agency"
+   ],
+   "excludedIndustries": [
+    "restaurant",
+    "retail",
+    "salon_spa",
+    "ecommerce"
+   ],
+   "states": [
+    "TX",
+    "OK",
+    "LA",
+    "AR"
+   ],
+   "ownerRole": "semi_absentee",
+   "riskAppetite": 2,
+   "notes": "Add-on or platform deals."
+  },
+  "deal": "Commercial Electrical Contractor, San Antonio, TX. Asking $3,600,000. Adj. SDE $910,000 (add-backs include owner salary $180k and $95k one-time equipment). Revenue $6.4M. Est. 1999. 28 employees. Top 2 GCs ~45% of revenue. Ops manager in place 9 yrs; owner ~25 hrs/wk on estimating. Seller open to a 10% note. Lease 4 years + options."
+ },
+ {
+  "id": "priya",
+  "name": "Priya Raman",
+  "age": 31,
+  "segment": "Self-funded searcher (MBA)",
+  "bio": "Booth MBA, ex-consultant, 8 months into a self-funded search with 3 small investors. $250k personal + investor equity up to $600k. Uses Searchfunder daily, has a CRM of 400 brokers, reviews ~40 CIMs a month. Very spreadsheet-literate.",
+  "buyBox": {
+   "experience": "experienced",
+   "liquidCash": 600000,
+   "personalReserve": 60000,
+   "minPrice": 2000000,
+   "maxPrice": 6000000,
+   "minSde": 700000,
+   "ownerSalary": 150000,
+   "industries": [
+    "b2b_services",
+    "insurance_agency",
+    "accounting",
+    "pest_control"
+   ],
+   "excludedIndustries": [
+    "restaurant",
+    "retail",
+    "ecommerce"
+   ],
+   "states": [],
+   "ownerRole": "owner_operator",
+   "riskAppetite": 2,
+   "notes": "Recurring B2B, anywhere in US."
+  },
+  "deal": "Payroll & Bookkeeping Services Firm \u2014 Columbus, OH\nAsking Price: $2,900,000\nCash Flow: $780,000\nRevenue: $1,950,000\nEstablished 2004, 14 employees. 600 small-business clients on monthly contracts, 93% annual retention. Founder (CPA) is the face of the firm and handles top 40 clients. Seller financing available. Office lease 5 years."
+ },
+ {
+  "id": "dave",
+  "name": "Dave Kowalski",
+  "age": 54,
+  "segment": "Career-change executive",
+  "bio": "Laid-off VP of Sales at a manufacturer in Cleveland, severance plus savings: $600k liquid. Wants to 'own a job' but semi-absentee eventually. Knows P&Ls well but not SBA or small-business valuation. Skeptical of online tools; trusts his CPA.",
+  "buyBox": {
+   "experience": "first_time",
+   "liquidCash": 600000,
+   "personalReserve": 150000,
+   "minPrice": 1000000,
+   "maxPrice": 3500000,
+   "minSde": 400000,
+   "ownerSalary": 150000,
+   "industries": [
+    "manufacturing",
+    "distribution",
+    "b2b_services"
+   ],
+   "excludedIndustries": [
+    "restaurant",
+    "salon_spa"
+   ],
+   "states": [
+    "OH",
+    "PA",
+    "MI",
+    "IN"
+   ],
+   "ownerRole": "semi_absentee",
+   "riskAppetite": 1,
+   "notes": ""
+  },
+  "deal": "Precision Sheet Metal Fabricator \u2014 Akron, OH. Asking $2,400,000. Cash flow $640,000. Revenue $4,100,000. Established 1987, 22 employees. Largest customer is 38% of revenue. Owner is full-time and does all quoting. Real estate available separately. Seller financing negotiable."
+ },
+ {
+  "id": "sam",
+  "name": "Sam Ortiz",
+  "age": 27,
+  "segment": "Aspiring buyer, under-capitalized",
+  "bio": "Software sales rep in Phoenix, $40k saved, big Codie Sanchez fan, wants to buy a laundromat or car wash 'with no money down'. Very active on TikTok and r/smallbusiness. Will not pay for tools yet.",
+  "buyBox": {
+   "experience": "first_time",
+   "liquidCash": 40000,
+   "personalReserve": 5000,
+   "minPrice": 100000,
+   "maxPrice": 700000,
+   "minSde": 100000,
+   "ownerSalary": 60000,
+   "industries": [
+    "laundromat",
+    "car_wash"
+   ],
+   "excludedIndustries": [],
+   "states": [
+    "AZ"
+   ],
+   "ownerRole": "semi_absentee",
+   "riskAppetite": 3,
+   "notes": ""
+  },
+  "deal": "Laundromat \u2014 Mesa, AZ. Asking $520,000. Cash flow $138,000. Revenue $300,000. 48 machines, avg age 9 years. Absentee owner, 2 attendants. Lease 6 years remaining. No seller financing."
+ },
+ {
+  "id": "maria",
+  "name": "Maria Chen",
+  "age": 44,
+  "segment": "Strategic add-on buyer (owner-operator)",
+  "bio": "Owns a $4M-revenue pest control company in Raleigh. Wants to buy competitors within 2 hours' drive to add route density. Not a deal person \u2014 runs operations. Her banker suggested SBA for add-ons.",
+  "buyBox": {
+   "experience": "first_time",
+   "liquidCash": 350000,
+   "personalReserve": 100000,
+   "minPrice": 300000,
+   "maxPrice": 2000000,
+   "minSde": 150000,
+   "ownerSalary": 0,
+   "industries": [
+    "pest_control"
+   ],
+   "excludedIndustries": [],
+   "states": [
+    "NC",
+    "SC",
+    "VA"
+   ],
+   "ownerRole": "absentee",
+   "riskAppetite": 2,
+   "notes": "Add-on to existing pest control company; routes get absorbed."
+  },
+  "deal": "Residential Pest Control Company \u2014 Greensboro, NC. Asking $980,000. SDE $310,000. Revenue $820,000. 1,900 quarterly service customers. Owner is the licensed operator and runs a route full-time. Seller financing available. Since 2008."
+ },
+ {
+  "id": "tanya",
+  "name": "Tanya Brooks",
+  "age": 39,
+  "segment": "SBA loan officer (channel)",
+  "bio": "SBA BDO at a Preferred Lender in Atlanta. Sees 15 buyer inquiries a month; 70% are unprepared (wrong cash, unrealistic price, no tax returns). Wants pre-qualified, well-packaged deals. Paid on closed volume.",
+  "buyBox": {
+   "experience": "experienced",
+   "liquidCash": 200000,
+   "personalReserve": 0,
+   "minPrice": 300000,
+   "maxPrice": 5000000,
+   "minSde": 150000,
+   "ownerSalary": 90000,
+   "industries": [],
+   "excludedIndustries": [],
+   "states": [],
+   "ownerRole": "owner_operator",
+   "riskAppetite": 2,
+   "notes": "Evaluating as a lender."
+  },
+  "deal": "Dental Lab \u2014 Marietta, GA. Asking $1,450,000. SDE $420,000. Revenue $2,100,000. Est. 2001, 16 employees. Owner works full-time as lab manager. Revenue grew 6% last year. Lease 7 years. Seller will carry 10%."
+ },
+ {
+  "id": "rob",
+  "name": "Rob Harlan",
+  "age": 58,
+  "segment": "Business broker (channel / gatekeeper)",
+  "bio": "Main Street broker in Dallas, 25 listings, Transworld-style office. Hates tire-kickers; would love buyers who show up pre-qualified. Suspicious that tools will 'trash' his listings' pricing.",
+  "buyBox": {
+   "experience": "experienced",
+   "liquidCash": 300000,
+   "personalReserve": 0,
+   "minPrice": 200000,
+   "maxPrice": 3000000,
+   "minSde": 100000,
+   "ownerSalary": 80000,
+   "industries": [],
+   "excludedIndustries": [],
+   "states": [
+    "TX"
+   ],
+   "ownerRole": "owner_operator",
+   "riskAppetite": 3,
+   "notes": "Reviewing his own listing."
+  },
+  "deal": "Established Auto Repair & Tire Shop \u2014 Plano, TX. Asking $1,150,000. Cash flow $310,000. Revenue $1,800,000. Est. 2006. 9 employees. Owner works full-time. Lease 5 years + 5. Seller financing available for qualified buyer."
+ },
+ {
+  "id": "kevin",
+  "name": "Kevin Walsh",
+  "age": 36,
+  "segment": "Skeptic / DIY spreadsheet buyer",
+  "bio": "Engineer, $300k saved, 2 years 'looking'. Has a 12-tab Google Sheet, uses ChatGPT to summarize CIMs, reads BizBuySell's free calculators. Thinks most buyer tools are fluff and refuses subscriptions.",
+  "buyBox": {
+   "experience": "experienced",
+   "liquidCash": 300000,
+   "personalReserve": 75000,
+   "minPrice": 500000,
+   "maxPrice": 2200000,
+   "minSde": 250000,
+   "ownerSalary": 100000,
+   "industries": [
+    "hvac_plumbing",
+    "landscaping",
+    "b2b_services"
+   ],
+   "excludedIndustries": [
+    "restaurant"
+   ],
+   "states": [
+    "CO"
+   ],
+   "ownerRole": "owner_operator",
+   "riskAppetite": 2,
+   "notes": ""
+  },
+  "deal": "Landscaping & Snow Removal \u2014 Denver, CO. Asking $1,700,000. Cash flow $455,000. Revenue $2,900,000. Since 2010. 31 employees (seasonal). 55% commercial contracts. Equipment value $600k included. Owner full-time. Seller financing available."
+ },
+ {
+  "id": "andrei",
+  "name": "Andrei Petrov",
+  "age": 41,
+  "segment": "Immigrant investor (green-card holder)",
+  "bio": "Software engineer in Seattle, permanent resident, $350k liquid. Wants a car wash. Recently heard SBA rules changed on citizenship.",
+  "buyBox": {
+   "experience": "first_time",
+   "liquidCash": 350000,
+   "personalReserve": 50000,
+   "minPrice": 500000,
+   "maxPrice": 2500000,
+   "minSde": 200000,
+   "ownerSalary": 70000,
+   "industries": [
+    "car_wash",
+    "laundromat"
+   ],
+   "excludedIndustries": [],
+   "states": [
+    "WA",
+    "OR"
+   ],
+   "ownerRole": "semi_absentee",
+   "riskAppetite": 2,
+   "notes": "Permanent resident, not a US citizen.",
+   "sbaEligible": false
+  },
+  "deal": "Express Car Wash \u2014 Tacoma, WA. Asking $1,900,000. SDE $520,000. Revenue $1,250,000. Opened 2020. 1,700 members. Real estate leased, 15 years. Site manager in place. No seller financing."
+ }
+]

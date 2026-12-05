@@ -1,0 +1,781 @@
+[
+  {
+    "id": "jess",
+    "name": "Jess Morgan",
+    "affordability": {
+      "usableCash": 110000,
+      "maxPrice": 1015000,
+      "maxPriceWithStandbyNote": 2035000,
+      "sdeNeededForMaxPrice": 277000,
+      "typicalSdeAtMaxPrice": {
+        "low": 318000,
+        "high": 407000
+      }
+    },
+    "extracted": {
+      "title": "Profitable Pool Service Route",
+      "industry": "pool_service",
+      "city": "Tampa",
+      "state": "FL",
+      "askingPrice": 640000,
+      "sde": 228000,
+      "revenue": 610000,
+      "year": 2013,
+      "employees": 4,
+      "owner": "full_time",
+      "concentration": null,
+      "sellerFinancing": true
+    },
+    "verdict": "pursue",
+    "reasons": [
+      "Fits your buy box (90/100)",
+      "Financeable: DSCR 1.50x"
+    ],
+    "fit": 90,
+    "fitChecks": [
+      "PASS Cash to close: Needs $69,020 down; you have $110,000 available after your reserve.",
+      "PASS Price range: $640,000 is inside your $250,000–$1,100,000 range.",
+      "PASS Cash flow (SDE): $228,000 meets your $150,000 minimum.",
+      "PASS Industry: Pool service / Home maintenance routes — you're open to any industry.",
+      "PASS Location: Tampa, FL is in your target area.",
+      "PASS Owner role: You plan to run it yourself.",
+      "WARN SBA financeable: DSCR 1.50x — meets the SBA's 1.25x minimum, but it's below your 1.50x comfort level."
+    ],
+    "multiple": 2.807017543859649,
+    "benchmark": {
+      "low": 2.2,
+      "median": 2.8,
+      "high": 3.5
+    },
+    "dscr": 1.4968768550721576,
+    "cashToClose": 69020,
+    "sbaLoan": 569717,
+    "annualDebtService": 98873,
+    "cashAfterDebt": 49127,
+    "maxPriceAt125": 765000,
+    "flags": [
+      "[low] Home-based: Check what actually transfers: customers, phone numbers, licences, vendor accounts."
+    ],
+    "summary": "Pool service / Home maintenance routes business at $640k with $228k SDE (2.81x). For your buy box it's worth pursuing: fits your buy box (90/100); financeable: dscr 1.50x.",
+    "plainEnglish": "The seller says this business makes $228,000 a year for its owner before salary and loans. To buy it at $640,000 you'd put down about $69,020 (you have $110,000 to use), the seller would lend $64,000, and an SBA bank loan of about $569,717 covers the rest. Loan payments would be about $8,239 a month. After paying yourself $80,000, the business would have about $49,127 a year left over — that's a DSCR of 1.50x, which banks are comfortable with. The price is 2.81x cash flow; similar pool service / home maintenance routes businesses usually sell for 2.20x–3.50x. Everything depends on that $228k being real — the tax returns will tell you.",
+    "brokerQuestions": [
+      "Why is the owner selling, and why now?",
+      "Can you share the add-back schedule behind the SDE figure?",
+      "What does the owner do day to day, and who would take over those tasks?",
+      "Would the seller carry a 10% note, part of it on full standby for SBA?",
+      "How long will the seller stay for transition and training?",
+      "Has the business been pre-qualified with an SBA lender?"
+    ],
+    "nextSteps": [
+      "Sign the NDA and request the CIM plus 3 years of tax returns.",
+      "Re-run this analysis with the real numbers from the tax returns (edit them below).",
+      "Send the financials to 1–2 SBA lenders for a pre-qualification read.",
+      "Schedule a call with the seller — ask the broker questions below and listen for how much the business depends on them.",
+      "If it still looks good, get a quality-of-earnings (QoE) review and talk to an M&A attorney before signing an LOI."
+    ]
+  },
+  {
+    "id": "mark",
+    "name": "Mark Delgado",
+    "affordability": {
+      "usableCash": 650000,
+      "maxPrice": 5655000,
+      "maxPriceWithStandbyNote": 5655000,
+      "sdeNeededForMaxPrice": 1225000,
+      "typicalSdeAtMaxPrice": {
+        "low": 1769000,
+        "high": 2264000
+      }
+    },
+    "extracted": {
+      "title": "Commercial Electrical Contractor",
+      "industry": "hvac_plumbing",
+      "city": "San Antonio",
+      "state": "TX",
+      "askingPrice": 3600000,
+      "sde": 910000,
+      "revenue": 6400000,
+      "year": 1999,
+      "employees": 28,
+      "owner": "part_time",
+      "concentration": 45,
+      "sellerFinancing": true
+    },
+    "verdict": "dig_deeper",
+    "reasons": [
+      "Customer concentration"
+    ],
+    "fit": 100,
+    "fitChecks": [
+      "PASS Cash to close: Needs $395,800 down; you have $650,000 available after your reserve.",
+      "PASS Price range: $3,600,000 is inside your $1,500,000–$5,000,000 range.",
+      "PASS Cash flow (SDE): $910,000 meets your $500,000 minimum.",
+      "PASS Industry: HVAC / Plumbing / Electrical is one of your target industries.",
+      "PASS Location: San Antonio, TX is in your target area.",
+      "PASS Owner role: Compatible with a semi-absentee owner.",
+      "PASS SBA financeable: DSCR 1.38x — above your 1.35x comfort level."
+    ],
+    "multiple": 3.956043956043956,
+    "benchmark": {
+      "low": 3.25,
+      "median": 3.75,
+      "high": 4.55
+    },
+    "dscr": 1.3751902751753968,
+    "cashToClose": 395800,
+    "sbaLoan": 3274250,
+    "annualDebtService": 567194,
+    "cashAfterDebt": 212806,
+    "maxPriceAt125": 3960000,
+    "flags": [
+      "[high] Customer concentration: 45% of revenue comes from the largest customer(s). Losing one would break the debt coverage — lenders will ask about it.",
+      "[medium] Quality of Earnings required: At $3,600,000, SBA lenders must order a Quality of Earnings report (SOP 50 10 8.1, deals of $3,000,000+), and its earnings — not the listing's SDE — set your debt coverage. Budget for it and expect add-backs to be cut."
+    ],
+    "summary": "HVAC / Plumbing / Electrical business at $3.6M with $910k SDE (3.96x). For your buy box it's possible but needs answers first: customer concentration.",
+    "plainEnglish": "The seller says this business makes $910,000 a year for its owner before salary and loans. To buy it at $3,600,000 you'd put down about $395,800 (you have $650,000 to use), the seller would lend $360,000, and an SBA bank loan of about $3,274,250 covers the rest. Loan payments would be about $47,266 a month. After paying yourself $130,000, the business would have about $212,806 a year left over — that's a DSCR of 1.38x, which banks are comfortable with. The price is 3.96x cash flow; similar hvac / plumbing / electrical businesses usually sell for 3.25x–4.55x. Everything depends on that $910k being real — the tax returns will tell you.",
+    "brokerQuestions": [
+      "Why is the owner selling, and why now?",
+      "Can you share the add-back schedule behind the SDE figure?",
+      "What does the owner do day to day, and who would take over those tasks?",
+      "How many active maintenance agreements are there, and what's the renewal rate?",
+      "Which licences does the business operate under, and who holds them?",
+      "Split of revenue between service/repair, replacement and new construction?",
+      "Would the seller carry a 10% note, part of it on full standby for SBA?",
+      "How long will the seller stay for transition and training?",
+      "Has the business been pre-qualified with an SBA lender?"
+    ],
+    "nextSteps": [
+      "Sign the NDA and request the CIM plus 3 years of tax returns.",
+      "Re-run this analysis with the real numbers from the tax returns (edit them below).",
+      "Owner call: test transition risk and key relationships; then decide on LOI.",
+      "LOI with a QoE contingency and a standby seller note in the structure."
+    ]
+  },
+  {
+    "id": "priya",
+    "name": "Priya Raman",
+    "affordability": {
+      "usableCash": 540000,
+      "maxPrice": 4995000,
+      "maxPriceWithStandbyNote": 5655000,
+      "sdeNeededForMaxPrice": 1117000,
+      "typicalSdeAtMaxPrice": {
+        "low": 1562000,
+        "high": 2000000
+      }
+    },
+    "extracted": {
+      "title": "Payroll & Bookkeeping Services Firm",
+      "industry": "accounting",
+      "city": "Columbus",
+      "state": "OH",
+      "askingPrice": 2900000,
+      "sde": 780000,
+      "revenue": 1950000,
+      "year": 2004,
+      "employees": 14,
+      "owner": "full_time",
+      "concentration": null,
+      "sellerFinancing": true
+    },
+    "verdict": "pursue",
+    "reasons": [
+      "Fits your buy box (100/100)",
+      "Financeable: DSCR 1.43x",
+      "Watch: key-person / relationship risk"
+    ],
+    "fit": 100,
+    "fitChecks": [
+      "PASS Cash to close: Needs $308,500 down; you have $540,000 available after your reserve.",
+      "PASS Price range: $2,900,000 is inside your $2,000,000–$6,000,000 range.",
+      "PASS Cash flow (SDE): $780,000 meets your $700,000 minimum.",
+      "PASS Industry: Accounting / Bookkeeping practice is one of your target industries.",
+      "PASS Location: You're open to anywhere in the US.",
+      "PASS Owner role: You plan to run it yourself.",
+      "PASS SBA financeable: DSCR 1.43x — above your 1.35x comfort level."
+    ],
+    "multiple": 3.717948717948718,
+    "benchmark": {
+      "low": 2.75,
+      "median": 3.55,
+      "high": 4.25
+    },
+    "dscr": 1.4259248693996174,
+    "cashToClose": 308500,
+    "sbaLoan": 2542446,
+    "annualDebtService": 441819,
+    "cashAfterDebt": 188181,
+    "maxPriceAt125": 3305000,
+    "flags": [
+      "[medium] Key-person / relationship risk: Clients may be loyal to the owner personally. Ask which relationships the owner holds, plan a long transition, and consider an earn-in via a seller note (earnouts aren't allowed with SBA)."
+    ],
+    "summary": "Accounting / Bookkeeping practice business at $2.9M with $780k SDE (3.72x). For your buy box it's worth pursuing: fits your buy box (100/100); financeable: dscr 1.43x.",
+    "plainEnglish": "The seller says this business makes $780,000 a year for its owner before salary and loans. To buy it at $2,900,000 you'd put down about $308,500 (you have $540,000 to use), the seller would lend $290,000, and an SBA bank loan of about $2,542,446 covers the rest. Loan payments would be about $36,818 a month. After paying yourself $150,000, the business would have about $188,181 a year left over — that's a DSCR of 1.43x, which banks are comfortable with. The price is 3.72x cash flow; similar accounting / bookkeeping practice businesses usually sell for 2.75x–4.25x. Everything depends on that $780k being real — the tax returns will tell you.",
+    "brokerQuestions": [
+      "Why is the owner selling, and why now?",
+      "Can you share the add-back schedule behind the SDE figure?",
+      "What does the owner do day to day, and who would take over those tasks?",
+      "Client retention over the last 3 years, and how many clients relate to the owner personally?",
+      "Fee schedule and recurring monthly bookkeeping revenue?",
+      "Will the seller stay through at least one tax season?",
+      "Would the seller carry a 10% note, part of it on full standby for SBA?",
+      "How long will the seller stay for transition and training?",
+      "Has the business been pre-qualified with an SBA lender?"
+    ],
+    "nextSteps": [
+      "Sign the NDA and request the CIM plus 3 years of tax returns.",
+      "Re-run this analysis with the real numbers from the tax returns (edit them below).",
+      "Send the financials to 1–2 SBA lenders for a pre-qualification read.",
+      "Owner call: test transition risk and key relationships; then decide on LOI.",
+      "LOI with a QoE contingency and a standby seller note in the structure."
+    ]
+  },
+  {
+    "id": "dave",
+    "name": "Dave Kowalski",
+    "affordability": {
+      "usableCash": 450000,
+      "maxPrice": 4165000,
+      "maxPriceWithStandbyNote": 5655000,
+      "sdeNeededForMaxPrice": 956000,
+      "typicalSdeAtMaxPrice": {
+        "low": 1302000,
+        "high": 1667000
+      }
+    },
+    "extracted": {
+      "title": "Precision Sheet Metal Fabricator",
+      "industry": "manufacturing",
+      "city": "Akron",
+      "state": "OH",
+      "askingPrice": 2400000,
+      "sde": 640000,
+      "revenue": 4100000,
+      "year": 1987,
+      "employees": 22,
+      "owner": "full_time",
+      "concentration": 38,
+      "sellerFinancing": null
+    },
+    "verdict": "dig_deeper",
+    "reasons": [
+      "3 open questions to clear first"
+    ],
+    "fit": 85,
+    "fitChecks": [
+      "PASS Cash to close: Needs $267,700 down; you have $450,000 available after your reserve.",
+      "PASS Price range: $2,400,000 is inside your $1,000,000–$3,500,000 range.",
+      "PASS Cash flow (SDE): $640,000 meets your $400,000 minimum.",
+      "PASS Industry: Manufacturing is one of your target industries.",
+      "PASS Location: Akron, OH is in your target area.",
+      "WARN Owner role: Owner is full-time; semi-absentee needs a manager in place.",
+      "WARN SBA financeable: DSCR 1.28x — meets the SBA's 1.25x minimum, but it's below your 1.50x comfort level."
+    ],
+    "multiple": 3.75,
+    "benchmark": {
+      "low": 2.9,
+      "median": 3.6,
+      "high": 4.6000000000000005
+    },
+    "dscr": 1.2769607099038067,
+    "cashToClose": 267700,
+    "sbaLoan": 2218109,
+    "annualDebtService": 383724,
+    "cashAfterDebt": 106276,
+    "maxPriceAt125": 2450000,
+    "flags": [
+      "[medium] Customer concentration: 38% of revenue from the largest customer(s). Check contract terms and change-of-control clauses.",
+      "[medium] Owner-dependent: The seller works full-time in the business. Budget for a manager's salary and a long transition.",
+      "[medium] Lease terms unknown: Lenders want the lease term to match the 10-year loan. Ask for the lease, remaining term and renewal options.",
+      "[low] Inventory unclear: Confirm whether inventory is included in the price or paid on top at closing."
+    ],
+    "summary": "Manufacturing business at $2.4M with $640k SDE (3.75x). For your buy box it's possible but needs answers first: 3 open questions to clear first.",
+    "plainEnglish": "The seller says this business makes $640,000 a year for its owner before salary and loans. To buy it at $2,400,000 you'd put down about $267,700 (you have $450,000 to use), the seller would lend $240,000, and an SBA bank loan of about $2,218,109 covers the rest. Loan payments would be about $31,977 a month. After paying yourself $150,000, the business would have about $106,276 a year left over — that's a DSCR of 1.28x, which banks are comfortable with. The price is 3.75x cash flow; similar manufacturing businesses usually sell for 2.90x–4.60x. Everything depends on that $640k being real — the tax returns will tell you.",
+    "brokerQuestions": [
+      "Why is the owner selling, and why now?",
+      "Can you share the add-back schedule behind the SDE figure?",
+      "What does the owner do day to day, and who would take over those tasks?",
+      "Customer concentration, contract terms, and any committed volumes?",
+      "Exposure to tariffs or imported inputs, and can price increases be passed on?",
+      "Equipment list, age and maintenance capex needs?",
+      "Backlog and on-time delivery history?",
+      "Would the seller carry a 10% note, part of it on full standby for SBA?",
+      "How long will the seller stay for transition and training?",
+      "Has the business been pre-qualified with an SBA lender?"
+    ],
+    "nextSteps": [
+      "Sign the NDA and request the CIM plus 3 years of tax returns.",
+      "Re-run this analysis with the real numbers from the tax returns (edit them below).",
+      "Schedule a call with the seller — ask the broker questions below and listen for how much the business depends on them.",
+      "If it still looks good, get a quality-of-earnings (QoE) review and talk to an M&A attorney before signing an LOI."
+    ]
+  },
+  {
+    "id": "sam",
+    "name": "Sam Ortiz",
+    "affordability": {
+      "usableCash": 35000,
+      "maxPrice": 320000,
+      "maxPriceWithStandbyNote": 645000,
+      "sdeNeededForMaxPrice": 127000,
+      "typicalSdeAtMaxPrice": {
+        "low": 101000,
+        "high": 130000
+      }
+    },
+    "extracted": {
+      "title": "Laundromat",
+      "industry": "laundromat",
+      "city": "Mesa",
+      "state": "AZ",
+      "askingPrice": 520000,
+      "sde": 138000,
+      "revenue": 300000,
+      "year": null,
+      "employees": null,
+      "owner": "absentee",
+      "concentration": null,
+      "sellerFinancing": false
+    },
+    "verdict": "pass",
+    "reasons": [
+      "Not enough cash to close, even with a standby seller note.",
+      "Debt not covered"
+    ],
+    "fit": 60,
+    "fitChecks": [
+      "FAIL Cash to close: Needs $55,060 down; you have $35,000 after your reserve.",
+      "PASS Price range: $520,000 is inside your $100,000–$700,000 range.",
+      "PASS Cash flow (SDE): $138,000 meets your $100,000 minimum.",
+      "PASS Industry: Laundromat is one of your target industries.",
+      "PASS Location: Mesa, AZ is in your target area.",
+      "PASS Owner role: Compatible with a semi-absentee owner.",
+      "FAIL SBA financeable: DSCR 0.97x — cash flow doesn't cover the debt after your salary."
+    ],
+    "multiple": 3.7681159420289854,
+    "benchmark": {
+      "low": 2.8,
+      "median": 3.5,
+      "high": 4.5
+    },
+    "dscr": 0.9707373377426451,
+    "cashToClose": 55060,
+    "sbaLoan": 506690,
+    "annualDebtService": 80351,
+    "cashAfterDebt": -2351,
+    "maxPriceAt125": 400000,
+    "flags": [
+      "[critical] Debt not covered: After paying yourself $60,000, cash flow covers debt only 0.97x. The price, the structure or the salary has to change.",
+      "[low] No seller financing: The seller isn't offering a note. Seller notes keep the seller invested in a smooth handover — ask anyway."
+    ],
+    "summary": "Laundromat business at $520k with $138k SDE (3.77x). For your buy box it's not workable as listed: not enough cash to close, even with a standby seller note.; debt not covered.",
+    "plainEnglish": "The seller says this business makes $138,000 a year for its owner before salary and loans. To buy it at $520,000 you'd put down about $55,060 (you have $35,000 to use), the seller would lend $0, and an SBA bank loan of about $506,690 covers the rest. Loan payments would be about $6,696 a month. After paying yourself $60,000, the business would be $2,351 a year short — that's a DSCR of 0.97x, which is below what banks require. The price is 3.77x cash flow; similar laundromat businesses usually sell for 2.80x–4.50x. Everything depends on that $138k being real — the tax returns will tell you.",
+    "brokerQuestions": [
+      "Why is the owner selling, and why now?",
+      "Can you share the add-back schedule behind the SDE figure?",
+      "Age, make and count of washers/dryers, and the replacement plan?",
+      "Utility costs (water, gas, electric) for the last 24 months?",
+      "Lease term remaining including options, and rent escalations?",
+      "Is the seller open to any seller financing? (It helps SBA approval.)",
+      "How long will the seller stay for transition and training?",
+      "Has the business been pre-qualified with an SBA lender?"
+    ],
+    "nextSteps": [
+      "Walk away unless something changes: not enough cash to close, even with a standby seller note.",
+      "What would have to change: After paying yourself $60,000, cash flow covers debt only 0.97x. The price, the structure or the salary has to change.",
+      "Save it as 'Passed' so you can track if the price drops."
+    ]
+  },
+  {
+    "id": "maria",
+    "name": "Maria Chen",
+    "affordability": {
+      "usableCash": 250000,
+      "maxPrice": 2310000,
+      "maxPriceWithStandbyNote": 4625000,
+      "sdeNeededForMaxPrice": 448000,
+      "typicalSdeAtMaxPrice": {
+        "low": 723000,
+        "high": 926000
+      }
+    },
+    "extracted": {
+      "title": "Residential Pest Control Company",
+      "industry": "pest_control",
+      "city": "Greensboro",
+      "state": "NC",
+      "askingPrice": 980000,
+      "sde": 310000,
+      "revenue": 820000,
+      "year": 2008,
+      "employees": null,
+      "owner": "full_time",
+      "concentration": null,
+      "sellerFinancing": true
+    },
+    "verdict": "dig_deeper",
+    "reasons": [
+      "Misses your buy box on owner role"
+    ],
+    "fit": 90,
+    "fitChecks": [
+      "PASS Cash to close: Needs $105,040 down; you have $250,000 available after your reserve.",
+      "PASS Price range: $980,000 is inside your $300,000–$2,000,000 range.",
+      "PASS Cash flow (SDE): $310,000 meets your $150,000 minimum.",
+      "PASS Industry: Pest control is one of your target industries.",
+      "PASS Location: Greensboro, NC is in your target area.",
+      "FAIL Owner role: Owner works full-time in it — hard to run absentee without hiring a GM.",
+      "PASS SBA financeable: DSCR 2.06x — above your 1.35x comfort level."
+    ],
+    "multiple": 3.161290322580645,
+    "benchmark": {
+      "low": 2.8,
+      "median": 3.5,
+      "high": 4.5
+    },
+    "dscr": 2.060422914633527,
+    "cashToClose": 105040,
+    "sbaLoan": 866426,
+    "annualDebtService": 150455,
+    "cashAfterDebt": 159545,
+    "maxPriceAt125": 1615000,
+    "flags": [
+      "[medium] Owner-dependent: The seller works full-time in the business. Budget for a manager's salary and a long transition.",
+      "[medium] Lease terms unknown: Lenders want the lease term to match the 10-year loan. Ask for the lease, remaining term and renewal options."
+    ],
+    "summary": "Pest control business at $980k with $310k SDE (3.16x). For your buy box it's possible but needs answers first: misses your buy box on owner role.",
+    "plainEnglish": "The seller says this business makes $310,000 a year for its owner before salary and loans. To buy it at $980,000 you'd put down about $105,040 (you have $250,000 to use), the seller would lend $98,000, and an SBA bank loan of about $866,426 covers the rest. Loan payments would be about $12,538 a month. After paying yourself $0, the business would have about $159,545 a year left over — that's a DSCR of 2.06x, which banks are comfortable with. The price is 3.16x cash flow; similar pest control businesses usually sell for 2.80x–4.50x. Everything depends on that $310k being real — the tax returns will tell you.",
+    "brokerQuestions": [
+      "Why is the owner selling, and why now?",
+      "Can you share the add-back schedule behind the SDE figure?",
+      "What does the owner do day to day, and who would take over those tasks?",
+      "What share of revenue is recurring contracts vs one-time jobs, and what's annual customer churn?",
+      "Who is the licensed certified operator, and will they stay?",
+      "Route density: how many stops per technician per day?",
+      "Would the seller carry a 10% note, part of it on full standby for SBA?",
+      "How long will the seller stay for transition and training?",
+      "Has the business been pre-qualified with an SBA lender?"
+    ],
+    "nextSteps": [
+      "Sign the NDA and request the CIM plus 3 years of tax returns.",
+      "Re-run this analysis with the real numbers from the tax returns (edit them below).",
+      "Schedule a call with the seller — ask the broker questions below and listen for how much the business depends on them.",
+      "If it still looks good, get a quality-of-earnings (QoE) review and talk to an M&A attorney before signing an LOI."
+    ]
+  },
+  {
+    "id": "tanya",
+    "name": "Tanya Brooks",
+    "affordability": {
+      "usableCash": 200000,
+      "maxPrice": 1850000,
+      "maxPriceWithStandbyNote": 3700000,
+      "sdeNeededForMaxPrice": 449000,
+      "typicalSdeAtMaxPrice": {
+        "low": 579000,
+        "high": 741000
+      }
+    },
+    "extracted": {
+      "title": "Dental Lab",
+      "industry": "healthcare",
+      "city": "Marietta",
+      "state": "GA",
+      "askingPrice": 1450000,
+      "sde": 420000,
+      "revenue": 2100000,
+      "year": 2001,
+      "employees": 16,
+      "owner": "full_time",
+      "concentration": null,
+      "sellerFinancing": true
+    },
+    "verdict": "pursue",
+    "reasons": [
+      "Fits your buy box (100/100)",
+      "Financeable: DSCR 1.44x",
+      "Watch: key-person / relationship risk"
+    ],
+    "fit": 100,
+    "fitChecks": [
+      "PASS Cash to close: Needs $159,850 down; you have $200,000 available after your reserve.",
+      "PASS Price range: $1,450,000 is inside your $300,000–$5,000,000 range.",
+      "PASS Cash flow (SDE): $420,000 meets your $150,000 minimum.",
+      "PASS Industry: Healthcare / Medical services — you're open to any industry.",
+      "PASS Location: You're open to anywhere in the US.",
+      "PASS Owner role: You plan to run it yourself.",
+      "PASS SBA financeable: DSCR 1.44x — above your 1.35x comfort level."
+    ],
+    "multiple": 3.4523809523809526,
+    "benchmark": {
+      "low": 2.5,
+      "median": 3.2,
+      "high": 4.5
+    },
+    "dscr": 1.4405349662065174,
+    "cashToClose": 159850,
+    "sbaLoan": 1322757,
+    "annualDebtService": 229082,
+    "cashAfterDebt": 100918,
+    "maxPriceAt125": 1670000,
+    "flags": [
+      "[medium] Key-person / relationship risk: Clients may be loyal to the owner personally. Ask which relationships the owner holds, plan a long transition, and consider an earn-in via a seller note (earnouts aren't allowed with SBA)."
+    ],
+    "summary": "Healthcare / Medical services business at $1.45M with $420k SDE (3.45x). For your buy box it's worth pursuing: fits your buy box (100/100); financeable: dscr 1.44x.",
+    "plainEnglish": "The seller says this business makes $420,000 a year for its owner before salary and loans. To buy it at $1,450,000 you'd put down about $159,850 (you have $200,000 to use), the seller would lend $145,000, and an SBA bank loan of about $1,322,757 covers the rest. Loan payments would be about $19,090 a month. After paying yourself $90,000, the business would have about $100,918 a year left over — that's a DSCR of 1.44x, which banks are comfortable with. The price is 3.45x cash flow; similar healthcare / medical services businesses usually sell for 2.50x–4.50x. Everything depends on that $420k being real — the tax returns will tell you.",
+    "brokerQuestions": [
+      "Why is the owner selling, and why now?",
+      "Can you share the add-back schedule behind the SDE figure?",
+      "What does the owner do day to day, and who would take over those tasks?",
+      "Payer mix and reimbursement trends?",
+      "Key-provider dependence and licensing transfer requirements?",
+      "Any compliance audits or claims history?",
+      "Would the seller carry a 10% note, part of it on full standby for SBA?",
+      "How long will the seller stay for transition and training?",
+      "Has the business been pre-qualified with an SBA lender?"
+    ],
+    "nextSteps": [
+      "Sign the NDA and request the CIM plus 3 years of tax returns.",
+      "Re-run this analysis with the real numbers from the tax returns (edit them below).",
+      "Send the financials to 1–2 SBA lenders for a pre-qualification read.",
+      "Owner call: test transition risk and key relationships; then decide on LOI.",
+      "LOI with a QoE contingency and a standby seller note in the structure."
+    ]
+  },
+  {
+    "id": "rob",
+    "name": "Rob Harlan",
+    "affordability": {
+      "usableCash": 300000,
+      "maxPrice": 2775000,
+      "maxPriceWithStandbyNote": 5555000,
+      "sdeNeededForMaxPrice": 618000,
+      "typicalSdeAtMaxPrice": {
+        "low": 868000,
+        "high": 1111000
+      }
+    },
+    "extracted": {
+      "title": "Established Auto Repair & Tire Shop",
+      "industry": "auto_repair",
+      "city": "Plano",
+      "state": "TX",
+      "askingPrice": 1150000,
+      "sde": 310000,
+      "revenue": 1800000,
+      "year": 2006,
+      "employees": 9,
+      "owner": "full_time",
+      "concentration": null,
+      "sellerFinancing": true
+    },
+    "verdict": "pursue",
+    "reasons": [
+      "Fits your buy box (100/100)",
+      "Financeable: DSCR 1.26x",
+      "Watch: priced above market"
+    ],
+    "fit": 100,
+    "fitChecks": [
+      "PASS Cash to close: Needs $127,450 down; you have $300,000 available after your reserve.",
+      "PASS Price range: $1,150,000 is inside your $200,000–$3,000,000 range.",
+      "PASS Cash flow (SDE): $310,000 meets your $100,000 minimum.",
+      "PASS Industry: Auto repair / Collision — you're open to any industry.",
+      "PASS Location: Plano, TX is in your target area.",
+      "PASS Owner role: You plan to run it yourself.",
+      "PASS SBA financeable: DSCR 1.26x — above your 1.25x comfort level."
+    ],
+    "multiple": 3.7096774193548385,
+    "benchmark": {
+      "low": 2,
+      "median": 2.5,
+      "high": 3
+    },
+    "dscr": 1.2591241514492644,
+    "cashToClose": 127450,
+    "sbaLoan": 1055271,
+    "annualDebtService": 182667,
+    "cashAfterDebt": 47333,
+    "maxPriceAt125": 1155000,
+    "flags": [
+      "[high] Priced above market: 3.71x SDE vs a typical 2.00x–3.00x for Auto repair / Collision. Fair range on stated SDE: $620,000–$930,000."
+    ],
+    "summary": "Auto repair / Collision business at $1.15M with $310k SDE (3.71x). For your buy box it's worth pursuing: fits your buy box (100/100); financeable: dscr 1.26x.",
+    "plainEnglish": "The seller says this business makes $310,000 a year for its owner before salary and loans. To buy it at $1,150,000 you'd put down about $127,450 (you have $300,000 to use), the seller would lend $115,000, and an SBA bank loan of about $1,055,271 covers the rest. Loan payments would be about $15,222 a month. After paying yourself $80,000, the business would have about $47,333 a year left over — that's a DSCR of 1.26x, which banks are comfortable with. The price is 3.71x cash flow; similar auto repair / collision businesses usually sell for 2.00x–3.00x. Everything depends on that $310k being real — the tax returns will tell you.",
+    "brokerQuestions": [
+      "Why is the owner selling, and why now?",
+      "Can you share the add-back schedule behind the SDE figure?",
+      "What does the owner do day to day, and who would take over those tasks?",
+      "Revenue split between labour and parts, and car count per week?",
+      "Technician tenure and certifications?",
+      "Any environmental issues on the site (oil, solvents)?",
+      "Would the seller carry a 10% note, part of it on full standby for SBA?",
+      "How long will the seller stay for transition and training?",
+      "How was the $1.15M price set? Comparable businesses trade nearer 2.50x SDE.",
+      "Has the business been pre-qualified with an SBA lender?"
+    ],
+    "nextSteps": [
+      "Sign the NDA and request the CIM plus 3 years of tax returns.",
+      "Re-run this analysis with the real numbers from the tax returns (edit them below).",
+      "Send the financials to 1–2 SBA lenders for a pre-qualification read.",
+      "Owner call: test transition risk and key relationships; then decide on LOI.",
+      "LOI with a QoE contingency and a standby seller note in the structure."
+    ]
+  },
+  {
+    "id": "kevin",
+    "name": "Kevin Walsh",
+    "affordability": {
+      "usableCash": 225000,
+      "maxPrice": 2080000,
+      "maxPriceWithStandbyNote": 4165000,
+      "sdeNeededForMaxPrice": 503000,
+      "typicalSdeAtMaxPrice": {
+        "low": 651000,
+        "high": 833000
+      }
+    },
+    "extracted": {
+      "title": "Landscaping & Snow Removal",
+      "industry": "landscaping",
+      "city": "Denver",
+      "state": "CO",
+      "askingPrice": 1700000,
+      "sde": 455000,
+      "revenue": 2900000,
+      "year": 2010,
+      "employees": 31,
+      "owner": "full_time",
+      "concentration": null,
+      "sellerFinancing": true
+    },
+    "verdict": "dig_deeper",
+    "reasons": [
+      "Priced above market"
+    ],
+    "fit": 90,
+    "fitChecks": [
+      "PASS Cash to close: Needs $189,600 down; you have $225,000 available after your reserve.",
+      "PASS Price range: $1,700,000 is inside your $500,000–$2,200,000 range.",
+      "PASS Cash flow (SDE): $455,000 meets your $250,000 minimum.",
+      "PASS Industry: Landscaping / Lawn care is one of your target industries.",
+      "PASS Location: Denver, CO is in your target area.",
+      "PASS Owner role: You plan to run it yourself.",
+      "WARN SBA financeable: DSCR 1.31x — meets the SBA's 1.25x minimum, but it's below your 1.35x comfort level."
+    ],
+    "multiple": 3.7362637362637363,
+    "benchmark": {
+      "low": 2,
+      "median": 2.5,
+      "high": 3.2
+    },
+    "dscr": 1.306233174620668,
+    "cashToClose": 189600,
+    "sbaLoan": 1570969,
+    "annualDebtService": 271774,
+    "cashAfterDebt": 83226,
+    "maxPriceAt125": 1775000,
+    "flags": [
+      "[high] Priced above market: 3.74x SDE vs a typical 2.00x–3.20x for Landscaping / Lawn care. Fair range on stated SDE: $910,000–$1,456,000.",
+      "[medium] Lease terms unknown: Lenders want the lease term to match the 10-year loan. Ask for the lease, remaining term and renewal options."
+    ],
+    "summary": "Landscaping / Lawn care business at $1.7M with $455k SDE (3.74x). For your buy box it's possible but needs answers first: priced above market.",
+    "plainEnglish": "The seller says this business makes $455,000 a year for its owner before salary and loans. To buy it at $1,700,000 you'd put down about $189,600 (you have $225,000 to use), the seller would lend $170,000, and an SBA bank loan of about $1,570,969 covers the rest. Loan payments would be about $22,648 a month. After paying yourself $100,000, the business would have about $83,226 a year left over — that's a DSCR of 1.31x, which banks are comfortable with. The price is 3.74x cash flow; similar landscaping / lawn care businesses usually sell for 2.00x–3.20x. Everything depends on that $455k being real — the tax returns will tell you.",
+    "brokerQuestions": [
+      "Why is the owner selling, and why now?",
+      "Can you share the add-back schedule behind the SDE figure?",
+      "What does the owner do day to day, and who would take over those tasks?",
+      "What share of revenue is under annual contracts vs one-off jobs, and how dense are the routes?",
+      "How seasonal is revenue month by month?",
+      "Age and condition of trucks and equipment — any replacements due in the next 2 years?",
+      "Would the seller carry a 10% note, part of it on full standby for SBA?",
+      "How long will the seller stay for transition and training?",
+      "How was the $1.7M price set? Comparable businesses trade nearer 2.50x SDE.",
+      "Has the business been pre-qualified with an SBA lender?"
+    ],
+    "nextSteps": [
+      "Sign the NDA and request the CIM plus 3 years of tax returns.",
+      "Re-run this analysis with the real numbers from the tax returns (edit them below).",
+      "Owner call: test transition risk and key relationships; then decide on LOI.",
+      "LOI with a QoE contingency and a standby seller note in the structure."
+    ]
+  },
+  {
+    "id": "andrei",
+    "name": "Andrei Petrov",
+    "affordability": {
+      "usableCash": 300000,
+      "maxPrice": 2775000,
+      "maxPriceWithStandbyNote": 5555000,
+      "sdeNeededForMaxPrice": 608000,
+      "typicalSdeAtMaxPrice": {
+        "low": 868000,
+        "high": 1111000
+      }
+    },
+    "extracted": {
+      "title": "Express Car Wash",
+      "industry": "car_wash",
+      "city": "Tacoma",
+      "state": "WA",
+      "askingPrice": 1900000,
+      "sde": 520000,
+      "revenue": 1250000,
+      "year": 2020,
+      "employees": null,
+      "owner": "part_time",
+      "concentration": null,
+      "sellerFinancing": false
+    },
+    "verdict": "dig_deeper",
+    "reasons": [
+      "Misses your buy box on sba financeable",
+      "Not SBA-eligible"
+    ],
+    "fit": 80,
+    "fitChecks": [
+      "PASS Cash to close: Needs $202,000 down; you have $300,000 available after your reserve.",
+      "PASS Price range: $1,900,000 is inside your $500,000–$2,500,000 range.",
+      "PASS Cash flow (SDE): $520,000 meets your $200,000 minimum.",
+      "PASS Industry: Car wash is one of your target industries.",
+      "PASS Location: Tacoma, WA is in your target area.",
+      "PASS Owner role: Compatible with a semi-absentee owner.",
+      "FAIL SBA financeable: You're not SBA-eligible (100% U.S.-citizen ownership required since March 2026). Numbers below assume SBA terms only for comparison — plan on conventional bank debt, more seller financing or a U.S.-citizen co-owner structure reviewed by counsel."
+    ],
+    "multiple": 3.6538461538461537,
+    "benchmark": {
+      "low": 3.4,
+      "median": 4.4,
+      "high": 5.9
+    },
+    "dscr": 1.5265269749460215,
+    "cashToClose": 202000,
+    "sbaLoan": 1858905,
+    "annualDebtService": 294787,
+    "cashAfterDebt": 155213,
+    "maxPriceAt125": 2320000,
+    "flags": [
+      "[high] Not SBA-eligible: Since March 1, 2026, SBA 7(a) borrowers must be 100% owned by U.S. citizens or nationals (green-card holders are no longer eligible). Expect conventional terms: typically 20–30% down, shorter amortization and higher payments — this deal needs re-underwriting on that basis.",
+      "[low] No seller financing: The seller isn't offering a note. Seller notes keep the seller invested in a smooth handover — ask anyway."
+    ],
+    "summary": "Car wash business at $1.9M with $520k SDE (3.65x). For your buy box it's possible but needs answers first: misses your buy box on sba financeable; not sba-eligible.",
+    "plainEnglish": "The seller says this business makes $520,000 a year for its owner before salary and loans. To buy it at $1,900,000 you'd put down about $202,000 (you have $300,000 to use), the seller would lend $0, and an SBA bank loan of about $1,858,905 covers the rest. Loan payments would be about $24,566 a month. After paying yourself $70,000, the business would have about $155,213 a year left over — that's a DSCR of 1.53x, which banks are comfortable with. The price is 3.65x cash flow; similar car wash businesses usually sell for 3.40x–5.90x. Everything depends on that $520k being real — the tax returns will tell you.",
+    "brokerQuestions": [
+      "Why is the owner selling, and why now?",
+      "Can you share the add-back schedule behind the SDE figure?",
+      "What does the owner do day to day, and who would take over those tasks?",
+      "Number of members, monthly churn and average revenue per member?",
+      "Equipment age and maintenance history?",
+      "Water/chemical costs and any environmental permits?",
+      "Is the seller open to any seller financing? (It helps SBA approval.)",
+      "How long will the seller stay for transition and training?",
+      "Has the business been pre-qualified with an SBA lender?"
+    ],
+    "nextSteps": [
+      "Sign the NDA and request the CIM plus 3 years of tax returns.",
+      "Re-run this analysis with the real numbers from the tax returns (edit them below).",
+      "Schedule a call with the seller — ask the broker questions below and listen for how much the business depends on them.",
+      "If it still looks good, get a quality-of-earnings (QoE) review and talk to an M&A attorney before signing an LOI."
+    ]
+  }
+]

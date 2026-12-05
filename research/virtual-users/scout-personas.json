@@ -1,0 +1,16 @@
+[
+  {
+    "id": "coach",
+    "name": "Renee Coleman",
+    "segment": "Buyer coach / advisory program (Advisor tier target)",
+    "bio": "Runs a paid 6-month cohort program for first-time buyers (25 active clients, $6k each). Today her team of two analysts reads BizBuySell alerts and broker emails by hand, builds each client a shortlist in a Google Sheet, and reviews deals on Zoom. Clients complain the shortlist is slow and inconsistent. She cares about her brand, client results and analyst hours.",
+    "clients": ["jess", "dave", "andrei"]
+  },
+  {
+    "id": "searchfund",
+    "name": "Owen Park & Lila Grant",
+    "segment": "Search-fund team (Team tier target)",
+    "bio": "Two-person traditional search fund backed by 12 investors, 14 months into the search, Texas and Southeast home & B2B services, $1.5M-$4M EBITDA. They pay for Grata and a CRM (DealCloud is too expensive, they use Airtable). They send 300 owner letters a month via a virtual assistant and track everything in Airtable.",
+    "buyBox": { "experience": "experienced", "liquidCash": 1200000, "personalReserve": 200000, "minPrice": 3000000, "maxPrice": 6000000, "minSde": 900000, "ownerSalary": 180000, "industries": ["hvac_plumbing", "pest_control", "b2b_services", "landscaping"], "excludedIndustries": ["restaurant", "retail", "ecommerce"], "states": ["TX", "OK", "GA", "FL", "NC", "TN"], "ownerRole": "semi_absentee", "riskAppetite": 2, "notes": "" }
+  }
+]

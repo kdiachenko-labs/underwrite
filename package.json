@@ -1,0 +1,64 @@
+{
+  "name": "underwrite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Find a small business worth buying and take it from first look to closing. Single-user, self-hosted, AI optional.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kdiachenko-labs/underwrite.git"
+  },
+  "homepage": "https://github.com/kdiachenko-labs/underwrite#readme",
+  "bugs": {
+    "url": "https://github.com/kdiachenko-labs/underwrite/issues"
+  },
+  "keywords": [
+    "business-acquisition",
+    "sba",
+    "small-business",
+    "deal-pipeline",
+    "underwriting",
+    "self-hosted",
+    "mcp"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "ai:check": "tsx --conditions=react-server scripts/ai-check.mts",
+    "eval:extract": "tsx --conditions=react-server scripts/eval-extract.mts",
+    "mcp": "tsx mcp/server.ts",
+    "mcp:smoke": "tsx scripts/mcp-smoke.mts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "better-sqlite3": "^12.11.1",
+    "dotenv": "^18.0.10",
+    "next": "15.5.29",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "server-only": "^0.0.1",
+    "unpdf": "1.6.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.29",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^4.1.12"
+  }
+}
