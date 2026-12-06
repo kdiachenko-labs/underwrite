@@ -41,6 +41,7 @@ export async function POST(req: Request) {
     input.text = body.text ?? "";
     input.cash = body.cash && body.cash > 0 ? body.cash : null;
   }
+  if (isSetUp()) input.buyBox = getBuyBox();
   const r = await checkDeal(input);
   if (!r.ok) return NextResponse.json({ error: r.error, hint: r.hint }, { status: 422 });
   const sourceUrl = r.read.source === "url" ? (input.text ?? "").trim() : null;

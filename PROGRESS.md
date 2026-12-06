@@ -5,6 +5,15 @@ Newest first. Times are US Pacific.
 ## Not yet checked
 - **The AI path against the live API.** It's type-checked and falls back to the rules engine on any error. With a funded key, run `npm run ai:check`.
 
+## 2026-12-06 — Fixes from a first-time buyer walkthrough
+Installed from GitHub into an empty folder and used it as a first-time buyer ($180k cash, home services in the Southeast).
+- **One deal, one set of numbers.** Check a deal valued the business with an industry manager's salary ($72k); the pipeline and fit used the buyer's own ($90k). The same deal read "1.31x, bankable" on one screen and "not SBA-financeable" on another, with different walk-away and opening prices. Once a buy box exists, every number now uses the buyer's salary, and the deal path's opening offer is the one Check a deal shows.
+- **Owner's hours are read from the text** ("about 30 hours a week" → part-time). Transition advice now differs for full-time, part-time, unknown and absentee owners instead of saying "works full-time" when the listing doesn't say.
+- **Buying power** on Today is rounded like the setup screen ($1.67M vs $1.65M before). The standby seller-note figure explains the rule and that many sellers say no.
+- **Broker drafts** name up to four industries and say regions ("the Southeast") instead of listing every state code.
+- **npm audit: 0 vulnerabilities** (was 4: cross-spawn and minimatch updated; postcss pinned to 8.5.34 through an override, since Next 15 ships an older one).
+- 5 new tests (125 in all); tsc, eslint and the production build pass.
+
 ## 2026-12-04 — Removed third-party content; privacy check
 - Removed the 20 real deals copied from a paid newsletter (`research/virtual-users/smb-deal-hunter-*.csv`), the study built on them (`buybox-*`) and the Deal Check run over them (`research/deal-check/`). The write-ups that cite them now say the deals aren't included.
 - Removed the old hosted-service business plan (docs 01–06: market research, strategy, go-to-market, legal-risk notes, Scout pricing, launch plan). References now point at docs 07–09.

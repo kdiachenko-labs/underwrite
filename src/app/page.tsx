@@ -122,12 +122,13 @@ export default function Today() {
         <div className="space-y-6">
           <Card className="p-5">
             <SectionHeader title="What you can afford" right={<Link href="/buy-box" className="text-xs font-medium text-brand-700 hover:underline">Edit buy box</Link>} />
-            <div className="num text-3xl font-semibold text-slate-900">{fmtMoney(aff.maxPrice, { compact: true })}</div>
+            {/* Rounded to $50k, the same way the setup screen and the buy box show it. */}
+            <div className="num text-3xl font-semibold text-slate-900">about {fmtMoney(Math.round(aff.maxPrice / 50_000) * 50_000, { compact: true })}</div>
             <p className="mt-1 text-sm text-slate-600">
               highest price with {fmtMoney(aff.usableCash, { compact: true })} cash down (keeping {fmtMoney(bb.personalReserve, { compact: true })} in reserve) and an SBA 7(a) loan.
             </p>
             <div className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm">
-              <Row label="With a standby seller note" value={fmtMoney(aff.maxPriceWithStandbyNote, { compact: true })} />
+              <Row label={<span>If the seller carries a standby note<span className="block text-xs text-slate-500">A seller loan with no payments for the first 2 years can cover half the SBA down payment. Many sellers say no.</span></span>} value={`about ${fmtMoney(Math.round(aff.maxPriceWithStandbyNote / 50_000) * 50_000, { compact: true })}`} />
               <Row label="Cash flow (SDE) needed at that price" value={`≥ ${fmtMoney(aff.sdeNeededForMaxPrice, { compact: true })}`} />
               <Row label="Your target price range" value={`${fmtMoney(bb.minPrice, { compact: true })}–${fmtMoney(bb.maxPrice, { compact: true })}`} />
             </div>
@@ -202,7 +203,7 @@ function Row({ label, value }: { label: React.ReactNode; value: string }) {
   return (
     <div className="flex items-center justify-between gap-4">
       <span className="text-slate-600">{label}</span>
-      <span className="num font-semibold text-slate-900">{value}</span>
+      <span className="num shrink-0 whitespace-nowrap font-semibold text-slate-900">{value}</span>
     </div>
   );
 }

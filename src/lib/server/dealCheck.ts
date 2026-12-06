@@ -4,7 +4,7 @@ import "server-only";
 
 import { fmtMoney } from "../format";
 import { runDealCheck, type DealCheck } from "../pe";
-import type { DealFacts } from "../types";
+import type { BuyBox, DealFacts } from "../types";
 import { aiErrorMessage, aiExtractFacts, aiExtractFactsFromFile, aiPeMemo, type ExtractFileType } from "./ai";
 import { hasAiKey } from "./env";
 import { fetchListing } from "./fetchListing";
@@ -14,6 +14,8 @@ export interface CheckInput {
   text?: string;
   file?: { name: string; type: string; bytes: Uint8Array };
   cash?: number | null;
+  /** The buyer's buy box: when set, every number uses their salary and preferences. */
+  buyBox?: BuyBox;
 }
 
 export interface ReadInfo {
@@ -136,7 +138,8 @@ export function modelSummary(c: DealCheck): string {
 export async function checkDeal(input: CheckInput): Promise<CheckResult> {
   const r = await readDeal(input);
   if (!r.ok) return r;
-  const check = runDealCheck(r.facts, { cash: input.cash ?? null });
+  const bb = input.buyBox && input.cash ? { ...input.buyBox, liquidCash: input.cash + input.buyBox.personalReserve } : input.buyBox;
+  const check = runDealCheck(r.facts, { cash: input.cash ?? null, buyBox: bb });
   if (hasAiKey() && check.decision !== "insufficient") {
     try {
       const memo = await aiPeMemo(modelSummary(check), r.text);

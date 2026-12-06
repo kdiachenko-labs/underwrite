@@ -4,9 +4,11 @@
 
 import { SBA_RULES } from "../config/sba";
 import { benchmarkFor } from "../config/benchmarks";
+import { REGIONS } from "../config/regions";
 import { computeFinancing, defaultWorkingCapital } from "../engine/financing";
 import { buildPlaybook } from "../engine/playbook";
 import { fmtMoney, fmtX } from "../format";
+import { runDealCheck } from "../pe";
 import type { Analysis, BuyBox, DealStatus } from "../types";
 
 export interface Draft {
@@ -81,8 +83,24 @@ const ORDER: DealStatus[] = ["new", "reviewing", "contacted", "loi", "diligence"
 
 function industries(bb: BuyBox, fallback: string) {
   if (!bb.industries.length) return fallback.toLowerCase();
-  const names = bb.industries.slice(0, 3).map((k) => benchmarkFor(k).label.split(" (")[0].split(" / ")[0].toLowerCase().replace(/\bhvac\b/, "HVAC").replace(/\bb2b\b/, "B2B"));
+  const names = bb.industries.slice(0, 4).map((k) => benchmarkFor(k).label.split(" (")[0].split(" / ")[0].toLowerCase().replace(/\bhvac\b/, "HVAC").replace(/\bb2b\b/, "B2B"));
   return names.length > 1 ? `${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}` : names[0];
+}
+
+/** Where the buyer is looking, the way a person says it: "the Southeast", "Texas and Oklahoma", not nine state codes. */
+export function whereLooking(states: string[]): string {
+  if (!states.length) return "the US";
+  const left = new Set(states);
+  const parts: string[] = [];
+  for (const r of REGIONS) {
+    if (r.states.every((s) => left.has(s))) {
+      parts.push(r.label === "Texas & South Central" ? "Texas and the South Central states" : `the ${r.label}`);
+      r.states.forEach((s) => left.delete(s));
+    }
+  }
+  parts.push(...left);
+  if (parts.length > 4) return "several states";
+  return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} or ${parts[parts.length - 1]}` : parts[0];
 }
 
 export function buildDealPath(input: PathInput): PathStage[] {
@@ -109,6 +127,8 @@ export function buildDealPath(input: PathInput): PathStage[] {
   const offerLow = a.valuation.fairPriceLow;
   const offerHigh = a.valuation.fairPriceHigh;
   const price = a.structure.purchasePrice;
+  // The same opening offer Check a deal shows for this buyer, so the two screens agree.
+  const opening = a.facts.askingPrice ? runDealCheck(a.facts, { buyBox: bb }).suggestions.openingOffer : null;
 
   const stages: Omit<PathStage, "state">[] = [];
 
@@ -204,7 +224,7 @@ ${name}
           subject: `${f.title}${p.sourceRef ? ` (ref ${p.sourceRef})` : ""}: NDA and CIM request`,
           body: `${v.hi}
 
-${v.intro(`your listing for ${f.title}${p.sourceLabel ? ` on ${p.sourceLabel}` : ""}`)} ${we ? "We're" : "I'm"} actively looking to buy ${bb.industries.length ? `${/^(hvac|[aeiou])/i.test(industries(bb, f.industryLabel)) ? "an" : "a"} ${industries(bb, f.industryLabel)} business` : "a business"} in ${bb.states.length ? bb.states.join(", ") : "the US"}, and this one fits what ${we ? "we're" : "I'm"} looking for.
+${v.intro(`your listing for ${f.title}${p.sourceLabel ? ` on ${p.sourceLabel}` : ""}`)} ${we ? "We're" : "I'm"} actively looking to buy ${bb.industries.length ? `${/^(hvac|[aeiou])/i.test(industries(bb, f.industryLabel)) ? "an" : "a"} ${industries(bb, f.industryLabel)} business` : "a business"} in ${whereLooking(bb.states)}, and this one fits what ${we ? "we're" : "I'm"} looking for.
 
 A bit about ${we ? "us" : "me"}:
 ${credibility.map((c) => `• ${c}`).join("\n")}
@@ -325,7 +345,7 @@ ${name}`,
     goal: "A non-binding LOI that wins exclusivity and protects you in diligence.",
     tasks: [
       offerLow && offerHigh
-        ? `Fair range for this business: ${fmtMoney(offerLow, { compact: true })}–${fmtMoney(offerHigh, { compact: true })} (industry multiples).${price > offerHigh ? ` The asking price is above it; open near ${fmtMoney(Math.round((offerLow + offerHigh) / 2 / 10_000) * 10_000, { compact: true })} and explain why.` : ""}`
+        ? `Fair range for this business: ${fmtMoney(offerLow, { compact: true })}–${fmtMoney(offerHigh, { compact: true })} (industry multiples).${price > offerHigh ? ` The asking price is above it; open near ${fmtMoney(opening ?? Math.round((offerLow + offerHigh) / 2 / 10_000) * 10_000, { compact: true })} and explain why.` : ""}`
         : "Set your offer once you have real SDE from the tax returns.",
       "Include: SBA financing contingency, QoE and diligence contingency, 60–90 days exclusivity, seller transition and non-compete.",
       "Ask for a seller note, part of it on full standby (helps the SBA equity rule).",

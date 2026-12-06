@@ -54,8 +54,9 @@ export function completeness(f: DealFacts) {
   return { have, missing, pct: Math.round((have.length / (have.length + missing.length)) * 100) };
 }
 
-export function assessQoe(f: DealFacts): QoeResult {
-  const mc = managerCost(f);
+/** `runCost`: what running the business costs a year; the buyer's own salary when we know it, else an industry manager. */
+export function assessQoe(f: DealFacts, runCost?: number): QoeResult {
+  const mc = runCost != null && runCost > 0 ? runCost : managerCost(f);
   const b = benchmarkFor(f.industry);
   const sde = f.sde != null && f.sde > 0 ? f.sde : null;
   const margin = sde != null && f.revenue ? (sde / f.revenue) * 100 : null;

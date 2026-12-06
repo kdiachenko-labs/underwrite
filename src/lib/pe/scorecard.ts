@@ -45,7 +45,7 @@ export function scorecard(f: DealFacts, a: Analysis, q: QoeResult, lbo: LboResul
   lines.push({ key: "earnings", label: "Quality of earnings", score: q.score, weight: 2, why: q.notes[0]?.text ?? `${q.completeness.pct}% of key facts stated` });
   if (lbo) {
     const d1 = lbo.years[0].dscr ?? 0;
-    lines.push({ key: "debt", label: "Pays its loans", score: band(d1, [2, 1.6, 1.35, 1.15]), weight: 2, why: `Year-1 debt coverage ${d1.toFixed(2)}x after paying a manager (lenders want 1.25x, careful buyers ${PE.comfortDscr}x)` });
+    lines.push({ key: "debt", label: "Pays its loans", score: band(d1, [2, 1.6, 1.35, 1.15]), weight: 2, why: `Year-1 debt coverage ${d1.toFixed(2)}x after paying whoever runs it (lenders want 1.25x, careful buyers ${PE.comfortDscr}x)` });
   }
   if (st?.breakevenRevenueDrop != null) {
     lines.push({ key: "downside", label: "Survives a bad year", score: band(st.breakevenRevenueDrop, [0.3, 0.2, 0.12, 0.06]), weight: 1.5, why: `Revenue can fall ${pct(st.breakevenRevenueDrop)} before cash flow stops covering the loans` });

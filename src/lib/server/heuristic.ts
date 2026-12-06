@@ -114,7 +114,9 @@ export function heuristicExtract(text: string, sourceUrl: string | null): DealFa
         : null,
     sellerFinancingNotes: null,
     reasonForSelling: t.match(/reason for selling[:\s]*([^.]{3,80})/i)?.[1]?.trim() ?? null,
-    ownerInvolvement: /owner involvement:?\s*full[- ]time/i.test(t)
+    ownerInvolvement: ownerHours(t) != null
+      ? (ownerHours(t)! >= 35 ? "full_time" : "part_time")
+      : /owner involvement:?\s*full[- ]time/i.test(t)
       ? "full_time"
       : /owner involvement:?\s*(part[- ]time|semi[- ]absentee)/i.test(t)
         ? "part_time"
@@ -142,4 +144,12 @@ export function heuristicExtract(text: string, sourceUrl: string | null): DealFa
     sourceUrl,
     listedBy: null,
   };
+}
+
+/** Weekly hours the listing says the owner works ("owner handles sales, about 30 hours a week"), or null. */
+export function ownerHours(t: string): number | null {
+  const m = t.match(/\b(?:owner|seller)\b[^.\n]{0,100}?\b(?:about|around|approx\.?|approximately|~)?\s?(\d{1,2})(?:\s?[-–]\s?\d{1,2})?\s?(?:hrs|hours)\s?(?:a|per|\/)?\s?(?:week|wk)\b/i);
+  if (!m) return null;
+  const h = Number(m[1]);
+  return h > 0 && h <= 80 ? h : null;
 }

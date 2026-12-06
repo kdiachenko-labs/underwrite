@@ -126,7 +126,7 @@ export function rulesMemo(c: Omit<DealCheck, "memo">, questions: string[]): PeMe
   const thesis = !lbo
     ? `We can't value this yet: ${c.decisionWhy.join("; ").toLowerCase() || "key numbers are missing"}. Get the asking price and the cash flow first.`
     : `${f.title}: ${m(f.askingPrice)} for ${m(pe.qoe.underwritableSde)} of adjusted cash flow (${lbo.entrySdeMultiple.toFixed(1)}x). ` +
-      `With an SBA loan and a paid manager it ${(lbo.years[0].dscr ?? 0) >= 1.25 ? "covers its loans" : "does not cover its loans"} (${(lbo.years[0].dscr ?? 0).toFixed(2)}x) and returns about ${lbo.irr != null ? Math.round(lbo.irr * 100) + "%" : "—"} a year on ${m(lbo.equity)} of your cash. ` +
+      `With an SBA loan, after paying ${m(pe.qoe.managerCost)} a year to run it, it ${(lbo.years[0].dscr ?? 0) >= 1.25 ? "covers its loans" : "does not cover its loans"} (${(lbo.years[0].dscr ?? 0).toFixed(2)}x) and returns about ${lbo.irr != null ? Math.round(lbo.irr * 100) + "%" : "—"} a year on ${m(lbo.equity)} of your cash. ` +
       (r.openingOffer != null ? `Open around ${m(r.openingOffer)}; walk away above ${m(r.walkAway)}.` : "");
   return {
     thesis,
@@ -160,7 +160,7 @@ export function runDealCheck(input: DealFacts, o: DealCheckOptions = {}): DealCh
   const { facts, adjustments, priceEstimated } = normalizeFacts(input);
   const bb = o.buyBox ?? neutralBuyBox(facts, o);
   const numbers = analyzeDeal(facts, bb);
-  const qoe = assessQoe(facts);
+  const qoe = assessQoe(facts, o.buyBox ? bb.ownerSalary : undefined);
   const lbo = runLbo(facts, numbers.structure, numbers.financing, qoe);
   const stress = runStress(facts, numbers.structure, numbers.financing, qoe);
   const card = scorecard(facts, numbers, qoe, lbo, stress);

@@ -105,7 +105,12 @@ export function recommend(f: DealFacts, a: Analysis, q: QoeResult, lbo: LboResul
   const notePct = owner || conc || q.haircutPct >= 10 ? 15 : 10;
   if (ask) structure.push({ term: "Seller note", suggestion: `${notePct}% of the price (${money(round5k(((opening ?? ask) * notePct) / 100))}), 10 years at ${s.sellerNoteRate}%`, why: "Keeps the seller invested in a smooth handover; part of it can count toward the SBA down payment if on full standby." });
   structure.push({ term: "Earnout", suggestion: "Not allowed with an SBA loan. With conventional financing, tie part of the price to next year's revenue", why: "Bridges a gap between your price and the seller's when the future is uncertain." });
-  structure.push({ term: "Seller transition", suggestion: owner ? "Seller stays 6–12 months, then consults; customer and supplier introductions in writing" : "Seller stays 60–90 days", why: owner ? "The owner works full-time in the business: relationships and know-how have to move to you." : "A team already runs it; you need the handover, not the person." });
+  const role = f.ownerInvolvement;
+  structure.push({
+    term: "Seller transition",
+    suggestion: owner ? "Seller stays 6–12 months, then consults; customer and supplier introductions in writing" : role === "part_time" ? "Seller stays 3–6 months, then consults; hands over the work they still do" : "Seller stays 60–90 days",
+    why: role === "full_time" ? "The owner works full-time in the business: relationships and know-how have to move to you." : role === "unknown" ? "The listing doesn't say how much the owner works: plan as if relationships and know-how sit with them until you learn otherwise." : role === "part_time" ? "The owner still works part-time in it: whatever they do (often sales and key relationships) has to move to you or a hire." : "A team already runs it; you need the handover, not the person.",
+  });
   structure.push({ term: "Working capital", suggestion: `Normal working capital stays in the business (a "peg"); budget ${money(s.workingCapital)} of your own on top`, why: "Without a peg the seller can collect receivables and leave you short in month one." });
   if (conc) structure.push({ term: "Key customer", suggestion: "Close only after the top customer confirms they'll stay (or the contract is assignable)", why: `${f.customerConcentrationPct}% of revenue depends on it.` });
   structure.push({ term: "Non-compete", suggestion: "Seller and family: 5 years, within the market area", why: "Protects the goodwill you are paying for." });

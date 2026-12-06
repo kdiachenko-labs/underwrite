@@ -191,7 +191,7 @@ export function DealCheckApp({ example, aiOn, defaultCash }: { example: string; 
               ["Seller note", money(c.numbers.financing.sellerNote)],
               ["SBA loan", `${money(c.numbers.financing.sbaLoan)} at ${fmtPct(c.numbers.financing.sbaRate, 2)}, ${c.numbers.structure.sbaYears} years`],
               ["Loan payments", `${money(c.numbers.financing.annualDebtService)} a year`],
-              ["Pays its loans (DSCR)", `${fmtX(c.numbers.financing.dscr)} after a ${money(c.numbers.structure.ownerSalary)} manager · lenders want 1.25x`],
+              ["Pays its loans (DSCR)", `${fmtX(c.numbers.financing.dscr)} after paying ${money(c.numbers.structure.ownerSalary)} a year to run it · lenders want 1.25x`],
               ["Price vs industry", c.numbers.valuation.sdeMultiple ? `${fmtX(c.numbers.valuation.sdeMultiple)} cash flow vs ${fmtX(c.numbers.valuation.benchmark.low)}–${fmtX(c.numbers.valuation.benchmark.high)} typical` : "—"],
             ]} />
             {c.numbers.flags.length > 0 && (
@@ -219,7 +219,7 @@ export function DealCheckApp({ example, aiOn, defaultCash }: { example: string; 
                   ["Stated cash flow", money(c.pe.qoe.reportedSde)],
                   ["Haircut", c.pe.qoe.haircutPct ? `${c.pe.qoe.haircutPct}%` : "none"],
                   ["Cash flow we underwrite", money(c.pe.qoe.underwritableSde)],
-                  ["Manager to replace the owner", money(c.pe.qoe.managerCost)],
+                  ["Pay for whoever runs it (you or a manager)", money(c.pe.qoe.managerCost)],
                   ["EBITDA after the manager", money(c.pe.qoe.underwritableEbitda)],
                 ]} />
                 {c.pe.qoe.haircutReasons.map((r) => <p key={r} className="mt-1 text-xs text-slate-600">· {r}</p>)}
