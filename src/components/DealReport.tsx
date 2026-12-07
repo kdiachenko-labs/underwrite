@@ -351,7 +351,11 @@ function AiSummary({ review, playbook, state, error, aiEnabled, first, onRun }: 
           </span>
         )}
         {state === "error" && <span className="text-amber-700">AI review unavailable: {error} Showing the built-in analysis instead.</span>}
-        {!aiEnabled && <span className="text-slate-400">Built-in analysis. Add ANTHROPIC_API_KEY to config.env for an AI analyst review.</span>}
+        {!aiEnabled && (
+          <span className="text-slate-400">
+            Built-in analysis. <Link href="/settings#ai" className="text-brand-700 underline">Add an API key in Settings</Link> for an AI analyst review.
+          </span>
+        )}
       </div>
     </div>
   );

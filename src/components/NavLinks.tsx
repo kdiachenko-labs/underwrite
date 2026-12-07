@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/deals", label: "Pipeline" },
   { href: "/buy-box", label: "My buy box" },
   { href: "/learn", label: "Learn" },
+  { href: "/settings", label: "Settings" },
 ];
 
 export function NavLinks() {

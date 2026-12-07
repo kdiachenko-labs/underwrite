@@ -68,4 +68,43 @@ describe("teaser formats", () => {
     expect(f.revenue).toBe(2_100_000);
     expect(f.revenueTrend).toBe("stable");
   });
+
+  it("does not steal the next field when SDE/EBITDA say Not Disclosed and ignores Contractors in employee counts", () => {
+    const f = heuristicExtract(
+      [
+        "Indoor Family Play Center",
+        "Irvine, CA",
+        "Asking Price:",
+        "$680,000",
+        "Cash Flow (SDE):",
+        "Not Disclosed",
+        "EBITDA:",
+        "Not Disclosed",
+        "Gross Revenue:",
+        "$620,000",
+        "Established:",
+        "2024",
+        "Inventory:",
+        "$10,000",
+        "Included in asking price",
+        "Employees:",
+        "4 (2 Full-time, 1 Part-time, 1 Contractors)",
+        "Reason for Selling:",
+        "Relocating out of state",
+        "Business Location",
+        "Location:",
+        "Irvine, CA",
+      ].join("\n"),
+      null,
+    );
+    expect(f.industry).toBe("other");
+    expect(f.askingPrice).toBe(680_000);
+    expect(f.revenue).toBe(620_000);
+    expect(f.sde).toBeNull();
+    expect(f.ebitda).toBeNull();
+    expect(f.inventoryIncluded).toBe(true);
+    expect(f.inventoryValue).toBe(10_000);
+    expect(f.recurringRevenue).toBeNull();
+    expect(f.reasonForSelling).toBe("Relocating out of state");
+  });
 });

@@ -17,6 +17,27 @@ function getClient(): Anthropic {
   return client;
 }
 
+/** Drop the cached SDK client after the user updates or removes their API key in Settings. */
+export function resetAiClient(): void {
+  client = null;
+}
+
+/** Minimal ping to verify the configured API key works and has credits. */
+export async function testAiConnection(): Promise<{ ok: true; model: string } | { ok: false; error: string }> {
+  if (!hasAiKey()) return { ok: false, error: "No API key configured." };
+  const model = aiModel("extract");
+  try {
+    const res = await getClient().messages.create({
+      model,
+      max_tokens: 8,
+      messages: [{ role: "user", content: "Reply OK." }],
+    });
+    return { ok: true, model: res.model };
+  } catch (e) {
+    return { ok: false, error: aiErrorMessage(e) };
+  }
+}
+
 export class AiUnavailableError extends Error {}
 
 /** One AI call's token use, for `npm run ai:check` and the optional log (UNDERWRITE_AI_LOG=1). */

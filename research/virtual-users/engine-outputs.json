@@ -755,7 +755,7 @@
     "cashAfterDebt": 155213,
     "maxPriceAt125": 2330000,
     "flags": [
-      "[high] Not SBA-eligible: Since March 1, 2026, SBA 7(a) borrowers must be 100% owned by U.S. citizens or nationals (green-card holders are no longer eligible). Expect conventional terms: typically 20–30% down, shorter amortization and higher payments — this deal needs re-underwriting on that basis.",
+      "[high] Not SBA-eligible: Your buy box is set to non-SBA-eligible ownership. Since March 1, 2026, SBA 7(a) borrowers must be 100% owned by U.S. citizens or nationals (green-card holders are no longer eligible). Expect conventional terms: typically 20–30% down, shorter amortization and higher payments — this deal needs re-underwriting on that basis. (If all owners are U.S. citizens or nationals, update this in My buy box.)",
       "[low] No seller financing: The seller isn't offering a note. Seller notes keep the seller invested in a smooth handover — ask anyway."
     ],
     "summary": "Car wash business at $1.9M with $520k SDE (3.65x). For your buy box it's possible but needs answers first: misses your buy box on sba financeable; not sba-eligible.",

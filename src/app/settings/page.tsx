@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { AiSettingsCard } from "@/components/AiSettingsCard";
 import { SampleDataButton } from "@/components/SampleDataButton";
 import { Card, SectionHeader } from "@/components/ui";
 import { dbPath, getOwnerName, hasSampleDeals, listDeals } from "@/lib/server/db";
-import { aiModel, hasAiKey } from "@/lib/server/env";
+import { aiKeyHint, aiModel, hasAiKey } from "@/lib/server/env";
 import { countRealImports, fictionalListingsOn, listImports, listSearches } from "@/lib/server/scoutDb";
 
 export default function SettingsPage() {
@@ -55,16 +56,14 @@ export default function SettingsPage() {
         </div>
       </Card>
 
-      <Card className="p-5">
-        <SectionHeader title="AI (optional)" />
-        {ai ? (
-          <p className="text-sm text-slate-700">An Anthropic API key is set. AI reads messy emails, PDFs and screenshots and writes the analyst memo (model: <span className="font-mono text-xs">{aiModel()}</span>). The numbers always come from fixed calculations, never from the AI.</p>
-        ) : (
-          <p className="text-sm text-slate-700">
-            No AI key: everything works, and listings are read with rules (check the numbers it found). To add AI, put <code className="rounded bg-slate-100 px-1">ANTHROPIC_API_KEY=sk-ant-…</code> in a file called <code className="rounded bg-slate-100 px-1">config.env</code> in the project folder and restart. Expect roughly 10–15 cents per deal.
-          </p>
-        )}
-      </Card>
+      <div id="ai">
+        <AiSettingsCard
+          initialEnabled={ai}
+          initialKeyHint={aiKeyHint()}
+          initialDefaultModel={aiModel()}
+          initialExtractModel={aiModel("extract")}
+        />
+      </div>
 
       <Card className="p-5">
         <SectionHeader title="Running it on a server" />

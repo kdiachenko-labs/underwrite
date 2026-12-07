@@ -16,13 +16,20 @@ function parseMoney(raw: string): number | null {
   return Math.round(v);
 }
 
+const DISQUALIFYING_GAP = /\b(not disclosed|undisclosed|n\/a|none|tbd|contact|upon request|asking|revenue|sales|cash flow|sde|ebitda|inventory|ff&e|rent|established|employees)\b/i;
+
 function findMoney(text: string, labels: string[]): number | null {
   for (const label of labels) {
-    // A year in brackets may sit between the label and the amount: "Gross Revenue (2025): $2.1M".
-    const re = new RegExp(`${label}(?:\\s*\\((?:fy\\s*|ttm\\s*)?\\d{4}\\))?[^$\\d\\n]{0,40}(\\$\\s?[\\d,.]+\\s*(?:k|m|mm|million|thousand)?)`, "i");
-    const m = text.match(re);
-    if (m) {
-      const v = parseMoney(m[1]);
+    // Allow a year or acronym in brackets ("Gross Revenue (2025): $2.1M", "Cash Flow (SDE):\n$310,000")
+    // and at most one line break between the label and the amount (BizBuySell's "Label:\n$Amount" format),
+    // but never cross over "Not Disclosed" or another financial label.
+    const re = new RegExp(
+      `\\b${label}(?:\\s*\\([^)\\n]{1,25}\\))?([^$\\d\\r\\n]{0,40}|[^$\\d\\r\\n]{0,15}\\r?\\n[ \\t]{0,10})(\\$\\s?[\\d,.]+\\s*(?:k|m|mm|million|thousand)?)`,
+      "gi",
+    );
+    for (const m of text.matchAll(re)) {
+      if (DISQUALIFYING_GAP.test(m[1])) continue;
+      const v = parseMoney(m[2]);
       if (v && v > 1000) return v;
     }
   }
@@ -96,24 +103,28 @@ export function heuristicExtract(text: string, sourceUrl: string | null): DealFa
     industryLabel: bench.label,
     city,
     state,
-    askingPrice: findMoney(t, ["asking price", "price", "listed at", "asking"]),
-    revenue: findMoneyBefore(t, ["revenue", "gross sales", "sales"]) ?? findMoney(t, ["gross revenue", "revenue", "gross sales", "sales"]),
+    askingPrice: findMoney(text, ["asking price", "price", "listed at", "asking"]),
+    revenue: findMoneyBefore(t, ["revenue", "gross sales", "sales"]) ?? findMoney(text, ["gross revenue", "revenue", "gross sales", "sales"]),
     sde: findMoneyBefore(t, ["sde", "cash flow", "seller'?s discretionary earnings", "owner'?s benefit"]) ??
-      findMoney(t, ["cash flow", "sde", "seller'?s discretionary earnings", "owner'?s benefit", "discretionary earnings"]),
-    ebitda: findMoney(t, ["ebitda"]),
+      findMoney(text, ["cash flow", "sde", "seller'?s discretionary earnings", "owner'?s benefit", "discretionary earnings"]),
+    ebitda: findMoney(text, ["ebitda"]),
     yearEstablished: year ? parseInt(year[1], 10) : yrsIn ? new Date().getFullYear() - parseInt(yrsIn[1], 10) : null,
     employees: emp ? parseInt(emp[1], 10) : null,
     realEstateIncluded: /real estate (is )?included|includes (the )?real estate|property included/i.test(t) ? true : /real estate (is )?not included|leased/i.test(t) ? false : null,
-    inventoryIncluded: /inventory (is )?included/i.test(t) ? true : /inventory (is )?not included|plus inventory/i.test(t) ? false : null,
-    inventoryValue: findMoney(t, ["inventory"]),
-    ffeValue: findMoney(t, ["ff&e", "furniture, fixtures", "equipment value"]),
+    inventoryIncluded: /inventory (is )?included|inventory:\s*(?:\r?\n\s*)?\$[\d,.]+[^\r\n]*\r?\n\s*included in asking price/i.test(text)
+      ? true
+      : /inventory (is )?not included|plus inventory|inventory:\s*(?:\r?\n\s*)?\$[\d,.]+[^\r\n]*\r?\n\s*not included/i.test(text)
+        ? false
+        : null,
+    inventoryValue: findMoney(text, ["inventory"]),
+    ffeValue: findMoney(text, ["ff&e", "furniture, fixtures", "equipment value"]),
     sellerFinancingOffered: /no seller financing|seller financing:?\s*(no\b|not available|none)|seller (will not|won't) (carry|finance)/i.test(t)
       ? false
       : /seller financing:?\s*(is )?(available|offered|yes)|owner financing:?\s*available|seller (will )?(carry|finance)|seller will consider (a )?(seller )?note|open to (a )?(\d+% )?(seller )?note|seller note/i.test(t)
         ? true
         : null,
     sellerFinancingNotes: null,
-    reasonForSelling: t.match(/reason for selling[:\s]*([^.]{3,80})/i)?.[1]?.trim() ?? null,
+    reasonForSelling: text.match(/reason for selling:?\s*(?:\r?\n\s*)?([^.\r\n]{3,120})/i)?.[1]?.trim() ?? null,
     ownerInvolvement: ownerHours(t) != null
       ? (ownerHours(t)! >= 35 ? "full_time" : "part_time")
       : /owner involvement:?\s*full[- ]time/i.test(t)
@@ -136,7 +147,7 @@ export function heuristicExtract(text: string, sourceUrl: string | null): DealFa
         t.match(/\b(?:two|three|four|five|[2-5])\s+(?:customers|clients|builders|accounts|gcs|payers|distributors)\b[^.%]{0,30}?(\d{1,2})\s?%/i);
       return m ? Number(m[1]) : null;
     })(),
-    recurringRevenue: /recurring|contracts?|subscription|membership|maintenance agreement/i.test(t) ? true : null,
+    recurringRevenue: /\b(?:recurring|contracts?|subscriptions?|memberships?|maintenance agreements?)\b/i.test(t) ? true : null,
     homeBased: /home[- ]based/i.test(t) ? true : null,
     franchise: /franchise/i.test(t) ? true : null,
     leaseInfo: t.match(/lease[^.]{0,100}/i)?.[0] ?? null,

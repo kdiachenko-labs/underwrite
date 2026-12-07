@@ -126,6 +126,12 @@ export function DealCheckApp({ example, aiOn, defaultCash }: { example: string; 
           </label>
           <button className="btn-brand ml-auto px-6" disabled={busy || (!text.trim() && !file)} onClick={run}>{busy ? "Checking…" : "Check this deal"}</button>
         </div>
+        {!aiOn && (
+          <p className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600">
+            <span>Reading with built-in rules (no AI key set). Add a Claude API key for messy listings, scanned PDFs, screenshots and a written analyst memo.</span>
+            <Link href="/settings#ai" className="shrink-0 font-medium text-brand-700 hover:underline">Add API key →</Link>
+          </p>
+        )}
         {(busy || res) && (
           <ol className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {STEPS.map((s, i) => {
@@ -139,7 +145,15 @@ export function DealCheckApp({ example, aiOn, defaultCash }: { example: string; 
             })}
           </ol>
         )}
-        {err && (<div className="mt-4 rounded-lg bg-rose-50 px-4 py-3 text-sm text-rose-900"><strong>{err.error}</strong>{err.hint && <p className="mt-0.5 text-rose-800">{err.hint}</p>}</div>)}
+        {err && (
+          <div className="mt-4 rounded-lg bg-rose-50 px-4 py-3 text-sm text-rose-900">
+            <strong>{err.error}</strong>
+            {err.hint && <p className="mt-0.5 text-rose-800">{err.hint}</p>}
+            {!aiOn && /needs the AI/i.test(`${err.error} ${err.hint ?? ""}`) && (
+              <p className="mt-1.5"><Link href="/settings#ai" className="font-medium underline">Add an API key in Settings →</Link></p>
+            )}
+          </div>
+        )}
       </div>
 
       <div ref={top} />
@@ -182,7 +196,14 @@ export function DealCheckApp({ example, aiOn, defaultCash }: { example: string; 
             ]} />
             {c.pe.qoe.completeness.missing.length > 0 && <p className="text-xs text-slate-600"><span className="font-medium">Not in the listing:</span> {c.pe.qoe.completeness.missing.join(", ")}.</p>}
             {c.adjustments.map((n) => <p key={n} className="rounded-lg bg-sky-50 px-3 py-2 text-xs text-sky-900">{n}</p>)}
-            {res.read.notes.map((n) => <p key={n} className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">{n}</p>)}
+            {res.read.notes.map((n) => (
+              <p key={n} className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
+                {n}{" "}
+                {!aiOn && /no AI key/i.test(n) && (
+                  <Link href="/settings#ai" className="font-semibold underline">Turn on AI reading →</Link>
+                )}
+              </p>
+            ))}
           </Section>
 
           <Section n={2} title="The numbers" sub="SBA 7(a) financing as a lender would run it: same math every time, no AI.">

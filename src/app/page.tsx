@@ -156,7 +156,9 @@ export default function Today() {
 
           {!hasAiKey() && (
             <p className="text-xs leading-relaxed text-slate-500">
-              Running without an AI key: everything works, listings are read with rules. Add <code>ANTHROPIC_API_KEY</code> to <code>config.env</code> to read messy emails, PDFs and screenshots better and get the analyst memo in prose.
+              Running without an AI key: everything works, listings are read with rules.{" "}
+              <Link href="/settings#ai" className="font-medium text-brand-700 underline">Add an API key in Settings</Link>{" "}
+              to read messy emails, PDFs and screenshots better and get the analyst memo in prose.
             </p>
           )}
         </div>

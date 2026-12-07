@@ -188,7 +188,7 @@ export function ruleFlags(
   if (s.purchasePrice && s.purchasePrice >= SBA_RULES.qoeRequiredFromPrice && buyBox.sbaEligible !== false)
     add("medium", "Quality of Earnings required", `At ${fmtMoney(s.purchasePrice)}, SBA lenders must order a Quality of Earnings report (SOP 50 10 8.1, deals of ${fmtMoney(SBA_RULES.qoeRequiredFromPrice)}+), and its earnings — not the listing's SDE — set your debt coverage. Budget for it and expect add-backs to be cut.`);
   if (buyBox.sbaEligible === false)
-    add("high", "Not SBA-eligible", `${SBA_RULES.citizenshipRule} Expect conventional terms: typically 20–30% down, shorter amortization and higher payments — this deal needs re-underwriting on that basis.`);
+    add("high", "Not SBA-eligible", `Your buy box is set to non-SBA-eligible ownership. ${SBA_RULES.citizenshipRule} Expect conventional terms: typically 20–30% down, shorter amortization and higher payments — this deal needs re-underwriting on that basis. (If all owners are U.S. citizens or nationals, update this in My buy box.)`);
   if (!fin.withinSbaCap) add("critical", "Above SBA loan cap", "The SBA 7(a) portion exceeds $5M. You'd need conventional debt, a lot more equity, or — if real estate or equipment is included — a 504 loan alongside (up to $10M combined since July 2026).");
 
   if (val.position === "above" && val.sdeMultiple != null)
