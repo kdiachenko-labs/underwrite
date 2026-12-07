@@ -52,7 +52,7 @@
     "sbaLoan": 569717,
     "annualDebtService": 98873,
     "cashAfterDebt": 49127,
-    "maxPriceAt125": 765000,
+    "maxPriceAt125": 770000,
     "flags": [
       "[low] Home-based: Check what actually transfers: customers, phone numbers, licences, vendor accounts."
     ],
@@ -126,7 +126,7 @@
     "sbaLoan": 3274250,
     "annualDebtService": 567194,
     "cashAfterDebt": 212806,
-    "maxPriceAt125": 3960000,
+    "maxPriceAt125": 3985000,
     "flags": [
       "[high] Customer concentration: 45% of revenue comes from the largest customer(s). Losing one would break the debt coverage — lenders will ask about it.",
       "[medium] Quality of Earnings required: At $3,600,000, SBA lenders must order a Quality of Earnings report (SOP 50 10 8.1, deals of $3,000,000+), and its earnings — not the listing's SDE — set your debt coverage. Budget for it and expect add-backs to be cut."
@@ -205,7 +205,7 @@
     "sbaLoan": 2542446,
     "annualDebtService": 441819,
     "cashAfterDebt": 188181,
-    "maxPriceAt125": 3305000,
+    "maxPriceAt125": 3320000,
     "flags": [
       "[medium] Key-person / relationship risk: Clients may be loyal to the owner personally. Ask which relationships the owner holds, plan a long transition, and consider an earn-in via a seller note (earnouts aren't allowed with SBA)."
     ],
@@ -282,7 +282,7 @@
     "sbaLoan": 2218109,
     "annualDebtService": 383724,
     "cashAfterDebt": 106276,
-    "maxPriceAt125": 2450000,
+    "maxPriceAt125": 2455000,
     "flags": [
       "[medium] Customer concentration: 38% of revenue from the largest customer(s). Check contract terms and change-of-control clauses.",
       "[medium] Owner-dependent: The seller works full-time in the business. Budget for a manager's salary and a long transition.",
@@ -438,7 +438,7 @@
     "sbaLoan": 866426,
     "annualDebtService": 150455,
     "cashAfterDebt": 159545,
-    "maxPriceAt125": 1615000,
+    "maxPriceAt125": 1640000,
     "flags": [
       "[medium] Owner-dependent: The seller works full-time in the business. Budget for a manager's salary and a long transition.",
       "[medium] Lease terms unknown: Lenders want the lease term to match the 10-year loan. Ask for the lease, remaining term and renewal options."
@@ -517,7 +517,7 @@
     "sbaLoan": 1322757,
     "annualDebtService": 229082,
     "cashAfterDebt": 100918,
-    "maxPriceAt125": 1670000,
+    "maxPriceAt125": 1685000,
     "flags": [
       "[medium] Key-person / relationship risk: Clients may be loyal to the owner personally. Ask which relationships the owner holds, plan a long transition, and consider an earn-in via a seller note (earnouts aren't allowed with SBA)."
     ],
@@ -674,7 +674,7 @@
     "sbaLoan": 1570969,
     "annualDebtService": 271774,
     "cashAfterDebt": 83226,
-    "maxPriceAt125": 1775000,
+    "maxPriceAt125": 1780000,
     "flags": [
       "[high] Priced above market: 3.74x SDE vs a typical 2.00x–3.20x for Landscaping / Lawn care. Fair range on stated SDE: $910,000–$1,456,000.",
       "[medium] Lease terms unknown: Lenders want the lease term to match the 10-year loan. Ask for the lease, remaining term and renewal options."
@@ -753,7 +753,7 @@
     "sbaLoan": 1858905,
     "annualDebtService": 294787,
     "cashAfterDebt": 155213,
-    "maxPriceAt125": 2320000,
+    "maxPriceAt125": 2330000,
     "flags": [
       "[high] Not SBA-eligible: Since March 1, 2026, SBA 7(a) borrowers must be 100% owned by U.S. citizens or nationals (green-card holders are no longer eligible). Expect conventional terms: typically 20–30% down, shorter amortization and higher payments — this deal needs re-underwriting on that basis.",
       "[low] No seller financing: The seller isn't offering a note. Seller notes keep the seller invested in a smooth handover — ask anyway."

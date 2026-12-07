@@ -190,8 +190,8 @@ export function BuyBoxForm({ buyBox, ownerName }: { buyBox: BuyBox; ownerName: s
       <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
         <div className="card p-5">
           <div className="label">With {fmtMoney(aff.usableCash, { compact: true })} to put down you can buy</div>
-          <div className="num text-3xl font-semibold">up to {fmtMoney(aff.maxPrice, { compact: true })}</div>
-          <div className="mt-1 text-sm text-slate-600">or {fmtMoney(aff.maxPriceWithStandbyNote, { compact: true })} if the seller carries a standby note</div>
+          <div className="num text-3xl font-semibold">up to {fmtMoney(Math.round(aff.maxPrice / 50_000) * 50_000, { compact: true })}</div>
+          <div className="mt-1 text-sm text-slate-600">or about {fmtMoney(Math.round(aff.maxPriceWithStandbyNote / 50_000) * 50_000, { compact: true })} if the seller carries a standby note</div>
           <div className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm">
             <div className="flex justify-between"><span className="text-slate-600">SDE needed at that price</span><span className="num font-semibold">≥ {fmtMoney(aff.sdeNeededForMaxPrice, { compact: true })}</span></div>
             <div className="flex justify-between"><span className="text-slate-600">Typical SDE at that price</span><span className="num font-semibold">{fmtMoney(aff.typicalSdeAtMaxPrice.low, { compact: true })}–{fmtMoney(aff.typicalSdeAtMaxPrice.high, { compact: true })}</span></div>

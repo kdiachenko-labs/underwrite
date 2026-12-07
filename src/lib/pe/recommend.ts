@@ -127,7 +127,13 @@ export function recommend(f: DealFacts, a: Analysis, q: QoeResult, lbo: LboResul
   diligence.push({ item: "Licences, permits and contracts: do they transfer?", why: "Some don't, or need approval", when: "diligence" });
   for (const fl of a.flags.filter((x) => x.severity === "high" || x.severity === "critical").slice(0, 3)) diligence.push({ item: `Clear the flag: ${fl.title}`, why: fl.detail, when: "before_loi" });
 
-  const levers = LEVERS[f.industry] ?? ["Raise prices to market", "Turn one-off customers into contracts", "Document processes so the business runs without you"];
+  const rawLevers = LEVERS[f.industry] ?? ["Raise prices to market", "Turn one-off customers into contracts", "Document processes so the business runs without you"];
+  const textBlob = `${f.title} ${f.summary}`.toLowerCase();
+  const levers = rawLevers.map((l) =>
+    f.industry === "landscaping" && /irrigation/i.test(textBlob) && /irrigation/i.test(l)
+      ? "Add complementary off-season or enhancement work (lighting, hardscaping, drainage) to smooth cash flow"
+      : l,
+  );
 
   const mustBeTrue: string[] = [];
   if (sde != null) mustBeTrue.push(`Cash flow of at least ${money(sde)} a year is real and repeatable (tax returns agree).`);

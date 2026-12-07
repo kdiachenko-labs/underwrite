@@ -23,7 +23,7 @@ export default async function LoiPage({ params }: { params: Promise<{ id: string
         sellerNoteStandby={a.structure.sellerNoteStandby}
         sellerNoteRate={a.structure.sellerNoteRate}
         sellerNoteYears={a.structure.sellerNoteYears}
-        sbaLoan={Math.round(a.financing.sbaLoanBase)}
+        sbaLoan={Math.round(a.financing.sbaLoan)}
         inventoryIncluded={a.facts.inventoryIncluded}
         realEstateIncluded={a.facts.realEstateIncluded}
         first={bb.experience === "first_time"}

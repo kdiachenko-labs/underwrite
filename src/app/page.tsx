@@ -103,7 +103,10 @@ export default function Today() {
                   {fresh.slice(0, 5).map((h) => (
                     <Link key={h.listing.key} href={`/scout/${search!.id}/l/${encodeURIComponent(h.listing.key)}`} className="flex items-center gap-3 p-4 hover:bg-slate-50">
                       <div className="min-w-0 flex-1">
-                        <div className="truncate font-medium text-slate-900">{h.listing.facts.title}</div>
+                        <div className="flex items-center gap-2">
+                          <span className="truncate font-medium text-slate-900">{h.listing.facts.title}</span>
+                          {h.listing.isSample && <SampleTag />}
+                        </div>
                         <div className="text-xs text-slate-500">
                           {h.listing.market === "off" ? "Off-market" : "Listed"} · {sourceName(h.listing.sourceId)}
                           {h.listing.facts.askingPrice ? ` · asking ${fmtMoney(h.listing.facts.askingPrice, { compact: true })}` : ""}

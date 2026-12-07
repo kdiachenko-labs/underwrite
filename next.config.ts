@@ -1,4 +1,10 @@
+import path from "path";
+import { config as loadDotenv } from "dotenv";
 import type { NextConfig } from "next";
+
+// Load config.env at startup so middleware (e.g. UNDERWRITE_PASSWORD) sees settings
+// documented in config.env.example without baking secrets into the client bundle.
+loadDotenv({ path: path.join(process.cwd(), "config.env"), quiet: true });
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ["better-sqlite3"],

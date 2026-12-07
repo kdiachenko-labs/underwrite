@@ -2,8 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 import { DEMO_PROFILES } from "../data/samples";
 import { analyzeDeal } from "../engine/analyze";
-import { buildDealPath, whereLooking } from "../scout/path";
+import { buildDealPath, financeability, whereLooking } from "../scout/path";
 import { heuristicExtract, ownerHours } from "../server/heuristic";
+import { looksLikeCsv, splitImport } from "../server/scoutImport";
 import { completeFacts, runDealCheck } from "./index";
 
 // Found by walking through the app as a first-time buyer: Check a deal said "1.31x, bankable"
@@ -30,6 +31,84 @@ describe("one deal, one set of numbers", () => {
     const text = stages.find((s) => s.key === "loi")!.tasks.join(" ");
     expect(text).toContain("open near");
     expect(text).toContain(`$${Math.round(c.suggestions.openingOffer! / 1000)}k`);
+  });
+
+  it("QoE EBITDA, LBO Year 1 EBITDA and Stress base EBITDA agree when stated EBITDA is lower than SDE minus salary", () => {
+    const plumbing = completeFacts({
+      title: "Plumbing & Drain Company",
+      industry: "hvac_plumbing",
+      city: "Tampa",
+      state: "FL",
+      askingPrice: 1_250_000,
+      revenue: 1_780_000,
+      sde: 412_000,
+      ebitda: 318_000,
+      yearEstablished: 2007,
+      employees: 10,
+      ownerInvolvement: "full_time",
+      revenueTrend: "growing",
+    });
+    const c = runDealCheck(plumbing, { buyBox: buyer });
+    expect(c.pe.qoe.underwritableEbitda).toBe(318_000);
+    expect(c.pe.lbo!.years[0].ebitda).toBe(318_000);
+    expect(c.pe.stress!.cases[0].ebitda).toBe(318_000);
+  });
+
+  it("Check a deal lender limit matches deal path financeability ceiling", () => {
+    const landscaping = completeFacts({
+      title: "Commercial Landscaping & Irrigation",
+      industry: "landscaping",
+      city: "Austin",
+      state: "TX",
+      askingPrice: 1_100_000,
+      revenue: 1_650_000,
+      sde: 340_000,
+      yearEstablished: 2011,
+      employees: 12,
+      ownerInvolvement: "part_time",
+      sellerFinancingOffered: true,
+      customerConcentrationPct: 30,
+    });
+    const txBuyer = { ...buyer, industries: ["hvac_plumbing", "pest_control"], states: ["TX"] };
+    const c = runDealCheck(landscaping, { buyBox: txBuyer });
+    const lenderAnchor = c.suggestions.anchors.find((a) => a.label.includes("1.25x"))!.price;
+    const fin = financeability(analyzeDeal(landscaping, txBuyer));
+    expect(lenderAnchor).toBe(fin.maxPrice);
+  });
+
+  it("broker intro draft uses the deal's own industry when outside buy-box industries", () => {
+    const landscaping = completeFacts({
+      title: "Commercial Landscaping & Irrigation",
+      industry: "landscaping",
+      industryLabel: "Landscaping / Lawn care",
+      city: "Austin",
+      state: "TX",
+      askingPrice: 1_100_000,
+      revenue: 1_650_000,
+      sde: 340_000,
+    });
+    const txBuyer = { ...buyer, industries: ["hvac_plumbing", "pest_control"], states: ["TX"] };
+    const stages = buildDealPath({ analysis: analyzeDeal(landscaping, txBuyer), buyBox: txBuyer, buyerName: "Alex Morgan", market: "on" });
+    const intro = stages[0].drafts.find((d) => d.id === "broker_intro")!.body;
+    expect(intro).toContain("landscaping business");
+    expect(intro).not.toContain("HVAC or pest control");
+  });
+});
+
+describe("pasted listing imports and classification", () => {
+  it("does not misclassify single-paragraph listings with commas and dollar amounts as CSV", () => {
+    const single = "Alamo City HVAC & Duct Services, San Antonio, TX. Asking $950,000, Revenue $1,500,000, Cash Flow $310,000.";
+    expect(looksLikeCsv(single)).toBe(false);
+    expect(splitImport(single)).toHaveLength(1);
+    const two = `${single}\n---\nSunset Taco Bistro, Austin, TX. Asking $400,000, Revenue $850,000, SDE $130,000.`;
+    expect(looksLikeCsv(two)).toBe(false);
+    expect(splitImport(two)).toHaveLength(2);
+    expect(heuristicExtract("Sunset Taco Bistro, Austin, TX. Asking $400,000, SDE $130,000.", null).industry).toBe("restaurant");
+  });
+
+  it("never produces an empty title when the first line starts with a location separator", () => {
+    const f = heuristicExtract(", Austin, TX. Asking $900,000, SDE $280,000. HVAC company.", null);
+    expect(f.title.trim().length).toBeGreaterThan(0);
   });
 });
 

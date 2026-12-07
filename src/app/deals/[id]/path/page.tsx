@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DealHeader } from "@/components/DealHeader";
@@ -9,6 +10,11 @@ import { getBuyBox, getDeal, getOwnerName, listDealEvents } from "@/lib/server/d
 import { hasAiKey } from "@/lib/server/env";
 import { dealPath } from "@/lib/server/pipeline";
 import { listDrafts } from "@/lib/server/scoutDb";
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const deal = getDeal(Number((await params).id));
+  return { title: deal ? `${deal.facts.title} · Path & drafts — Underwrite` : "Deal path — Underwrite" };
+}
 
 export default async function DealPathPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ tone?: string }> }) {
   const sp = await searchParams;

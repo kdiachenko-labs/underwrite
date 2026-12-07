@@ -110,24 +110,27 @@ export function maxPriceForDscr(
   targetDscr: number = SBA_RULES.dscrLenderTarget,
 ): number | null {
   if (sde == null || sde <= 0) return null;
-  const at = (price: number) => {
-    const wcRatio = s.purchasePrice > 0 ? s.workingCapital / s.purchasePrice : 0.05;
+  const defaultWc = s.workingCapital === defaultWorkingCapital(revenue, s.purchasePrice);
+  const wcRatio = s.purchasePrice > 0 ? s.workingCapital / s.purchasePrice : 0.05;
+  const works = (price: number) => {
     const r = computeFinancing(
-      { ...s, purchasePrice: price, workingCapital: price * wcRatio },
+      { ...s, purchasePrice: price, workingCapital: defaultWc ? defaultWorkingCapital(revenue, price) : price * wcRatio },
       sde,
       revenue,
     );
-    return r.dscr ?? 0;
+    return (r.dscr ?? 0) >= targetDscr && r.withinSbaCap;
   };
-  if (at(10_000) < targetDscr) return 0;
+  if (!works(10_000)) return 0;
   let lo = 10_000;
-  let hi = 20_000_000;
+  let hi = 25_000_000;
   for (let i = 0; i < 60; i++) {
     const mid = (lo + hi) / 2;
-    if (at(mid) >= targetDscr) lo = mid;
+    if (works(mid)) lo = mid;
     else hi = mid;
   }
-  return Math.floor(lo / 5_000) * 5_000;
+  let out = Math.floor(lo / 5_000) * 5_000;
+  while (out > 10_000 && !works(out)) out -= 5_000;
+  return out;
 }
 
 export interface Affordability {

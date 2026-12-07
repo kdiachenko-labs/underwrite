@@ -15,7 +15,7 @@ export const INDUSTRY_WORDS: [string, RegExp][] = [
   ["salon_spa", /salon|spa\b|barber|nail/i],
   ["fitness", /\bgym\b|fitness|yoga|pilates/i],
   ["childcare", /child ?care|daycare|preschool|tutoring/i],
-  ["restaurant", /restaurant|cafe|bakery|pizza|bar & grill|food truck|coffee|cater(ing|er)/i],
+  ["restaurant", /restaurant|cafe|bistro|diner|bakery|pizza|bar & grill|food truck|coffee|cater(ing|er)|taco|taqueria|sushi|burger|deli\b|steakhouse|eatery|\bpub\b/i],
   ["ecommerce", /e-?commerce|amazon fba|shopify|online store/i],
   ["saas_digital", /\bsaas\b|software|subscription platform/i],
   ["insurance_agency", /insurance agency/i],

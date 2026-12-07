@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { fmtMoney, fmtX } from "@/lib/format";
 import { sourceName } from "@/lib/scout/sources";
 import type { ScoutHit } from "@/lib/scout/types";
-import { cx, EmptyState, FitScore, VerdictBadge, ResearchBadge, estRange } from "../ui";
+import { cx, EmptyState, FitScore, VerdictBadge, ResearchBadge, SampleTag, estRange } from "../ui";
 
 export function ScoreBadge({ score }: { score: number }) {
   const tone = score >= 75 ? "bg-emerald-600" : score >= 55 ? "bg-amber-500" : "bg-slate-400";
@@ -57,7 +57,8 @@ function HitCard({ h, searchId, dealId, onSave, onDismiss, busy }: { h: ScoutHit
             <MarketBadge market={l.market} estimated={l.estimated} />
             {l.publicRecord && <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-800 ring-1 ring-emerald-200" title={l.publicRecord.dataset}>Real business · public record</span>}
             {h.isNew && <span className="rounded bg-brand-500 px-1.5 py-0.5 text-[10px] font-bold uppercase text-ink-900">New</span>}
-            {l.imported && <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-700">Your import</span>}
+            {l.isSample && <SampleTag />}
+            {l.imported && !l.isSample && <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-700">Your import</span>}
           </div>
           <Link href={detail} className="line-clamp-2 font-semibold text-slate-900 hover:text-brand-700">{f.title}</Link>
           <div className="mt-0.5 text-xs text-slate-500">

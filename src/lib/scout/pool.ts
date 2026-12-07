@@ -245,6 +245,6 @@ export function scoutPool(): ScoutListing[] {
   if (cached) return cached;
   const r = rng(20261126);
   const on = generateOnMarket(r, 130);
-  cached = [...fromSamples(), ...on, ...duplicates(r, on), ...generateOffMarket(r, 40)];
+  cached = [...fromSamples(), ...on, ...duplicates(r, on), ...generateOffMarket(r, 40)].map((l) => ({ ...l, isSample: true }));
   return cached;
 }

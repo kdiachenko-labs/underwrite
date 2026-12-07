@@ -6,6 +6,7 @@ import { RealRecordsPanel } from "@/components/scout/RealRecordsPanel";
 import { ScoutResults } from "@/components/scout/ScoutResults";
 import { WhereToLookCard } from "@/components/scout/WhereToLookCard";
 import { SampleDataButton } from "@/components/SampleDataButton";
+import { SampleTag } from "@/components/ui";
 import { benchmarkFor } from "@/lib/config/benchmarks";
 import { affordability } from "@/lib/engine/financing";
 import { fmtMoney } from "@/lib/format";
@@ -143,7 +144,10 @@ export default async function SearchResults({ params }: { params: Promise<{ id: 
             {run.nearMisses.map((m) => (
               <li key={m.listing.key} className="rounded-lg bg-white p-3 text-sm ring-1 ring-slate-200">
                 <div className="flex items-start justify-between gap-2">
-                  <span className="font-medium text-slate-900">{m.listing.facts.title}</span>
+                  <span className="flex flex-wrap items-center gap-1.5 font-medium text-slate-900">
+                    {m.listing.facts.title}
+                    {m.listing.isSample && <SampleTag />}
+                  </span>
                   <span className="shrink-0 text-xs text-slate-500">fit {m.fit}</span>
                 </div>
                 <div className="mt-0.5 text-xs text-slate-500">{m.listing.facts.industryLabel} · {sourceName(m.listing.sourceId)}{m.listing.market === "off" ? " · off-market" : ""}</div>
@@ -179,7 +183,10 @@ export default async function SearchResults({ params }: { params: Promise<{ id: 
             {run.nearMisses.map((m) => (
               <li key={m.listing.key} className="rounded-lg bg-white p-3 text-sm ring-1 ring-slate-200">
                 <div className="flex items-start justify-between gap-2">
-                  <span className="font-medium text-slate-900">{m.listing.facts.title}</span>
+                  <span className="flex flex-wrap items-center gap-1.5 font-medium text-slate-900">
+                    {m.listing.facts.title}
+                    {m.listing.isSample && <SampleTag />}
+                  </span>
                   <span className="shrink-0 text-xs text-slate-500">fit {m.fit}</span>
                 </div>
                 <div className="mt-0.5 text-xs text-slate-500">{m.listing.facts.industryLabel} · {sourceName(m.listing.sourceId)}{m.listing.market === "off" ? " · off-market" : ""}</div>

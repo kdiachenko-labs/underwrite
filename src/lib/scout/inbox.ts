@@ -215,7 +215,12 @@ function csvRows(text: string): string[][] {
 }
 
 export function looksLikeOwnerList(text: string): boolean {
-  const first = text.trim().split(/\r?\n/)[0] ?? "";
+  const lines = text.trim().split(/\r?\n/).filter((l) => l.trim());
+  if (lines.length < 2) return false;
+  const first = lines[0];
+  if (first.includes("$")) return false;
+  const cells = first.split(",").map((c) => c.trim().replace(/^"|"$/g, ""));
+  if (cells.length < 3 || cells.some((c) => c.length > 40)) return false;
   return /business|company/i.test(first) && /employees|headcount/i.test(first) && !/(asking|price|cash flow|sde)/i.test(first);
 }
 

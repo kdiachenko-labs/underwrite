@@ -21,6 +21,8 @@ export interface ScoutListing {
   listingText: string;
   /** Imported by you. */
   imported?: boolean;
+  /** Fictional sample listing (built-in pool or sample inbox). */
+  isSample?: boolean;
   /** A real business from a public record (not fictional): where to check it. */
   publicRecord?: { dataset: string; url: string; recordId: string };
 }

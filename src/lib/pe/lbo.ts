@@ -103,12 +103,15 @@ export function runLbo(f: DealFacts, s: Structure, fin: FinancingResult, q: QoeR
   const note = schedule(fin.sellerNote, s.sellerNoteRate, s.sellerNoteYears, !s.sellerNoteStandby, H);
   const amort = price / PE.amortYears;
   const revenue0 = f.revenue != null && f.sde ? f.revenue * (sde0 / f.sde) : f.revenue;
+  // When stated EBITDA is lower than SDE − managerCost (e.g. non-salary add-backs or higher
+  // actual management overhead), carry that gap so Year 1 matches QoE's underwritableEbitda.
+  const ebitdaGap = q.underwritableEbitda != null ? Math.max(0, sde0 - q.managerCost - q.underwritableEbitda) : 0;
 
   const years: LboYear[] = [];
   for (let t = 1; t <= H; t++) {
     const k = Math.pow(1 + g, t - 1);
     const sde = sde0 * k;
-    const ebitda = sde - q.managerCost * Math.pow(1 + PE.wageGrowth, t - 1);
+    const ebitda = sde - q.managerCost * Math.pow(1 + PE.wageGrowth, t - 1) - ebitdaGap * k;
     const a = sba[t - 1];
     const n = note[t - 1];
     const interest = a.interest + (s.sellerNoteStandby ? 0 : n.interest);

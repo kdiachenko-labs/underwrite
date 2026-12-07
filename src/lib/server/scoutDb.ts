@@ -153,7 +153,7 @@ export function listImports(): ImportedListing[] {
     return {
       key: `imp-${r.id}`, importId: r.id, createdAt: r.created_at, extraction: r.extraction, meta,
       sourceId: r.source_id, sourceRef: `IMPORT-${r.id}`, market: meta.market ?? "on", daysAgo: days,
-      facts: JSON.parse(r.facts), estimated: !!meta.estimated, signals: meta.signals ?? [], contact: meta.contact ?? null, listingText: r.raw_text, imported: true,
+      facts: JSON.parse(r.facts), estimated: !!meta.estimated, signals: meta.signals ?? [], contact: meta.contact ?? null, listingText: r.raw_text, imported: true, isSample: Boolean(meta.sample),
       ...(meta.publicRecord ? { publicRecord: meta.publicRecord } : {}),
     };
   });

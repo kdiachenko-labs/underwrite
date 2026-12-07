@@ -11,8 +11,8 @@ export function middleware(req: NextRequest) {
   const password = process.env.UNDERWRITE_PASSWORD;
   if (password) {
     const [scheme, encoded] = (req.headers.get("authorization") ?? "").split(" ");
-    const given = scheme === "Basic" && encoded ? atob(encoded).split(":").slice(1).join(":") : null;
-    if (given !== password) {
+    const given = scheme === "Basic" && encoded ? decodeBasicPassword(encoded) : null;
+    if (given == null || !constantTimeEqual(given, password)) {
       return new NextResponse("Password required", { status: 401, headers: { "WWW-Authenticate": 'Basic realm="Underwrite"' } });
     }
   }
@@ -24,6 +24,26 @@ export function middleware(req: NextRequest) {
     if (!sameOrigin) return NextResponse.json({ error: "Changes are only accepted from Underwrite's own pages." }, { status: 403 });
   }
   return NextResponse.next();
+}
+
+function decodeBasicPassword(encoded: string): string | null {
+  try {
+    const raw = atob(encoded);
+    const colon = raw.indexOf(":");
+    return colon >= 0 ? raw.slice(colon + 1) : null;
+  } catch {
+    return null;
+  }
+}
+
+function constantTimeEqual(a: string, b: string): boolean {
+  const enc = new TextEncoder();
+  const ab = enc.encode(a);
+  const bb = enc.encode(b);
+  const len = Math.max(ab.length, bb.length);
+  let diff = ab.length ^ bb.length;
+  for (let i = 0; i < len; i++) diff |= (ab[i] ?? 0) ^ (bb[i] ?? 0);
+  return diff === 0;
 }
 
 function safeHost(origin: string): string | null {

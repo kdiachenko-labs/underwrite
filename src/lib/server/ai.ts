@@ -191,7 +191,7 @@ export async function aiPolishDraft(draft: { subject: string; body: string; to: 
 
 export function aiErrorMessage(e: unknown): string {
   if (e instanceof AiUnavailableError) return e.message;
-  if (e instanceof Anthropic.BadRequestError && /credit balance/i.test(e.message))
+  if (e instanceof Error && /credit balance/i.test(e.message))
     return "The Anthropic API account has no credits — add credits at console.anthropic.com → Plans & Billing.";
   if (e instanceof Anthropic.AuthenticationError) return "The API key was rejected — check ANTHROPIC_API_KEY in config.env";
   if (e instanceof Anthropic.RateLimitError) return "AI rate limit reached — try again in a minute";

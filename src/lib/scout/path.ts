@@ -5,7 +5,7 @@
 import { SBA_RULES } from "../config/sba";
 import { benchmarkFor } from "../config/benchmarks";
 import { REGIONS } from "../config/regions";
-import { computeFinancing, defaultWorkingCapital } from "../engine/financing";
+import { computeFinancing, maxPriceForDscr } from "../engine/financing";
 import { buildPlaybook } from "../engine/playbook";
 import { fmtMoney, fmtX } from "../format";
 import { runDealCheck } from "../pe";
@@ -81,10 +81,17 @@ export interface PathInput {
 
 const ORDER: DealStatus[] = ["new", "reviewing", "contacted", "loi", "diligence", "closing", "closed"];
 
-function industries(bb: BuyBox, fallback: string) {
-  if (!bb.industries.length) return fallback.toLowerCase();
-  const names = bb.industries.slice(0, 4).map((k) => benchmarkFor(k).label.split(" (")[0].split(" / ")[0].toLowerCase().replace(/\bhvac\b/, "HVAC").replace(/\bb2b\b/, "B2B"));
-  return names.length > 1 ? `${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}` : names[0];
+function formatIndustryName(key: string): string {
+  return benchmarkFor(key).label.split(" (")[0].split(" / ")[0].toLowerCase().replace(/\bhvac\b/, "HVAC").replace(/\bb2b\b/, "B2B");
+}
+
+function industriesForDraft(bb: BuyBox, dealIndustry: string, fallback: string) {
+  if (bb.industries.length && bb.industries.includes(dealIndustry)) {
+    const names = bb.industries.slice(0, 4).map(formatIndustryName);
+    return names.length > 1 ? `${names.slice(0, -1).join(", ")} or ${names[names.length - 1]}` : names[0];
+  }
+  if (dealIndustry && dealIndustry !== "other") return formatIndustryName(dealIndustry);
+  return fallback.toLowerCase();
 }
 
 /** Where the buyer is looking, the way a person says it: "the Southeast", "Texas and Oklahoma", not nine state codes. */
@@ -224,7 +231,13 @@ ${name}
           subject: `${f.title}${p.sourceRef ? ` (ref ${p.sourceRef})` : ""}: NDA and CIM request`,
           body: `${v.hi}
 
-${v.intro(`your listing for ${f.title}${p.sourceLabel ? ` on ${p.sourceLabel}` : ""}`)} ${we ? "We're" : "I'm"} actively looking to buy ${bb.industries.length ? `${/^(hvac|[aeiou])/i.test(industries(bb, f.industryLabel)) ? "an" : "a"} ${industries(bb, f.industryLabel)} business` : "a business"} in ${whereLooking(bb.states)}, and this one fits what ${we ? "we're" : "I'm"} looking for.
+${v.intro(`your listing for ${f.title}${p.sourceLabel ? ` on ${p.sourceLabel}` : ""}`)} ${we ? "We're" : "I'm"} actively looking to buy ${(() => {
+  const ind = industriesForDraft(bb, f.industry, f.industryLabel);
+  const indPhrase = ind && ind !== "other" ? `${/^(hvac|[aeiou])/i.test(ind) ? "an" : "a"} ${ind} business` : "a business";
+  const inBuyBoxStates = !bb.states.length || !f.state || bb.states.includes(f.state);
+  const place = inBuyBoxStates ? whereLooking(bb.states) : f.state!;
+  return `${indPhrase} in ${place}`;
+})()}, and this one caught ${we ? "our" : "my"} attention.
 
 A bit about ${we ? "us" : "me"}:
 ${credibility.map((c) => `• ${c}`).join("\n")}
@@ -411,27 +424,7 @@ export interface Financeability {
  * answer matches what the deal report shows when you enter that price.
  */
 function maxPriceAtFloor(a: Analysis): number | null {
-  const { sde, revenue } = a.facts;
-  if (sde == null || sde <= 0) return null;
-  const s = a.structure;
-  const defaultWc = s.workingCapital === defaultWorkingCapital(revenue, s.purchasePrice);
-  const ratio = s.purchasePrice > 0 ? s.workingCapital / s.purchasePrice : 0;
-  // A price "works" when debt coverage meets the SBA floor AND the 7(a) loan stays under the program cap.
-  const works = (price: number) => {
-    const f = computeFinancing({ ...s, purchasePrice: price, workingCapital: defaultWc ? defaultWorkingCapital(revenue, price) : price * ratio }, sde, revenue);
-    return (f.dscr ?? 0) >= SBA_RULES.dscrFloor && f.withinSbaCap;
-  };
-  if (!works(10_000)) return 0;
-  let lo = 10_000;
-  let hi = 25_000_000;
-  for (let i = 0; i < 50; i++) {
-    const mid = (lo + hi) / 2;
-    if (works(mid)) lo = mid;
-    else hi = mid;
-  }
-  let out = Math.floor(lo / 5_000) * 5_000;
-  while (out > 10_000 && !works(out)) out -= 5_000;
-  return out;
+  return maxPriceForDscr(a.structure, a.facts.sde, a.facts.revenue, SBA_RULES.dscrFloor);
 }
 
 /** Can this be financed with SBA 7(a) at the asking price, and if not, at what price? */

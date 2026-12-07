@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { affordability, computeFinancing, defaultStructure, maxPriceForDscr, monthlyPayment } from "./financing";
+import { affordability, computeFinancing, defaultStructure, defaultWorkingCapital, maxPriceForDscr, monthlyPayment } from "./financing";
 import { analyzeDeal } from "./analyze";
 import type { BuyBox, DealFacts } from "../types";
 
@@ -98,7 +98,7 @@ describe("maxPriceForDscr", () => {
     const s = defaultStructure(facts, buyBox);
     const p = maxPriceForDscr(s, facts.sde, facts.revenue, 1.25)!;
     expect(p).toBeGreaterThan(1_100_000);
-    const at = computeFinancing({ ...s, purchasePrice: p, workingCapital: p * 0.075 }, facts.sde, facts.revenue);
+    const at = computeFinancing({ ...s, purchasePrice: p, workingCapital: defaultWorkingCapital(facts.revenue, p) }, facts.sde, facts.revenue);
     expect(at.dscr!).toBeGreaterThanOrEqual(1.25);
   });
 });

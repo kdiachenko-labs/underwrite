@@ -48,8 +48,14 @@ const COLS: [string, RegExp][] = [
 ];
 
 export function looksLikeCsv(text: string): boolean {
-  const first = text.trim().split(/\r?\n/)[0] ?? "";
-  return first.split(",").length >= 3 && /(price|asking|revenue|sde|cash flow)/i.test(first);
+  const lines = text.trim().split(/\r?\n/).filter((l) => l.trim());
+  if (lines.length < 2) return false;
+  const first = lines[0];
+  if (first.includes("$")) return false;
+  const cells = first.split(",").map((c) => c.trim().replace(/^"|"$/g, ""));
+  if (cells.length < 3 || cells.some((c) => c.length > 40)) return false;
+  const matchedCols = cells.filter((c) => COLS.some(([, re]) => re.test(c))).length;
+  return matchedCols >= 2 && /(price|asking|revenue|sde|cash flow)/i.test(first);
 }
 
 /** Turn CSV rows into listing-style text the extractor already understands. */

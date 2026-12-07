@@ -47,9 +47,9 @@ export async function ingestListing(input: string): Promise<IngestResult> {
 
 /** Split a bulk paste into separate listings: "---" separator lines, or one URL per line. */
 export function splitBulk(raw: string): string[] {
-  const parts = raw.split(/\n\s*-{3,}\s*\n/).map((p) => p.trim()).filter(Boolean);
+  const parts = raw.split(/\r?\n\s*-{3,}\s*\r?\n/).map((p) => p.trim()).filter(Boolean);
   if (parts.length > 1) return parts;
-  const lines = raw.split("\n").map((l) => l.trim()).filter(Boolean);
+  const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   if (lines.length > 1 && lines.every((l) => URL_RE.test(l))) return lines;
   return parts;
 }

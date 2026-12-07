@@ -91,7 +91,7 @@ export function heuristicExtract(text: string, sourceUrl: string | null): DealFa
     .slice(0, 90);
 
   return {
-    title: firstLine ?? `${bench.label} business`,
+    title: firstLine?.trim() || `${bench.label} business`,
     industry,
     industryLabel: bench.label,
     city,

@@ -33,7 +33,8 @@ export function LoiDraft(p: Props) {
   const scale = p.price > 0 ? price / p.price : 1;
   const note = Math.round(p.sellerNote * scale);
   const cash = Math.round(p.buyerCash * scale);
-  const loan = Math.max(0, price - note - cash);
+  const cashAtClosing = Math.max(0, price - note);
+  const loan = p.sbaLoan > 0 ? Math.round(p.sbaLoan * scale) : Math.max(0, cashAtClosing - cash);
   const today = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 
   const text = useMemo(
@@ -52,7 +53,7 @@ export function LoiDraft(p: Props) {
         `1. Purchase price. ${fmtMoney(price)}, for the operating assets of the Business, including goodwill, customer lists, trade names, phone numbers, websites, equipment and FF&E${p.inventoryIncluded === false ? "; inventory at closing to be purchased separately at seller's cost" : p.inventoryIncluded ? ", and normal levels of inventory" : ""}${p.realEstateIncluded ? ", and the real estate" : ""}. The Business will be delivered free of debt and liens, with a normal level of working capital.`,
         ``,
         `2. Structure.`,
-        `   a. Cash at closing: ${fmtMoney(price - note)}, funded by Buyer equity of approximately ${fmtMoney(cash)} and an SBA 7(a) loan of approximately ${fmtMoney(loan)}.`,
+        `   a. Cash at closing: ${fmtMoney(cashAtClosing)}, funded through Buyer equity of approximately ${fmtMoney(cash)} and an SBA 7(a) loan of approximately ${fmtMoney(loan)} (inclusive of working capital, closing costs and SBA fees).`,
         note > 0
           ? `   b. Seller note: ${fmtMoney(note)}, ${p.sellerNoteRate}% interest, amortized over ${p.sellerNoteYears} years${p.sellerNoteStandby ? `, on full standby (no principal or interest payments) for the term of the SBA loan as required by the lender` : `, subordinated to the SBA lender and subject to the lender's standby requirements`}.`
           : `   b. No seller financing.`,
@@ -83,7 +84,7 @@ export function LoiDraft(p: Props) {
         `Accepted and agreed (sections 9 and 10):`,
         `${seller}            Date: ____________`,
       ].join("\n"),
-    [buyer, seller, price, note, cash, loan, ddDays, closeDays, transitionDays, nonCompeteYears, nonCompeteMiles, p, today],
+    [buyer, seller, price, note, cash, cashAtClosing, loan, ddDays, closeDays, transitionDays, nonCompeteYears, nonCompeteMiles, p, today],
   );
 
   return (

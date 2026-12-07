@@ -29,7 +29,7 @@ const resultFor = (dscr: number | null): StressCase["result"] => (dscr == null ?
 export function runStress(f: DealFacts, s: Structure, fin: FinancingResult, q: QoeResult): StressResult | null {
   const sde = q.underwritableSde;
   if (sde == null || fin.annualDebtService <= 0) return null;
-  const ebitda0 = sde - q.managerCost;
+  const ebitda0 = q.underwritableEbitda ?? sde - q.managerCost;
   const ds0 = fin.annualDebtService;
   const rev = f.revenue != null && f.sde ? f.revenue * (sde / f.sde) : null;
   /** Profit lost when revenue falls by `pct`. */
