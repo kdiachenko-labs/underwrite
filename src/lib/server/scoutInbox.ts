@@ -53,7 +53,7 @@ async function run(jobs: Job[], sample: boolean): Promise<EmailResult[]> {
       if (w.kind === "owner_list") {
         for (const row of parseOwnerList(w.text)) {
           const { facts, signals } = ownerRowFacts(row);
-          const id = createImport(row.sourceId, `Owner list row: ${row.business}, ${row.city ?? ""} ${row.state ?? ""}. ${row.signal ?? ""}`.trim(), facts, "estimate", {
+          const id = await createImport(row.sourceId, `Owner list row: ${row.business}, ${row.city ?? ""} ${row.state ?? ""}. ${row.signal ?? ""}`.trim(), facts, "estimate", {
             market: "off", estimated: true, signals, contact: "Owner (contact by letter first)", emailKind: "owner_list", sample: sample ? j.emailId : undefined,
           });
           res.imported.push({ id, title: facts.title, price: facts.askingPrice, sde: facts.sde, state: facts.state, market: "off", extraction: "estimate" });
@@ -73,7 +73,7 @@ async function run(jobs: Job[], sample: boolean): Promise<EmailResult[]> {
         facts = { ...facts, askingPrice: Math.round((facts.sde! * benchmarkFor(facts.industry).sdeMultiple.median) / 10_000) * 10_000, summary: `${facts.summary} No price yet: the value shown is an estimate at the industry's median multiple.` };
       }
       const offMarket = referral || unpriced;
-      const id = createImport(w.sourceId, w.text.slice(0, 100_000), facts, extraction, {
+      const id = await createImport(w.sourceId, w.text.slice(0, 100_000), facts, extraction, {
         contact: w.contact, market: offMarket ? "off" : "on", estimated: offMarket,
         signals: referral ? [`Referral from ${w.contact ?? "a partner"}: owner is thinking about selling, not listed`] : unpriced ? ["No asking price published: value is an estimate"] : [],
         emailSubject: j.subject, emailKind: w.kind, sample: sample ? j.emailId : undefined,
@@ -97,7 +97,7 @@ export async function importText(text: string, sourceId: string): Promise<{ resu
 
 /** Run the built-in FICTIONAL sample inbox and owner list. Re-running replaces the previous sample imports. */
 export async function runSampleInbox(): Promise<{ removed: number; results: EmailResult[] }> {
-  const removed = deleteSampleImports();
+  const removed = await deleteSampleImports();
   const jobs = [...SAMPLE_INBOX.map((e) => plan(e.id, e.raw, "broker_inbox")), plan(SAMPLE_OWNER_LIST_ID, SAMPLE_OWNER_LIST, "manual_import")];
   return { removed, results: await run(jobs, true) };
 }

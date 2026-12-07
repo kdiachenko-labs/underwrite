@@ -3,8 +3,8 @@ import { mainSearch } from "@/lib/server/scoutDb";
 import { cx } from "../ui";
 
 /** Tabs across the Find deals pages. */
-export function FindNav({ active }: { active: "matches" | "add" | "searches" }) {
-  const main = mainSearch();
+export async function FindNav({ active }: { active: "matches" | "add" | "searches" }) {
+  const main = await mainSearch();
   const tabs = [
     { key: "matches", label: "Matches", href: main ? `/scout/${main.id}` : "/scout/searches" },
     { key: "add", label: "Add listings", href: "/scout/sources" },

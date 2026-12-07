@@ -9,6 +9,7 @@ interface Props {
   initialKeyHint: string | null;
   initialDefaultModel: string;
   initialExtractModel: string;
+  hosted?: boolean;
 }
 
 const MODEL_OPTIONS = [
@@ -18,7 +19,7 @@ const MODEL_OPTIONS = [
   { value: "claude-opus-5-5", label: "claude-opus-5-5 (most thorough)" },
 ];
 
-export function AiSettingsCard({ initialEnabled, initialKeyHint, initialDefaultModel, initialExtractModel }: Props) {
+export function AiSettingsCard({ initialEnabled, initialKeyHint, initialDefaultModel, initialExtractModel, hosted }: Props) {
   const router = useRouter();
   const [enabled, setEnabled] = useState(initialEnabled);
   const [keyHint, setKeyHint] = useState(initialKeyHint);
@@ -84,6 +85,27 @@ export function AiSettingsCard({ initialEnabled, initialKeyHint, initialDefaultM
         <strong>AI never does the money math</strong> — SBA financing, returns and offer prices stay fixed calculations.
       </p>
 
+      {hosted ? (
+        <div className="mt-4 space-y-3">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-sm">
+            <dt className="text-slate-500">Reading listings &amp; PDFs</dt><dd className="font-mono text-xs text-slate-800">{initialExtractModel}</dd>
+            <dt className="text-slate-500">Analyst memo &amp; reviews</dt><dd className="font-mono text-xs text-slate-800">{initialDefaultModel}</dd>
+          </dl>
+          <p className="text-xs text-slate-500">
+            Hosted on Vercel: <code className="rounded bg-slate-100 px-1">ANTHROPIC_API_KEY</code> and optional <code className="rounded bg-slate-100 px-1">UNDERWRITE_MODEL_EXTRACT</code> / <code className="rounded bg-slate-100 px-1">UNDERWRITE_MODEL</code> are managed in Vercel Project Settings → Environment Variables.
+          </p>
+          {enabled && (
+            <button type="button" className="btn-ghost" disabled={busy != null} onClick={testKey}>
+              {busy === "test" ? "Testing…" : "Test connection"}
+            </button>
+          )}
+          {msg && (
+            <p className={cx("rounded-lg px-3 py-2 text-sm", msg.tone === "ok" ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-900")}>
+              {msg.text}
+            </p>
+          )}
+        </div>
+      ) : (
       <form onSubmit={save} className="mt-4 space-y-4">
         <div>
           <label className="label" htmlFor="anthropic-key">
@@ -151,6 +173,7 @@ export function AiSettingsCard({ initialEnabled, initialKeyHint, initialDefaultM
           </p>
         )}
       </form>
+      )}
     </Card>
   );
 }

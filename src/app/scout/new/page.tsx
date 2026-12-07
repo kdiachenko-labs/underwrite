@@ -6,7 +6,7 @@ import { enabledSourceIds } from "@/lib/server/scoutDb";
 
 export default async function NewSearch({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const q = ((await searchParams).q ?? "").slice(0, 300);
-  const bb = getBuyBox();
+  const [bb, enabled] = await Promise.all([getBuyBox(), enabledSourceIds()]);
   return (
     <div>
       <Link href="/scout/searches" className="text-xs font-medium text-slate-500 hover:text-slate-800">← Searches</Link>
@@ -17,7 +17,7 @@ export default async function NewSearch({ searchParams }: { searchParams: Promis
         autoParse={!!q}
         initial={{ name: q ? q.slice(0, 60) : "New search", query: q, criteria: criteriaFromBuyBox(bb), cadence: "weekly", tone: "warm" }}
         buyBox={bb}
-        enabledSources={enabledSourceIds()}
+        enabledSources={enabled}
       />
     </div>
   );

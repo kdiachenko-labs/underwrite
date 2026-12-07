@@ -2,27 +2,40 @@ import Link from "next/link";
 import { AiSettingsCard } from "@/components/AiSettingsCard";
 import { SampleDataButton } from "@/components/SampleDataButton";
 import { Card, SectionHeader } from "@/components/ui";
-import { dbPath, getOwnerName, hasSampleDeals, listDeals } from "@/lib/server/db";
+import { getOwnerName, listDeals } from "@/lib/server/db";
 import { aiKeyHint, aiModel, hasAiKey } from "@/lib/server/env";
 import { countRealImports, fictionalListingsOn, listImports, listSearches } from "@/lib/server/scoutDb";
+import { getCurrentUser } from "@/lib/supabase/auth";
 
-export default function SettingsPage() {
-  const deals = listDeals();
+export default async function SettingsPage() {
+  const [user, ownerName, deals, imports, realImports, searches, fictional] = await Promise.all([
+    getCurrentUser(),
+    getOwnerName(),
+    listDeals(),
+    listImports(),
+    countRealImports(),
+    listSearches(),
+    fictionalListingsOn(),
+  ]);
   const sampleDeals = deals.filter((d) => d.isSample).length;
-  const sampleImports = listImports().filter((i) => i.meta.sample).length;
-  const sampleOn = fictionalListingsOn() || hasSampleDeals() || sampleImports > 0;
+  const sampleImports = imports.filter((i) => i.meta.sample).length;
+  const sampleOn = fictional || sampleDeals > 0 || sampleImports > 0;
   const ai = hasAiKey();
-  const protectedByPassword = !!process.env.UNDERWRITE_PASSWORD;
+  const hosted = Boolean(process.env.VERCEL);
+
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Settings & data</h1>
-        <p className="mt-1 text-slate-600">Underwrite runs on this computer. There&apos;s no account and nothing is sent anywhere, except listing text to Anthropic when you add an AI key.</p>
+        <h1 className="text-2xl font-semibold tracking-tight">Settings &amp; data</h1>
+        <p className="mt-1 text-slate-600">Your buy box, saved listings and deal pipeline are stored privately in Supabase Postgres and isolated to your account.</p>
       </div>
 
       <Card className="p-5">
-        <SectionHeader title="You" right={<Link href="/buy-box" className="text-xs font-medium text-brand-700 hover:underline">Edit</Link>} />
-        <p className="text-sm text-slate-700">{getOwnerName() ? <>Drafts are signed <strong>{getOwnerName()}</strong>.</> : "No name set: drafts are signed “[Your name]”."} Your name and buy box are on <Link href="/buy-box" className="text-brand-700 underline">My buy box</Link>.</p>
+        <SectionHeader title="Account" right={<Link href="/buy-box" className="text-xs font-medium text-brand-700 hover:underline">Edit buy box</Link>} />
+        <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-sm">
+          <dt className="text-slate-500">Signed in as</dt><dd className="font-medium text-slate-900">{user?.email ?? "—"}</dd>
+          <dt className="text-slate-500">Draft signature</dt><dd className="text-slate-800">{ownerName || "Not set (“[Your name]”)"}</dd>
+        </dl>
       </Card>
 
       <Card className="p-5">
@@ -30,7 +43,7 @@ export default function SettingsPage() {
         {sampleOn ? (
           <>
             <p className="text-sm text-slate-700">
-              Loaded: {sampleDeals} sample deal{sampleDeals === 1 ? "" : "s"} in your pipeline, {sampleImports} sample imports, and the fictional listings{fictionalListingsOn() ? " are included in searches" : ""}. Removing them leaves your own deals, listings and searches untouched.
+              Loaded: {sampleDeals} sample deal{sampleDeals === 1 ? "" : "s"} in your pipeline, {sampleImports} sample imports, and the fictional listings{fictional ? " are included in searches" : ""}. Removing them leaves your own deals, listings and searches untouched.
             </p>
             <div className="mt-3"><SampleDataButton mode="remove" /></div>
           </>
@@ -45,14 +58,14 @@ export default function SettingsPage() {
       <Card className="p-5">
         <SectionHeader title="Your data" />
         <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-sm">
-          <dt className="text-slate-500">Stored in</dt><dd className="break-all font-mono text-xs text-slate-800">{dbPath()}</dd>
+          <dt className="text-slate-500">Storage</dt><dd className="text-slate-800">Supabase Postgres (Row Level Security enabled)</dd>
           <dt className="text-slate-500">Deals</dt><dd className="text-slate-800">{deals.length - sampleDeals}{sampleDeals ? ` (+ ${sampleDeals} sample)` : ""}</dd>
-          <dt className="text-slate-500">Listings you added</dt><dd className="text-slate-800">{countRealImports()}</dd>
-          <dt className="text-slate-500">Saved searches</dt><dd className="text-slate-800">{listSearches().length}</dd>
+          <dt className="text-slate-500">Listings you added</dt><dd className="text-slate-800">{realImports}</dd>
+          <dt className="text-slate-500">Saved searches</dt><dd className="text-slate-800">{searches.length}</dd>
         </dl>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <a href="/api/export" className="btn-ghost">Download a backup (JSON)</a>
-          <span className="text-xs text-slate-500">To back up everything, copy the file above while the app is stopped. To start over, delete it.</span>
+          <span className="text-xs text-slate-500">Exports only your account&apos;s deals, buy box, searches, imports and drafts.</span>
         </div>
       </Card>
 
@@ -62,18 +75,9 @@ export default function SettingsPage() {
           initialKeyHint={aiKeyHint()}
           initialDefaultModel={aiModel()}
           initialExtractModel={aiModel("extract")}
+          hosted={hosted}
         />
       </div>
-
-      <Card className="p-5">
-        <SectionHeader title="Running it on a server" />
-        <p className="text-sm text-slate-700">
-          {protectedByPassword
-            ? "Password protection is on (UNDERWRITE_PASSWORD is set)."
-            : "No password is set. That's fine on your own computer. If you run Underwrite on a server, set UNDERWRITE_PASSWORD so the browser asks for it."}{" "}
-          Changes are only accepted from Underwrite&apos;s own pages, so other websites can&apos;t edit your data.
-        </p>
-      </Card>
     </div>
   );
 }

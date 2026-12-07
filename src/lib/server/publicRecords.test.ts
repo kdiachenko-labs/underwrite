@@ -1,17 +1,25 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import type { PermitRow } from "../scout/publicRecords";
+import { createMockSupabaseStore } from "../../test/mockSupabase";
 
-process.env.UNDERWRITE_DB = ":memory:";
 process.env.ANTHROPIC_API_KEY = "";
-type Db = typeof import("./db");
+
+const store = createMockSupabaseStore();
+vi.mock("../supabase/auth", () => ({
+  requireAuth: async () => ({
+    supabase: store.clientFor("user-tx"),
+    user: { id: "user-tx", email: "tx@example.com", user_metadata: {} },
+    userId: "user-tx",
+  }),
+  getCurrentUser: async () => ({ id: "user-tx", email: "tx@example.com", user_metadata: {} }),
+}));
+
 type Scout = typeof import("./scoutDb");
 type Records = typeof import("./publicRecords");
-let db: Db;
 let scout: Scout;
 let records: Records;
 
 beforeAll(async () => {
-  db = await import("./db");
   scout = await import("./scoutDb");
   records = await import("./publicRecords");
 });
@@ -29,7 +37,7 @@ describe("public-record import", () => {
     if ("error" in first) throw new Error(first.error);
     expect(where).toContain("outlet_city in ('DALLAS', 'HOUSTON')");
     expect(first.imported.map((x) => x.title)).toEqual(["Lone Star Pest, Inc. — Dallas", "Bluebonnet Air LLC — Houston"]);
-    const imp = scout.listImports().filter((l) => l.publicRecord);
+    const imp = (await scout.listImports()).filter((l) => l.publicRecord);
     expect(imp).toHaveLength(2);
     expect(imp[0]).toMatchObject({ sourceId: "tx_permits", market: "off", estimated: true, extraction: "estimate" });
     const again = await records.importTexasRecords({ industries: [], cities: [], minYears: 15 }, fake);
@@ -43,16 +51,15 @@ describe("public-record import", () => {
     expect(out).toMatchObject({ error: expect.stringMatching(/Texas open-data portal \(503\)/) });
   });
 
-  it("sample listings are off by default; switching them on adds the fictional pool", () => {
-    expect(scout.fictionalListingsOn()).toBe(false);
-    const real = scout.searchableListings();
-    scout.setFictionalListings(true);
-    const all = scout.searchableListings().length;
+  it("sample listings are off by default; switching them on adds the fictional pool", async () => {
+    expect(await scout.fictionalListingsOn()).toBe(false);
+    const real = await scout.searchableListings();
+    await scout.setFictionalListings(true);
+    const all = (await scout.searchableListings()).length;
     expect(real.length).toBeLessThan(all);
     expect(real.every((l) => l.imported && !l.key.startsWith("pool"))).toBe(true);
     expect(real.filter((l) => l.publicRecord)).toHaveLength(2);
-    scout.setFictionalListings(false);
-    expect(scout.searchableListings()).toHaveLength(real.length);
-    void db;
+    await scout.setFictionalListings(false);
+    expect(await scout.searchableListings()).toHaveLength(real.length);
   });
 });

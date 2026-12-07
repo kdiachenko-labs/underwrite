@@ -14,10 +14,10 @@ export async function POST(req: Request) {
   const states = (Array.isArray(b.states) ? b.states : []).filter((s): s is string => typeof s === "string" && US_STATES.some(([c]) => c === s));
   const cashIn = Number(b.cashIn);
   if (!Number.isFinite(cashIn) || cashIn < 10_000 || cashIn > 50_000_000) return NextResponse.json({ error: "Enter the cash you can put in, at least $10,000." }, { status: 400 });
-  const parsed = parseBuyBox(buyBoxFromAnswers({ boughtBefore: !!b.boughtBefore, industries, states, cashIn }, getBuyBox()));
+  const parsed = parseBuyBox(buyBoxFromAnswers({ boughtBefore: !!b.boughtBefore, industries, states, cashIn }, await getBuyBox()));
   if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
-  saveBuyBox(parsed.value);
-  if (typeof b.name === "string" && b.name.trim()) setOwnerName(b.name);
-  const searchId = ensureMainSearch(parsed.value);
+  await saveBuyBox(parsed.value);
+  if (typeof b.name === "string" && b.name.trim()) await setOwnerName(b.name);
+  const searchId = await ensureMainSearch(parsed.value);
   return NextResponse.json({ ok: true, searchId });
 }

@@ -6,8 +6,9 @@ import { EmptyState } from "@/components/ui";
 import { describeCriteria } from "@/lib/scout/criteria";
 import { listSearches, runSavedSearch } from "@/lib/server/scoutDb";
 
-export default function SearchesPage() {
-  const runs = listSearches().map((s) => ({ s, run: runSavedSearch(s) }));
+export default async function SearchesPage() {
+  const searches = await listSearches();
+  const runs = await Promise.all(searches.map(async (s) => ({ s, run: await runSavedSearch(s) })));
   return (
     <div className="space-y-6">
       <FindNav active="searches" />

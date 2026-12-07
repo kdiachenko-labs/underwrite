@@ -53,13 +53,13 @@ export async function importTexasRecords(
     console.error("[public-records]", e);
     return { error: `Couldn't reach the Texas open-data portal (${e instanceof Error ? e.message : "network error"}${cause}). Try again in a minute.` };
   }
-  const have = importedRecordIds();
+  const have = await importedRecordIds();
   const targets = groupPermitRows(rows, today);
   const fresh = targets.filter((t) => !have.has(t.recordId)).slice(0, MAX_RECORDS);
   const imported: RecordImportResult["imported"] = [];
   for (const t of fresh) {
     const { facts, signals, text } = recordFacts(t, q.target);
-    const id = createImport(TX_PERMITS.sourceId, text, facts, "estimate", {
+    const id = await createImport(TX_PERMITS.sourceId, text, facts, "estimate", {
       market: "off", estimated: true, signals, contact: "Owner (write to the business address first)", emailKind: "public_record",
       publicRecord: { dataset: TX_PERMITS.datasetName, url: t.url, recordId: t.recordId },
     });

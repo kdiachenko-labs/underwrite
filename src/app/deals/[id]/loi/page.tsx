@@ -5,9 +5,8 @@ import { analyzeDeal } from "@/lib/engine/analyze";
 import { getBuyBox, getDeal, getOwnerName } from "@/lib/server/db";
 
 export default async function LoiPage({ params }: { params: Promise<{ id: string }> }) {
-  const deal = getDeal(Number((await params).id));
+  const [deal, bb, buyerName] = await Promise.all([getDeal(Number((await params).id)), getBuyBox(), getOwnerName()]);
   if (!deal) notFound();
-  const bb = getBuyBox();
   const a = analyzeDeal(deal.facts, bb, deal.structure ?? undefined);
   return (
     <div className="space-y-5">
@@ -18,7 +17,7 @@ export default async function LoiPage({ params }: { params: Promise<{ id: string
         location={a.facts.city && a.facts.state ? `${a.facts.city}, ${a.facts.state}` : a.facts.state ?? ""}
         price={a.structure.purchasePrice}
         buyerCash={Math.round(a.financing.buyerCash)}
-        buyerName={getOwnerName()}
+        buyerName={buyerName}
         sellerNote={Math.round(a.financing.sellerNote)}
         sellerNoteStandby={a.structure.sellerNoteStandby}
         sellerNoteRate={a.structure.sellerNoteRate}

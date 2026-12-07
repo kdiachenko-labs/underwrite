@@ -6,7 +6,7 @@ import { pipelineItems, STALL_DAYS } from "@/lib/server/pipeline";
 
 export default async function DealsPage({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   const view = (await searchParams).view === "table" ? "table" : "board";
-  const items = pipelineItems();
+  const items = await pipelineItems();
   const stalled = items.filter((i) => i.stalled).length;
   return (
     <div>

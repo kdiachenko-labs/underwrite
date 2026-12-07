@@ -7,6 +7,6 @@ export const runtime = "nodejs";
 export async function PUT(req: Request) {
   const b = (await req.json().catch(() => ({}))) as { name?: string };
   if (typeof b.name !== "string") return NextResponse.json({ error: "Expected { name }" }, { status: 400 });
-  setOwnerName(b.name);
+  await setOwnerName(b.name);
   return NextResponse.json({ ok: true });
 }

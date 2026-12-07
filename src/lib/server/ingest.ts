@@ -41,7 +41,7 @@ export async function ingestListing(input: string): Promise<IngestResult> {
     facts = heuristicExtract(text, sourceUrl);
   }
 
-  const id = createDeal({ sourceType: sourceUrl ? "url" : "text", sourceUrl, listingText: text, facts, extraction, extractionNote: note });
+  const id = await createDeal({ sourceType: sourceUrl ? "url" : "text", sourceUrl, listingText: text, facts, extraction, extractionNote: note });
   return { ok: true, id };
 }
 

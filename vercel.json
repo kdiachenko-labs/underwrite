@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "src/app/api/check/route.ts": { "maxDuration": 60 },
+    "src/app/api/analyze/route.ts": { "maxDuration": 60 },
+    "src/app/api/deals/[id]/review/route.ts": { "maxDuration": 60 },
+    "src/app/api/scout/imports/route.ts": { "maxDuration": 60 },
+    "src/app/api/scout/inbox/route.ts": { "maxDuration": 60 },
+    "src/app/api/scout/public-records/route.ts": { "maxDuration": 60 },
+    "src/app/api/sample-data/route.ts": { "maxDuration": 60 }
+  }
+}

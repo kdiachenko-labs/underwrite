@@ -14,7 +14,7 @@ const LINKS = [
 
 export function NavLinks() {
   const path = usePathname();
-  if (path === "/start") return null;
+  if (path === "/start" || path === "/login" || path === "/signup") return null;
   return (
     <nav className="-mx-1 flex flex-wrap items-center gap-1">
       {LINKS.map((l) => {

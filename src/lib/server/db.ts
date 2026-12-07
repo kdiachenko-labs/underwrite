@@ -1,136 +1,76 @@
 import "server-only";
-import Database from "better-sqlite3";
-import fs from "fs";
-import path from "path";
 import { SAMPLE_LISTINGS, STARTER_BUY_BOX } from "../data/samples";
+import { requireAuth } from "../supabase/auth";
 import type { AiReview, BuyBox, DealFacts, DealStatus, Structure } from "../types";
 
-// One buyer, one local SQLite file. No accounts, tenants or roles: whoever runs the app owns the data.
+// Multi-user hosted storage on Supabase Postgres (RLS enforces auth.uid() = user_id on every table).
 
-const DB_PATH = process.env.UNDERWRITE_DB || path.join(process.cwd(), "data", "underwrite.sqlite");
-
-let db: Database.Database | null = null;
-
-/** Where your data lives (shown in Settings so you know what to back up). */
-export function dbPath(): string {
-  return DB_PATH;
+function unwrap<T>(res: { data: T | null; error: { message: string } | null }, context: string): T {
+  if (res.error) throw new Error(`Database error (${context}): ${res.error.message}`);
+  return res.data as T;
 }
 
-/** Everything in the database as plain JSON, for a backup or to move to another tool. */
-export function exportAll(): Record<string, unknown[]> {
-  const d = getDb();
-  const out: Record<string, unknown[]> = {};
-  for (const t of ["settings", "deals", "deal_events", "searches", "sources", "imports", "dismissed", "drafts"]) out[t] = d.prepare(`SELECT * FROM ${t}`).all();
-  return out;
-}
-
-export function getDb(): Database.Database {
-  if (db) return db;
-  if (DB_PATH !== ":memory:") fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
-  db = new Database(DB_PATH);
-  db.pragma("journal_mode = WAL");
-  db.pragma("foreign_keys = ON");
-  migrate(db);
-  return db;
-}
-
-function migrate(d: Database.Database) {
-  d.exec(`
-    CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
-    CREATE TABLE IF NOT EXISTS deals (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      source_type TEXT NOT NULL,
-      source_url TEXT,
-      sample_id TEXT,
-      listing_text TEXT NOT NULL,
-      facts TEXT NOT NULL,
-      structure TEXT,
-      review TEXT,
-      extraction TEXT NOT NULL,
-      extraction_note TEXT,
-      status TEXT NOT NULL DEFAULT 'new',
-      notes TEXT NOT NULL DEFAULT '',
-      scout_meta TEXT,
-      done_tasks TEXT NOT NULL DEFAULT '[]',
-      is_sample INTEGER NOT NULL DEFAULT 0,
-      created_at TEXT NOT NULL DEFAULT (datetime('now')),
-      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
-    );
-    CREATE TABLE IF NOT EXISTS deal_events (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      deal_id INTEGER NOT NULL REFERENCES deals(id) ON DELETE CASCADE,
-      kind TEXT NOT NULL,
-      text TEXT NOT NULL,
-      created_at TEXT NOT NULL DEFAULT (datetime('now'))
-    );
-    CREATE INDEX IF NOT EXISTS deal_events_deal ON deal_events(deal_id);
-    CREATE TABLE IF NOT EXISTS searches (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      name TEXT NOT NULL,
-      query TEXT NOT NULL DEFAULT '',
-      criteria TEXT NOT NULL,
-      cadence TEXT NOT NULL DEFAULT 'weekly',
-      tone TEXT NOT NULL DEFAULT 'warm',
-      seen_keys TEXT NOT NULL DEFAULT '[]',
-      last_run_at TEXT,
-      created_at TEXT NOT NULL DEFAULT (datetime('now')),
-      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
-    );
-    CREATE TABLE IF NOT EXISTS sources (source_id TEXT PRIMARY KEY, enabled INTEGER NOT NULL);
-    CREATE TABLE IF NOT EXISTS imports (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      source_id TEXT NOT NULL,
-      raw_text TEXT NOT NULL,
-      facts TEXT NOT NULL,
-      extraction TEXT NOT NULL,
-      meta TEXT,
-      created_at TEXT NOT NULL DEFAULT (datetime('now'))
-    );
-    CREATE TABLE IF NOT EXISTS dismissed (listing_key TEXT PRIMARY KEY, created_at TEXT NOT NULL DEFAULT (datetime('now')));
-    CREATE TABLE IF NOT EXISTS drafts (
-      deal_id INTEGER NOT NULL REFERENCES deals(id) ON DELETE CASCADE,
-      draft_id TEXT NOT NULL,
-      subject TEXT NOT NULL,
-      body TEXT NOT NULL,
-      approved_at TEXT,
-      updated_at TEXT NOT NULL DEFAULT (datetime('now')),
-      PRIMARY KEY (deal_id, draft_id)
-    );
-  `);
+/** Everything belonging to the signed-in user as plain JSON, for a backup or export. */
+export async function exportAll(): Promise<Record<string, unknown[]>> {
+  const { supabase } = await requireAuth();
+  const tables = ["user_settings", "deals", "deal_events", "searches", "sources", "imports", "dismissed", "drafts"] as const;
+  const entries = await Promise.all(
+    tables.map(async (t) => {
+      const { data, error } = await supabase.from(t).select("*");
+      if (error) throw new Error(`Export failed (${t}): ${error.message}`);
+      return [t === "user_settings" ? "settings" : t, data ?? []] as const;
+    }),
+  );
+  return Object.fromEntries(entries);
 }
 
 // ---------- settings ----------
 
-export function getSetting(key: string): string | null {
-  const r = getDb().prepare("SELECT value FROM settings WHERE key = ?").get(key) as { value: string } | undefined;
-  return r?.value ?? null;
+export async function getSetting(key: string): Promise<string | null> {
+  const { supabase, userId } = await requireAuth();
+  const { data, error } = await supabase
+    .from("user_settings")
+    .select("value")
+    .eq("user_id", userId)
+    .eq("key", key)
+    .maybeSingle();
+  if (error) throw new Error(`Database error (getSetting): ${error.message}`);
+  return (data as { value: string } | null)?.value ?? null;
 }
 
-export function setSetting(key: string, value: string) {
-  getDb().prepare("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)").run(key, value);
+export async function setSetting(key: string, value: string): Promise<void> {
+  const { supabase, userId } = await requireAuth();
+  const { error } = await supabase
+    .from("user_settings")
+    .upsert({ user_id: userId, key, value, updated_at: new Date().toISOString() }, { onConflict: "user_id,key" });
+  if (error) throw new Error(`Database error (setSetting): ${error.message}`);
 }
 
 /** True once the buyer has answered the setup questions or saved a buy box. */
-export function isSetUp(): boolean {
-  return getSetting("buy_box") != null;
+export async function isSetUp(): Promise<boolean> {
+  return (await getSetting("buy_box")) != null;
 }
 
-export function getBuyBox(): BuyBox {
-  const raw = getSetting("buy_box");
+export async function getBuyBox(): Promise<BuyBox> {
+  const raw = await getSetting("buy_box");
   return raw ? { ...STARTER_BUY_BOX, ...(JSON.parse(raw) as BuyBox) } : STARTER_BUY_BOX;
 }
 
-export function saveBuyBox(bb: BuyBox) {
-  setSetting("buy_box", JSON.stringify(bb));
+export async function saveBuyBox(bb: BuyBox): Promise<void> {
+  await setSetting("buy_box", JSON.stringify(bb));
 }
 
-/** The buyer's name, used to sign drafted messages. Empty until they set it. */
-export function getOwnerName(): string {
-  return getSetting("owner_name") ?? "";
+/** The buyer's name, used to sign drafted messages. Falls back to Supabase user metadata name. */
+export async function getOwnerName(): Promise<string> {
+  const saved = await getSetting("owner_name");
+  if (saved != null) return saved;
+  const { user } = await requireAuth();
+  const meta = typeof user.user_metadata?.name === "string" ? user.user_metadata.name.trim() : "";
+  return meta;
 }
 
-export function setOwnerName(name: string) {
-  setSetting("owner_name", name.trim().slice(0, 80));
+export async function setOwnerName(name: string): Promise<void> {
+  await setSetting("owner_name", name.trim().slice(0, 80));
 }
 
 // ---------- deals ----------
@@ -169,48 +109,70 @@ export interface DealRecord {
 }
 
 interface DealRow {
-  id: number; source_type: string; source_url: string | null; sample_id: string | null;
-  listing_text: string; facts: string; structure: string | null; review: string | null; extraction: string;
-  extraction_note: string | null; status: string; notes: string; scout_meta: string | null; done_tasks: string;
-  is_sample: number; created_at: string; updated_at: string;
+  id: number;
+  source_type: string;
+  source_url: string | null;
+  sample_id: string | null;
+  listing_text: string;
+  facts: DealFacts;
+  structure: Partial<Structure> | null;
+  review: AiReview | null;
+  extraction: string;
+  extraction_note: string | null;
+  status: string;
+  notes: string;
+  scout_meta: ScoutMeta | null;
+  done_tasks: string[] | null;
+  is_sample: boolean;
+  created_at: string;
+  updated_at: string;
 }
 
 const toDeal = (r: DealRow): DealRecord => ({
-  id: r.id,
+  id: Number(r.id),
   sourceType: r.source_type as DealRecord["sourceType"],
   sourceUrl: r.source_url,
   sampleId: r.sample_id,
   listingText: r.listing_text,
-  facts: JSON.parse(r.facts),
-  structure: r.structure ? JSON.parse(r.structure) : null,
-  review: r.review ? JSON.parse(r.review) : null,
+  facts: r.facts,
+  structure: r.structure ?? null,
+  review: r.review ?? null,
   extraction: r.extraction as DealRecord["extraction"],
   extractionNote: r.extraction_note,
   status: r.status as DealStatus,
   notes: r.notes,
-  scout: r.scout_meta ? JSON.parse(r.scout_meta) : null,
-  doneTasks: JSON.parse(r.done_tasks || "[]"),
-  isSample: !!r.is_sample,
+  scout: r.scout_meta ?? null,
+  doneTasks: Array.isArray(r.done_tasks) ? r.done_tasks : [],
+  isSample: Boolean(r.is_sample),
   createdAt: r.created_at,
   updatedAt: r.updated_at,
 });
 
-export function listDeals(): DealRecord[] {
-  return (getDb().prepare("SELECT * FROM deals ORDER BY updated_at DESC, id DESC").all() as DealRow[]).map(toDeal);
+export async function listDeals(): Promise<DealRecord[]> {
+  const { supabase } = await requireAuth();
+  const rows = unwrap(
+    await supabase.from("deals").select("*").order("updated_at", { ascending: false }).order("id", { ascending: false }),
+    "listDeals",
+  ) as DealRow[];
+  return (rows ?? []).map(toDeal);
 }
 
-export function getDeal(id: number): DealRecord | null {
+export async function getDeal(id: number): Promise<DealRecord | null> {
   if (!Number.isFinite(id)) return null;
-  const r = getDb().prepare("SELECT * FROM deals WHERE id = ?").get(id) as DealRow | undefined;
-  return r ? toDeal(r) : null;
+  const { supabase } = await requireAuth();
+  const { data, error } = await supabase.from("deals").select("*").eq("id", id).maybeSingle();
+  if (error) throw new Error(`Database error (getDeal): ${error.message}`);
+  return data ? toDeal(data as DealRow) : null;
 }
 
-export function findDealBySample(sampleId: string): DealRecord | null {
-  const r = getDb().prepare("SELECT * FROM deals WHERE sample_id = ?").get(sampleId) as DealRow | undefined;
-  return r ? toDeal(r) : null;
+export async function findDealBySample(sampleId: string): Promise<DealRecord | null> {
+  const { supabase } = await requireAuth();
+  const { data, error } = await supabase.from("deals").select("*").eq("sample_id", sampleId).limit(1).maybeSingle();
+  if (error) throw new Error(`Database error (findDealBySample): ${error.message}`);
+  return data ? toDeal(data as DealRow) : null;
 }
 
-export function createDeal(d: {
+export async function createDeal(d: {
   sourceType: DealRecord["sourceType"];
   sourceUrl: string | null;
   sampleId?: string | null;
@@ -222,37 +184,57 @@ export function createDeal(d: {
   status?: DealStatus;
   notes?: string;
   isSample?: boolean;
-}): number {
-  const r = getDb()
-    .prepare(
-      `INSERT INTO deals (source_type, source_url, sample_id, listing_text, facts, extraction, extraction_note, scout_meta, status, notes, is_sample)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    )
-    .run(
-      d.sourceType, d.sourceUrl, d.sampleId ?? null, d.listingText, JSON.stringify(d.facts), d.extraction, d.extractionNote ?? null,
-      d.scout ? JSON.stringify(d.scout) : null, d.status ?? "new", d.notes ?? "", d.isSample ? 1 : 0,
-    );
-  const id = Number(r.lastInsertRowid);
-  addDealEvent(id, "created", d.scout ? "Saved from Find deals" : d.sourceType === "url" ? "Added from a link" : d.sourceType === "sample" ? "Added a sample listing" : "Added from pasted text");
+}): Promise<number> {
+  const { supabase, userId } = await requireAuth();
+  const row = unwrap(
+    await supabase
+      .from("deals")
+      .insert({
+        user_id: userId,
+        source_type: d.sourceType,
+        source_url: d.sourceUrl,
+        sample_id: d.sampleId ?? null,
+        listing_text: d.listingText,
+        facts: d.facts,
+        extraction: d.extraction,
+        extraction_note: d.extractionNote ?? null,
+        scout_meta: d.scout ?? null,
+        status: d.status ?? "new",
+        notes: d.notes ?? "",
+        is_sample: Boolean(d.isSample),
+      })
+      .select("id")
+      .single(),
+    "createDeal",
+  ) as { id: number };
+  const id = Number(row.id);
+  await addDealEvent(
+    id,
+    "created",
+    d.scout ? "Saved from Find deals" : d.sourceType === "url" ? "Added from a link" : d.sourceType === "sample" ? "Added a sample listing" : "Added from pasted text",
+  );
   return id;
 }
 
-export function updateDeal(id: number, patch: Partial<Pick<DealRecord, "facts" | "structure" | "review" | "status" | "notes" | "doneTasks">>) {
-  const sets: string[] = [];
-  const vals: unknown[] = [];
-  if (patch.facts !== undefined) { sets.push("facts = ?"); vals.push(JSON.stringify(patch.facts)); }
-  if (patch.structure !== undefined) { sets.push("structure = ?"); vals.push(patch.structure ? JSON.stringify(patch.structure) : null); }
-  if (patch.review !== undefined) { sets.push("review = ?"); vals.push(patch.review ? JSON.stringify(patch.review) : null); }
-  if (patch.status !== undefined) { sets.push("status = ?"); vals.push(patch.status); }
-  if (patch.notes !== undefined) { sets.push("notes = ?"); vals.push(patch.notes); }
-  if (patch.doneTasks !== undefined) { sets.push("done_tasks = ?"); vals.push(JSON.stringify(patch.doneTasks.slice(0, 500))); }
-  if (!sets.length) return;
-  sets.push("updated_at = datetime('now')");
-  getDb().prepare(`UPDATE deals SET ${sets.join(", ")} WHERE id = ?`).run(...vals, id);
+export async function updateDeal(id: number, patch: Partial<Pick<DealRecord, "facts" | "structure" | "review" | "status" | "notes" | "doneTasks">>): Promise<void> {
+  const updates: Record<string, unknown> = {};
+  if (patch.facts !== undefined) updates.facts = patch.facts;
+  if (patch.structure !== undefined) updates.structure = patch.structure ?? null;
+  if (patch.review !== undefined) updates.review = patch.review ?? null;
+  if (patch.status !== undefined) updates.status = patch.status;
+  if (patch.notes !== undefined) updates.notes = patch.notes;
+  if (patch.doneTasks !== undefined) updates.done_tasks = patch.doneTasks.slice(0, 500);
+  if (!Object.keys(updates).length) return;
+  updates.updated_at = new Date().toISOString();
+  const { supabase } = await requireAuth();
+  const { error } = await supabase.from("deals").update(updates).eq("id", id);
+  if (error) throw new Error(`Database error (updateDeal): ${error.message}`);
 }
 
-export function deleteDeal(id: number) {
-  getDb().prepare("DELETE FROM deals WHERE id = ?").run(id);
+export async function deleteDeal(id: number): Promise<void> {
+  const { supabase } = await requireAuth();
+  const { error } = await supabase.from("deals").delete().eq("id", id);
+  if (error) throw new Error(`Database error (deleteDeal): ${error.message}`);
 }
 
 // ---------- deal activity ----------
@@ -264,16 +246,30 @@ export interface DealEvent {
   createdAt: string;
 }
 
-export function addDealEvent(dealId: number, kind: DealEvent["kind"], text: string) {
-  const db = getDb();
-  db.prepare("INSERT INTO deal_events (deal_id, kind, text) VALUES (?, ?, ?)").run(dealId, kind, text.slice(0, 500));
+export async function addDealEvent(dealId: number, kind: DealEvent["kind"], text: string): Promise<void> {
+  const { supabase, userId } = await requireAuth();
+  const { error } = await supabase
+    .from("deal_events")
+    .insert({ user_id: userId, deal_id: dealId, kind, text: text.slice(0, 500) });
+  if (error) throw new Error(`Database error (addDealEvent): ${error.message}`);
   // Anything logged counts as the deal moving (so it no longer shows as stalled).
-  if (kind !== "created") db.prepare("UPDATE deals SET updated_at = datetime('now') WHERE id = ?").run(dealId);
+  if (kind !== "created") {
+    await supabase.from("deals").update({ updated_at: new Date().toISOString() }).eq("id", dealId);
+  }
 }
 
-export function listDealEvents(dealId: number): DealEvent[] {
-  const rows = getDb().prepare("SELECT id, kind, text, created_at FROM deal_events WHERE deal_id = ? ORDER BY id DESC LIMIT 100").all(dealId) as { id: number; kind: string; text: string; created_at: string }[];
-  return rows.map((r) => ({ id: r.id, kind: r.kind as DealEvent["kind"], text: r.text, createdAt: r.created_at }));
+export async function listDealEvents(dealId: number): Promise<DealEvent[]> {
+  const { supabase } = await requireAuth();
+  const rows = unwrap(
+    await supabase
+      .from("deal_events")
+      .select("id, kind, text, created_at")
+      .eq("deal_id", dealId)
+      .order("id", { ascending: false })
+      .limit(100),
+    "listDealEvents",
+  ) as { id: number; kind: string; text: string; created_at: string }[];
+  return (rows ?? []).map((r) => ({ id: Number(r.id), kind: r.kind as DealEvent["kind"], text: r.text, createdAt: r.created_at }));
 }
 
 // ---------- sample data ----------
@@ -286,23 +282,29 @@ const SAMPLE_PIPELINE: [string, DealStatus, string][] = [
   ["s16", "passed", "Owner works 60 hours a week and sales are falling."],
 ];
 
-export function addSamplePipeline(): number {
+export async function addSamplePipeline(): Promise<number> {
   let n = 0;
   for (const [sid, status, notes] of SAMPLE_PIPELINE) {
     const s = SAMPLE_LISTINGS.find((x) => x.id === sid);
-    if (!s || findDealBySample(sid)) continue;
-    createDeal({ sourceType: "sample", sourceUrl: null, sampleId: sid, listingText: s.listingText, facts: s.facts, extraction: "sample", status, notes, isSample: true });
+    if (!s || (await findDealBySample(sid))) continue;
+    await createDeal({ sourceType: "sample", sourceUrl: null, sampleId: sid, listingText: s.listingText, facts: s.facts, extraction: "sample", status, notes, isSample: true });
     n++;
   }
   return n;
 }
 
-export function deleteSampleDeals(): number {
-  return getDb().prepare("DELETE FROM deals WHERE is_sample = 1").run().changes;
+export async function deleteSampleDeals(): Promise<number> {
+  const { supabase } = await requireAuth();
+  const { data, error } = await supabase.from("deals").delete().eq("is_sample", true).select("id");
+  if (error) throw new Error(`Database error (deleteSampleDeals): ${error.message}`);
+  return data?.length ?? 0;
 }
 
-export function hasSampleDeals(): boolean {
-  return !!getDb().prepare("SELECT 1 FROM deals WHERE is_sample = 1 LIMIT 1").get();
+export async function hasSampleDeals(): Promise<boolean> {
+  const { supabase } = await requireAuth();
+  const { data, error } = await supabase.from("deals").select("id").eq("is_sample", true).limit(1);
+  if (error) throw new Error(`Database error (hasSampleDeals): ${error.message}`);
+  return (data?.length ?? 0) > 0;
 }
 
 export { SAMPLE_LISTINGS };

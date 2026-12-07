@@ -7,14 +7,13 @@ import { getBuyBox, getDeal } from "@/lib/server/db";
 import { hasAiKey } from "@/lib/server/env";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-  const deal = getDeal(Number((await params).id));
+  const deal = await getDeal(Number((await params).id));
   return { title: deal ? `${deal.facts.title} — Underwrite` : "Deal — Underwrite" };
 }
 
 export default async function DealPage({ params }: { params: Promise<{ id: string }> }) {
-  const deal = getDeal(Number((await params).id));
+  const [deal, bb] = await Promise.all([getDeal(Number((await params).id)), getBuyBox()]);
   if (!deal) notFound();
-  const bb = getBuyBox();
   const verdict = analyzeDeal(deal.facts, bb, deal.structure ?? undefined).verdict;
   return (
     <div className="space-y-5">

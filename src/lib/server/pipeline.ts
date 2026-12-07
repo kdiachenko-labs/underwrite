@@ -20,24 +20,27 @@ export interface PipelineItem {
   tasks: { done: number; total: number };
 }
 
-export function daysSince(sqliteUtc: string): number {
-  const t = Date.parse(sqliteUtc.replace(" ", "T") + "Z");
+export function daysSince(ts: string): number {
+  const normalized = ts.includes("T") ? ts : ts.replace(" ", "T") + "Z";
+  const t = Date.parse(normalized);
   return Number.isFinite(t) ? Math.max(0, Math.floor((Date.now() - t) / 86_400_000)) : 0;
 }
 
 /** The deal path for one deal: stages, checklists and drafts, signed with the owner's name. */
-export function dealPath(deal: DealRecord, analysis: Analysis, bb: BuyBox, tone?: Tone): PathStage[] {
+export async function dealPath(deal: DealRecord, analysis: Analysis, bb: BuyBox, tone?: Tone, ownerName?: string): Promise<PathStage[]> {
   const sc = deal.scout;
+  const name = ownerName !== undefined ? ownerName : await getOwnerName();
   return buildDealPath({
-    analysis, buyBox: bb, buyerName: getOwnerName() || "[Your name]", market: sc?.market ?? "on",
+    analysis, buyBox: bb, buyerName: name || "[Your name]", market: sc?.market ?? "on",
     contact: sc?.contact ?? deal.facts.listedBy, sourceLabel: sc ? SOURCE_BY_ID[sc.sourceId]?.name : null, sourceRef: sc?.sourceRef,
     status: deal.status, dealId: deal.id, tone: tone ?? asTone(sc?.tone),
   });
 }
 
-export function pipelineItem(deal: DealRecord, bb: BuyBox = getBuyBox()): PipelineItem {
-  const analysis = analyzeDeal(deal.facts, bb, deal.structure ?? undefined);
-  const stages = dealPath(deal, analysis, bb);
+export async function pipelineItem(deal: DealRecord, bb?: BuyBox, ownerName?: string): Promise<PipelineItem> {
+  const buyBox = bb ?? (await getBuyBox());
+  const analysis = analyzeDeal(deal.facts, buyBox, deal.structure ?? undefined);
+  const stages = await dealPath(deal, analysis, buyBox, undefined, ownerName);
   const active = ACTIVE_STATUSES.includes(deal.status);
   const cur = stages.find((s) => s.state === "current");
   const idleDays = daysSince(deal.updatedAt);
@@ -50,7 +53,7 @@ export function pipelineItem(deal: DealRecord, bb: BuyBox = getBuyBox()): Pipeli
 }
 
 /** Every deal with its analysis, current stage and next step. */
-export function pipelineItems(): PipelineItem[] {
-  const bb = getBuyBox();
-  return listDeals().map((d) => pipelineItem(d, bb));
+export async function pipelineItems(): Promise<PipelineItem[]> {
+  const [bb, ownerName, deals] = await Promise.all([getBuyBox(), getOwnerName(), listDeals()]);
+  return Promise.all(deals.map((d) => pipelineItem(d, bb, ownerName)));
 }

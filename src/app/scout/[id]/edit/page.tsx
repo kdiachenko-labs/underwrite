@@ -5,7 +5,11 @@ import { getBuyBox } from "@/lib/server/db";
 import { enabledSourceIds, getSearch } from "@/lib/server/scoutDb";
 
 export default async function EditSearch({ params }: { params: Promise<{ id: string }> }) {
-  const s = getSearch(Number((await params).id));
+  const [s, buyBox, enabledSources] = await Promise.all([
+    getSearch(Number((await params).id)),
+    getBuyBox(),
+    enabledSourceIds(),
+  ]);
   if (!s) notFound();
   return (
     <div>
@@ -15,8 +19,8 @@ export default async function EditSearch({ params }: { params: Promise<{ id: str
         mode="edit"
         searchId={s.id}
         initial={{ name: s.name, query: s.query, criteria: s.criteria, cadence: s.cadence, tone: s.tone }}
-        buyBox={getBuyBox()}
-        enabledSources={enabledSourceIds()}
+        buyBox={buyBox}
+        enabledSources={enabledSources}
       />
     </div>
   );

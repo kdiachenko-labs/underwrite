@@ -1,8 +1,8 @@
 {
   "name": "underwrite",
-  "version": "0.1.0",
+  "version": "0.2.0-rc.1",
   "private": true,
-  "description": "Find a small business worth buying and take it from first look to closing. Single-user, self-hosted, AI optional.",
+  "description": "Find a small business worth buying and take it from first look to closing. Multi-user web edition for Vercel + Supabase.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -38,7 +38,8 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
     "@modelcontextprotocol/sdk": "1.32.2",
-    "better-sqlite3": "^12.11.1",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.109.0",
     "dotenv": "^18.0.10",
     "next": "15.5.29",
     "react": "19.1.0",
@@ -50,7 +51,6 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
-    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

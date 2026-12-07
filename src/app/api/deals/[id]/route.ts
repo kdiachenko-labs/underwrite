@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 
 export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const id = Number((await ctx.params).id);
-  const deal = getDeal(id);
+  const deal = await getDeal(id);
   if (!deal) return NextResponse.json({ error: "Not found" }, { status: 404 });
   const body = (await req.json().catch(() => ({}))) as {
     facts?: Partial<DealFacts>;
@@ -26,22 +26,22 @@ export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }>
     else set.delete(body.task.key);
     doneTasks = [...set];
   }
-  updateDeal(id, {
+  await updateDeal(id, {
     facts: body.facts ? { ...deal.facts, ...body.facts } : undefined,
     structure: body.structure === undefined ? undefined : body.structure,
     status: body.status,
     notes: typeof body.notes === "string" ? body.notes.slice(0, 20_000) : undefined,
     doneTasks,
   });
-  if (body.status && body.status !== deal.status) addDealEvent(id, "status", `${statusLabel(deal.status)} → ${statusLabel(body.status)}`);
-  if (typeof body.log === "string" && body.log.trim()) addDealEvent(id, "note", body.log.trim());
-  if (body.task?.done) addDealEvent(id, "task", `Done: ${body.task.key.replace(/^[a-z_]+:/, "")}`);
+  if (body.status && body.status !== deal.status) await addDealEvent(id, "status", `${statusLabel(deal.status)} → ${statusLabel(body.status)}`);
+  if (typeof body.log === "string" && body.log.trim()) await addDealEvent(id, "note", body.log.trim());
+  if (body.task?.done) await addDealEvent(id, "task", `Done: ${body.task.key.replace(/^[a-z_]+:/, "")}`);
   return NextResponse.json({ ok: true });
 }
 
 export async function DELETE(_req: Request, ctx: { params: Promise<{ id: string }> }) {
   const id = Number((await ctx.params).id);
-  if (!getDeal(id)) return NextResponse.json({ error: "Not found" }, { status: 404 });
-  deleteDeal(id);
+  if (!(await getDeal(id))) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  await deleteDeal(id);
   return NextResponse.json({ ok: true });
 }

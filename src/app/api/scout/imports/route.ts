@@ -18,6 +18,6 @@ export async function POST(req: Request) {
 }
 
 export async function DELETE(req: Request) {
-  deleteImport(Number(new URL(req.url).searchParams.get("id")));
+  await deleteImport(Number(new URL(req.url).searchParams.get("id")));
   return NextResponse.json({ ok: true });
 }

@@ -15,10 +15,9 @@ export default async function ScoutListingPage({ params, searchParams }: { param
   const p = await params;
   const sp = await searchParams;
   const key = decodeURIComponent(p.key);
-  const s = getSearch(Number(p.id));
+  const [s, bb, ownerName] = await Promise.all([getSearch(Number(p.id)), getBuyBox(), getOwnerName()]);
   if (!s) notFound();
-  const bb = getBuyBox();
-  const run = runSavedSearch(s, bb);
+  const run = await runSavedSearch(s, bb);
   const hit = run.hits.find((h) => h.listing.key === key);
   const excluded = run.excluded.find((e) => e.listing.key === key);
   if (!hit && !excluded) notFound();
@@ -34,10 +33,10 @@ export default async function ScoutListingPage({ params, searchParams }: { param
   const l = hit.listing;
   const f = l.facts;
   const a = hit.analysis;
-  const deal = findDealBySample(l.key);
+  const deal = await findDealBySample(l.key);
   const src = SOURCE_BY_ID[l.sourceId];
   const tone = asTone(sp.tone ?? s.tone);
-  const stages = buildDealPath({ analysis: a, buyBox: bb, buyerName: getOwnerName() || "[Your name]", market: l.market, contact: l.contact, sourceLabel: src?.name, sourceRef: l.sourceRef, status: "new", dealId: deal?.id, tone });
+  const stages = buildDealPath({ analysis: a, buyBox: bb, buyerName: ownerName || "[Your name]", market: l.market, contact: l.contact, sourceLabel: src?.name, sourceRef: l.sourceRef, status: "new", dealId: deal?.id, tone });
   const action = nextBestAction(stages, a, l.market);
   const fin = financeability(a, l.estimated);
   const base = `/scout/${s.id}/l/${encodeURIComponent(l.key)}`;

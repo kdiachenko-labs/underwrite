@@ -9,9 +9,15 @@ export const runtime = "nodejs";
 /** Live count while the search form is edited. */
 export async function POST(req: Request) {
   const b = (await req.json().catch(() => ({}))) as { criteria?: unknown };
+  const [buyBox, listings, enabledSources, dismissed] = await Promise.all([
+    getBuyBox(),
+    searchableListings(),
+    enabledSourceIds(),
+    dismissedKeys(),
+  ]);
   const run = runScout({
-    criteria: sanitizeCriteria(b.criteria), buyBox: getBuyBox(), listings: searchableListings(),
-    enabledSources: enabledSourceIds(), dismissed: dismissedKeys(),
+    criteria: sanitizeCriteria(b.criteria), buyBox, listings,
+    enabledSources, dismissed,
   });
   return NextResponse.json({
     funnel: run.funnel,

@@ -11,10 +11,8 @@ import { getBuyBox, getDeal, getOwnerName } from "@/lib/server/db";
 const VERDICT_TXT = { pursue: "PURSUE", dig_deeper: "DIG DEEPER", pass: "PASS" } as const;
 
 export default async function MemoPage({ params }: { params: Promise<{ id: string }> }) {
-  const deal = getDeal(Number((await params).id));
+  const [deal, bb, owner] = await Promise.all([getDeal(Number((await params).id)), getBuyBox(), getOwnerName()]);
   if (!deal) notFound();
-  const bb = getBuyBox();
-  const owner = getOwnerName();
   const a = analyzeDeal(deal.facts, bb, deal.structure ?? undefined);
   const pb = buildPlaybook(a, bb);
   const r = deal.review;

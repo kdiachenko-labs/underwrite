@@ -6,8 +6,8 @@ import { hasAiKey } from "@/lib/server/env";
 export const metadata = { title: "Check a deal: is this business a good deal? · Underwrite" };
 
 /** One listing in, a private-equity analyst's answer out, then one click into the pipeline. */
-export default function CheckPage() {
-  const bb = isSetUp() ? getBuyBox() : null;
+export default async function CheckPage() {
+  const bb = (await isSetUp()) ? await getBuyBox() : null;
   const cash = bb ? Math.max(0, bb.liquidCash - bb.personalReserve) : undefined;
   return (
     <div className="mx-auto max-w-3xl">

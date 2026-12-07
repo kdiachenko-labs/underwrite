@@ -8,14 +8,15 @@ export const maxDuration = 300;
 
 /** Load fictional sample data: the sample inbox, the fictional listings, and a few pipeline deals. */
 export async function POST() {
-  setFictionalListings(true);
+  await setFictionalListings(true);
   const inbox = await runSampleInbox();
-  const deals = addSamplePipeline();
+  const deals = await addSamplePipeline();
   return NextResponse.json({ imported: inbox.results.reduce((s, r) => s + r.imported.length, 0), deals });
 }
 
 /** Remove every piece of sample data; your own deals, imports and searches stay. */
 export async function DELETE() {
-  setFictionalListings(false);
-  return NextResponse.json({ imports: deleteSampleImports(), deals: deleteSampleDeals() });
+  await setFictionalListings(false);
+  const [imports, deals] = await Promise.all([deleteSampleImports(), deleteSampleDeals()]);
+  return NextResponse.json({ imports, deals });
 }

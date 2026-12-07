@@ -6,6 +6,6 @@ export const runtime = "nodejs";
 export async function POST(req: Request) {
   const { key, dismissed } = (await req.json().catch(() => ({}))) as { key?: string; dismissed?: boolean };
   if (!key || key.length > 40) return NextResponse.json({ error: "Bad key" }, { status: 400 });
-  setDismissed(key, dismissed !== false);
+  await setDismissed(key, dismissed !== false);
   return NextResponse.json({ ok: true });
 }

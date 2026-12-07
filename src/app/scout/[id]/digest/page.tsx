@@ -9,11 +9,10 @@ import { getSearch, runSavedSearch } from "@/lib/server/scoutDb";
 
 /** Your weekly shortlist: the best matches on one printable page (or a PDF to share with a partner or lender). */
 export default async function DigestPage({ params }: { params: Promise<{ id: string }> }) {
-  const s = getSearch(Number((await params).id));
+  const [s, owner] = await Promise.all([getSearch(Number((await params).id)), getOwnerName()]);
   if (!s) notFound();
-  const run = runSavedSearch(s);
+  const run = await runSavedSearch(s);
   const hits = run.hits.slice(0, 8);
-  const owner = getOwnerName();
   const week = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 
   return (

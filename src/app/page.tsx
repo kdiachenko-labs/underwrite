@@ -11,23 +11,28 @@ import { pipelineItems, STALL_DAYS } from "@/lib/server/pipeline";
 import { countRealImports, fictionalListingsOn, mainSearch, runSavedSearch } from "@/lib/server/scoutDb";
 import { ACTIVE_STATUSES, DEAL_STATUSES } from "@/lib/types";
 
-export default function Today() {
-  if (!isSetUp()) redirect("/start");
-  const bb = getBuyBox();
+export default async function Today() {
+  if (!(await isSetUp())) redirect("/start");
+  const [bb, ownerName, items, search, realImports, fictionalOn] = await Promise.all([
+    getBuyBox(),
+    getOwnerName(),
+    pipelineItems(),
+    mainSearch(),
+    countRealImports(),
+    fictionalListingsOn(),
+  ]);
   const aff = affordability(bb);
-  const name = getOwnerName().split(" ")[0];
-  const items = pipelineItems();
+  const name = ownerName.split(" ")[0];
   const active = items.filter((i) => ACTIVE_STATUSES.includes(i.deal.status));
   const order = (s: string) => ACTIVE_STATUSES.indexOf(s as (typeof ACTIVE_STATUSES)[number]);
   const needsYou = [...active].sort((a, b) => Number(b.stalled) - Number(a.stalled) || order(b.deal.status) - order(a.deal.status) || b.analysis.fit.score - a.analysis.fit.score);
-  const search = mainSearch();
-  const run = search ? runSavedSearch(search, bb) : null;
+  const run = search ? await runSavedSearch(search, bb) : null;
   // Matches you haven't already put in the pipeline.
   const saved = new Set(items.map((i) => i.deal.sampleId).filter(Boolean));
   const hits = (run?.hits ?? []).filter((h) => !saved.has(h.listing.key));
   const fresh = search?.lastRunAt ? hits.filter((h) => h.isNew) : hits;
-  const sampleOn = fictionalListingsOn() || items.some((i) => i.deal.isSample);
-  const empty = items.length === 0 && countRealImports() === 0 && !sampleOn;
+  const sampleOn = fictionalOn || items.some((i) => i.deal.isSample);
+  const empty = items.length === 0 && realImports === 0 && !sampleOn;
   const offersOut = active.filter((i) => ["loi", "diligence", "closing"].includes(i.deal.status)).length;
   const stalled = active.filter((i) => i.stalled).length;
 

@@ -41,15 +41,20 @@ export async function POST(req: Request) {
     input.text = body.text ?? "";
     input.cash = body.cash && body.cash > 0 ? body.cash : null;
   }
-  if (isSetUp()) input.buyBox = getBuyBox();
+  const setUp = await isSetUp();
+  const bb = setUp ? await getBuyBox() : null;
+  if (bb) input.buyBox = bb;
   const r = await checkDeal(input);
   if (!r.ok) return NextResponse.json({ error: r.error, hint: r.hint }, { status: 422 });
   const sourceUrl = r.read.source === "url" ? (input.text ?? "").trim() : null;
-  const checkId = rememberCheck({ facts: r.check.facts, text: r.text.slice(0, 100_000), sourceUrl, extraction: r.read.extraction });
+  const [checkId, deals] = await Promise.all([
+    rememberCheck({ facts: r.check.facts, text: r.text.slice(0, 100_000), sourceUrl, extraction: r.read.extraction }),
+    listDeals(),
+  ]);
   // How it fits your buy box, and whether it's already in your pipeline.
-  const a = isSetUp() ? analyzeDeal(r.check.facts, getBuyBox()) : null;
+  const a = bb ? analyzeDeal(r.check.facts, bb) : null;
   const t = r.check.facts.title.trim().toLowerCase();
-  const existing = listDeals().find((d) => (sourceUrl && d.sourceUrl === sourceUrl) || (d.facts.title.trim().toLowerCase() === t && d.facts.askingPrice === r.check.facts.askingPrice)) ?? null;
+  const existing = deals.find((d) => (sourceUrl && d.sourceUrl === sourceUrl) || (d.facts.title.trim().toLowerCase() === t && d.facts.askingPrice === r.check.facts.askingPrice)) ?? null;
   return NextResponse.json({
     ok: true, read: r.read, check: r.check, checkId,
     fit: a ? { score: a.fit.score, verdict: a.verdict, checks: a.fit.checks.map((c) => ({ label: c.label, status: c.status, detail: c.detail })) } : null,

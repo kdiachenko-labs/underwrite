@@ -3,7 +3,8 @@ import { getBuyBox, isSetUp } from "@/lib/server/db";
 import { ensureMainSearch } from "@/lib/server/scoutDb";
 
 /** Find deals opens on the matches for your buy box. */
-export default function FindDeals() {
-  if (!isSetUp()) redirect("/start");
-  redirect(`/scout/${ensureMainSearch(getBuyBox())}`);
+export default async function FindDeals() {
+  if (!(await isSetUp())) redirect("/start");
+  const id = await ensureMainSearch(await getBuyBox());
+  redirect(`/scout/${id}`);
 }

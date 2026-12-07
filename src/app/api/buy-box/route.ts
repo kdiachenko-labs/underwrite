@@ -10,8 +10,8 @@ export async function PUT(req: Request) {
   const body = (await req.json().catch(() => ({}))) as { name?: string; buyBox?: unknown };
   const bb = parseBuyBox(body.buyBox);
   if (!bb.ok) return NextResponse.json({ error: bb.error }, { status: 400 });
-  saveBuyBox(bb.value);
-  if (typeof body.name === "string") setOwnerName(body.name);
-  ensureMainSearch(bb.value);
+  await saveBuyBox(bb.value);
+  if (typeof body.name === "string") await setOwnerName(body.name);
+  await ensureMainSearch(bb.value);
   return NextResponse.json({ ok: true });
 }

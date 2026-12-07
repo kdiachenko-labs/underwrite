@@ -10,9 +10,9 @@ export const maxDuration = 60;
 /** Import real off-market businesses from Texas public records for one saved search. */
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as { searchId?: number; cities?: string[]; minYears?: number };
-  const s = getSearch(Number(body.searchId));
+  const s = await getSearch(Number(body.searchId));
   if (!s) return NextResponse.json({ error: "Search not found" }, { status: 404 });
-  const bb = getBuyBox();
+  const bb = await getBuyBox();
   const states = s.criteria.states.length ? s.criteria.states : bb.states;
   if (states.length && !states.includes("TX"))
     return NextResponse.json({ error: "Only Texas public records are connected so far, and this search doesn't include Texas." }, { status: 422 });

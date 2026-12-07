@@ -1,49 +1,16 @@
+import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-// Underwrite has no accounts: whoever can reach it owns the data. Two guards keep that safe.
-// 1. Changes (POST, PATCH, PUT, DELETE) are accepted only from the app's own pages, so another
-//    website open in your browser can't add, edit or delete your deals behind your back.
-// 2. Self-hosting on a server? Set UNDERWRITE_PASSWORD and the browser asks for it (HTTP Basic auth).
+// Multi-user hosted guards:
+// 1. Refresh Supabase Auth session cookies on every request.
+// 2. Require a signed-in user for all app pages and API routes (except login, signup, auth callback, health).
+// 3. Reject cross-origin state-changing requests (CSRF guard).
 
 const WRITE = new Set(["POST", "PATCH", "PUT", "DELETE"]);
+const PUBLIC_PATHS = ["/login", "/signup", "/auth/callback", "/api/auth/", "/api/health"];
 
-export function middleware(req: NextRequest) {
-  const password = process.env.UNDERWRITE_PASSWORD;
-  if (password) {
-    const [scheme, encoded] = (req.headers.get("authorization") ?? "").split(" ");
-    const given = scheme === "Basic" && encoded ? decodeBasicPassword(encoded) : null;
-    if (given == null || !constantTimeEqual(given, password)) {
-      return new NextResponse("Password required", { status: 401, headers: { "WWW-Authenticate": 'Basic realm="Underwrite"' } });
-    }
-  }
-  if (WRITE.has(req.method)) {
-    const origin = req.headers.get("origin");
-    const site = req.headers.get("sec-fetch-site");
-    const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
-    const sameOrigin = origin ? safeHost(origin) === host : site == null || site === "same-origin" || site === "none";
-    if (!sameOrigin) return NextResponse.json({ error: "Changes are only accepted from Underwrite's own pages." }, { status: 403 });
-  }
-  return NextResponse.next();
-}
-
-function decodeBasicPassword(encoded: string): string | null {
-  try {
-    const raw = atob(encoded);
-    const colon = raw.indexOf(":");
-    return colon >= 0 ? raw.slice(colon + 1) : null;
-  } catch {
-    return null;
-  }
-}
-
-function constantTimeEqual(a: string, b: string): boolean {
-  const enc = new TextEncoder();
-  const ab = enc.encode(a);
-  const bb = enc.encode(b);
-  const len = Math.max(ab.length, bb.length);
-  let diff = ab.length ^ bb.length;
-  for (let i = 0; i < len; i++) diff |= (ab[i] ?? 0) ^ (bb[i] ?? 0);
-  return diff === 0;
+function isPublic(pathname: string): boolean {
+  return PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(p));
 }
 
 function safeHost(origin: string): string | null {
@@ -54,4 +21,62 @@ function safeHost(origin: string): string | null {
   }
 }
 
-export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"] };
+export async function middleware(req: NextRequest) {
+  const { pathname } = req.nextUrl;
+
+  if (WRITE.has(req.method)) {
+    const origin = req.headers.get("origin");
+    const site = req.headers.get("sec-fetch-site");
+    const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
+    const sameOrigin = origin ? safeHost(origin) === host : site == null || site === "same-origin" || site === "none";
+    if (!sameOrigin) {
+      return NextResponse.json({ error: "Changes are only accepted from Underwrite's own pages." }, { status: 403 });
+    }
+  }
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) {
+    // Allow health & login pages to render a clear configuration notice if env vars aren't set yet.
+    if (isPublic(pathname)) return NextResponse.next();
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json({ error: "Supabase environment variables are not configured." }, { status: 503 });
+    }
+    return NextResponse.redirect(new URL("/login", req.url));
+  }
+
+  let response = NextResponse.next({ request: req });
+  const supabase = createServerClient(url, key, {
+    cookies: {
+      getAll() {
+        return req.cookies.getAll();
+      },
+      setAll(cookiesToSet) {
+        cookiesToSet.forEach(({ name, value }) => req.cookies.set(name, value));
+        response = NextResponse.next({ request: req });
+        cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+      },
+    },
+  });
+
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user && !isPublic(pathname)) {
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json({ error: "Sign in required." }, { status: 401 });
+    }
+    const loginUrl = new URL("/login", req.url);
+    if (pathname !== "/") loginUrl.searchParams.set("next", pathname);
+    return NextResponse.redirect(loginUrl);
+  }
+
+  if (user && (pathname === "/login" || pathname === "/signup")) {
+    return NextResponse.redirect(new URL("/", req.url));
+  }
+
+  return response;
+}
+
+export const config = {
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
+};

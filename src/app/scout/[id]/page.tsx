@@ -19,18 +19,22 @@ import { getBuyBox, listDeals } from "@/lib/server/db";
 import { enabledSourceIds, fictionalListingsOn, listImports, listSearches, runSavedSearch, getSearch } from "@/lib/server/scoutDb";
 
 export default async function SearchResults({ params }: { params: Promise<{ id: string }> }) {
-  const s = getSearch(Number((await params).id));
+  const s = await getSearch(Number((await params).id));
   if (!s) notFound();
-  const bb = getBuyBox();
-  const run = runSavedSearch(s, bb);
-  const inPipeline = Object.fromEntries(listDeals().filter((d) => d.sampleId).map((d) => [d.sampleId!, d.id]));
+  const [bb, deals, sources, searches, imports, fictionalOn] = await Promise.all([
+    getBuyBox(),
+    listDeals(),
+    enabledSourceIds(),
+    listSearches(),
+    listImports(),
+    fictionalListingsOn(),
+  ]);
+  const run = await runSavedSearch(s, bb);
+  const inPipeline = Object.fromEntries(deals.filter((d) => d.sampleId).map((d) => [d.sampleId!, d.id]));
   const f = run.funnel;
   const aff = affordability(bb);
-  const sources = enabledSourceIds();
-  const searches = listSearches();
   const searchStates = s.criteria.states.length ? s.criteria.states : bb.states;
   const searchIndustries = s.criteria.industries.length ? s.criteria.industries : bb.industries;
-  const imports = listImports();
   const realCount = imports.filter((l) => l.publicRecord).length;
   const nothingYet = f.scanned === 0;
   const steps: [string, number, string][] = [
@@ -273,7 +277,7 @@ export default async function SearchResults({ params }: { params: Promise<{ id: 
           defaultCities={s.criteria.cities.join(", ")}
           defaultMinYears={s.criteria.minYears ?? 15}
           realCount={realCount}
-          fictionalOn={fictionalListingsOn()}
+          fictionalOn={fictionalOn}
           datasetPage={TX_PERMITS.datasetPage}
         />
       )}

@@ -7,9 +7,8 @@ import type { Analysis } from "@/lib/types";
 
 export default async function ComparePage({ searchParams }: { searchParams: Promise<{ ids?: string }> }) {
   const ids = ((await searchParams).ids ?? "").split(",").map(Number).filter(Boolean).slice(0, 4);
-  const bb = getBuyBox();
-  const items = ids
-    .map((id) => getDeal(id))
+  const [bb, rawDeals] = await Promise.all([getBuyBox(), Promise.all(ids.map((id) => getDeal(id)))]);
+  const items = rawDeals
     .filter((d): d is NonNullable<typeof d> => !!d)
     .map((d) => ({ deal: d, a: analyzeDeal(d.facts, bb, d.structure ?? undefined) }));
 

@@ -7,12 +7,15 @@ export const maxDuration = 60;
 
 const MODEL_RE = /^[a-zA-Z0-9._:-]{3,80}$/;
 
+const isHosted = () => Boolean(process.env.VERCEL);
+
 function statusPayload() {
   return {
     enabled: hasAiKey(),
     keyHint: aiKeyHint(),
     defaultModel: aiModel(),
     extractModel: aiModel("extract"),
+    hosted: isHosted(),
   };
 }
 
@@ -23,6 +26,9 @@ export async function GET() {
 
 /** Save or update the Anthropic API key and optional model choices in local config.env. */
 export async function PUT(req: Request) {
+  if (isHosted()) {
+    return NextResponse.json({ error: "On Vercel, set ANTHROPIC_API_KEY in Project Settings → Environment Variables." }, { status: 400 });
+  }
   const b = (await req.json().catch(() => ({}))) as { apiKey?: string; defaultModel?: string | null; extractModel?: string | null };
   const patch: { apiKey?: string | null; defaultModel?: string | null; extractModel?: string | null } = {};
 
@@ -61,6 +67,9 @@ export async function POST() {
 
 /** Remove the stored Anthropic API key and return to rules-only mode. */
 export async function DELETE() {
+  if (isHosted()) {
+    return NextResponse.json({ error: "On Vercel, manage ANTHROPIC_API_KEY in Project Settings → Environment Variables." }, { status: 400 });
+  }
   saveAiSettings({ apiKey: null });
   resetAiClient();
   return NextResponse.json({ ok: true, ...statusPayload() });

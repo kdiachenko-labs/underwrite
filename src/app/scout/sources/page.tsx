@@ -10,12 +10,12 @@ import { scoutPool } from "@/lib/scout/pool";
 import { sourceName } from "@/lib/scout/sources";
 import { enabledSourceIds, fictionalListingsOn, listImports } from "@/lib/server/scoutDb";
 
-export default function AddListingsPage() {
-  const all = listImports();
+export default async function AddListingsPage() {
+  const [all, fictional, enabled] = await Promise.all([listImports(), fictionalListingsOn(), enabledSourceIds()]);
   const mine = all.filter((i) => !i.meta.sample);
   const sampleImported = all.length - mine.length;
   const counts: Record<string, number> = {};
-  for (const l of [...(fictionalListingsOn() ? scoutPool() : []), ...all]) counts[l.sourceId] = (counts[l.sourceId] ?? 0) + 1;
+  for (const l of [...(fictional ? scoutPool() : []), ...all]) counts[l.sourceId] = (counts[l.sourceId] ?? 0) + 1;
   const sampleEmails = SAMPLE_INBOX.map((e) => {
     const sp = splitEmail(e.raw);
     return { id: e.id, from: sp.email.fromName ?? sp.email.fromAddress ?? "", subject: sp.email.subject, kindLabel: EMAIL_KIND_LABEL[sp.kind], listings: sp.chunks.length, raw: e.raw };
@@ -57,7 +57,7 @@ export default function AddListingsPage() {
 
       <details className="card p-4">
         <summary className="cursor-pointer text-sm font-semibold text-slate-900">Sources <span className="font-normal text-slate-500">: switch off the ones you don&apos;t use</span></summary>
-        <div className="mt-4"><SourcesManager enabled={enabledSourceIds()} counts={counts} /></div>
+        <div className="mt-4"><SourcesManager enabled={enabled} counts={counts} /></div>
       </details>
     </div>
   );

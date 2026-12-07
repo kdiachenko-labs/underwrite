@@ -7,6 +7,6 @@ export const runtime = "nodejs";
 export async function PUT(req: Request) {
   const { on } = (await req.json().catch(() => ({}))) as { on?: boolean };
   if (typeof on !== "boolean") return NextResponse.json({ error: "Expected { on: boolean }" }, { status: 400 });
-  setFictionalListings(on);
+  await setFictionalListings(on);
   return NextResponse.json({ ok: true, on });
 }
