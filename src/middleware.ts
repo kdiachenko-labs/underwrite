@@ -34,9 +34,10 @@ export async function middleware(req: NextRequest) {
     }
   }
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
+  const validUrl = Boolean(url && /^https?:\/\/.+/.test(url));
+  if (!validUrl || !key) {
     // Allow health & login pages to render a clear configuration notice if env vars aren't set yet.
     if (isPublic(pathname)) return NextResponse.next();
     if (pathname.startsWith("/api/")) {
@@ -46,20 +47,30 @@ export async function middleware(req: NextRequest) {
   }
 
   let response = NextResponse.next({ request: req });
-  const supabase = createServerClient(url, key, {
-    cookies: {
-      getAll() {
-        return req.cookies.getAll();
+  let user = null;
+  try {
+    const supabase = createServerClient(url!, key, {
+      cookies: {
+        getAll() {
+          return req.cookies.getAll();
+        },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value }) => req.cookies.set(name, value));
+          response = NextResponse.next({ request: req });
+          cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+        },
       },
-      setAll(cookiesToSet) {
-        cookiesToSet.forEach(({ name, value }) => req.cookies.set(name, value));
-        response = NextResponse.next({ request: req });
-        cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
-      },
-    },
-  });
-
-  const { data: { user } } = await supabase.auth.getUser();
+    });
+    const { data } = await supabase.auth.getUser();
+    user = data.user ?? null;
+  } catch (e) {
+    console.error("[middleware] Supabase auth check failed:", e);
+    if (isPublic(pathname)) return response;
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json({ error: "Authentication service check failed. Verify NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY." }, { status: 503 });
+    }
+    return NextResponse.redirect(new URL("/login", req.url));
+  }
 
   if (!user && !isPublic(pathname)) {
     if (pathname.startsWith("/api/")) {

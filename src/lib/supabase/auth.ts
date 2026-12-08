@@ -13,10 +13,15 @@ export class UnauthorizedError extends Error {
 /** Per-request memoized authenticated user lookup (validates JWT with Supabase Auth). */
 export const getCurrentUser = cache(async (): Promise<User | null> => {
   if (!isSupabaseConfigured()) return null;
-  const supabase = await createSupabaseServerClient();
-  const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user) return null;
-  return data.user;
+  try {
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase.auth.getUser();
+    if (error || !data.user) return null;
+    return data.user;
+  } catch (e) {
+    console.error("[auth] getCurrentUser failed:", e);
+    return null;
+  }
 });
 
 /** Authenticated Supabase client + user id; throws UnauthorizedError when signed out. */
