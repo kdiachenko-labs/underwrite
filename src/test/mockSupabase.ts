@@ -128,6 +128,7 @@ export function createMockSupabaseStore() {
           update(v: Row) { op = "update"; payload = v; return q; },
           delete() { op = "delete"; return q; },
           eq(col: string, val: unknown) { filters.push((r) => getPath(r, col) === val); return q; },
+          in(col: string, vals: unknown[]) { filters.push((r) => vals.includes(getPath(r, col))); return q; },
           is(col: string, val: unknown) { filters.push((r) => (getPath(r, col) ?? null) === val); return q; },
           not(col: string, operator: string, val: unknown) {
             if (operator === "is" && val === null) filters.push((r) => getPath(r, col) != null);

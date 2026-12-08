@@ -202,7 +202,9 @@ export async function createImport(sourceId: string, rawText: string, facts: Dea
 /** Remove everything the sample inbox imported. */
 export async function deleteSampleImports(): Promise<number> {
   const { supabase } = await requireAuth();
-  const { data, error } = await supabase.from("imports").delete().not("meta->>sample", "is", null).select("id");
+  const sampleIds = (await listImports()).filter((l) => Boolean(l.meta.sample)).map((l) => l.importId);
+  if (!sampleIds.length) return 0;
+  const { data, error } = await supabase.from("imports").delete().in("id", sampleIds).select("id");
   if (error) throw new Error(`Database error (deleteSampleImports): ${error.message}`);
   return data?.length ?? 0;
 }
@@ -233,13 +235,7 @@ export async function listImports(): Promise<ImportedListing[]> {
 
 /** Real (non-sample) imports: the buyer's own deal flow. */
 export async function countRealImports(): Promise<number> {
-  const { supabase } = await requireAuth();
-  const { count, error } = await supabase
-    .from("imports")
-    .select("id", { count: "exact", head: true })
-    .is("meta->>sample", null);
-  if (error) throw new Error(`Database error (countRealImports): ${error.message}`);
-  return count ?? 0;
+  return (await listImports()).filter((l) => !l.meta.sample).length;
 }
 
 // ---------- dismissals ----------
