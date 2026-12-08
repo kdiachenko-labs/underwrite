@@ -142,3 +142,18 @@ BEGIN
     );
   END LOOP;
 END $$;
+
+-- Grant table & sequence privileges to authenticated users (RLS policies above strictly enforce auth.uid() = user_id).
+GRANT USAGE ON SCHEMA public TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON
+  public.user_settings,
+  public.deals,
+  public.deal_events,
+  public.searches,
+  public.sources,
+  public.imports,
+  public.dismissed,
+  public.drafts,
+  public.check_cache
+TO authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;

@@ -13,8 +13,12 @@ export async function GET() {
     try {
       const supabase = await createSupabaseServerClient();
       const { error } = await supabase.from("user_settings").select("key").limit(0);
-      if (error) schemaError = `${error.code ?? "DB"}: ${error.message}`;
-      else schemaReady = true;
+      if (!error || error.code === "42501") {
+        // 42501 for an unauthenticated anon check confirms the table exists and anon is blocked as intended.
+        schemaReady = true;
+      } else {
+        schemaError = `${error.code ?? "DB"}: ${error.message}`;
+      }
     } catch (e) {
       schemaError = e instanceof Error ? e.message : String(e);
     }
