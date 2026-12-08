@@ -63,6 +63,72 @@ function supportsEffort(model: string): boolean {
   return /claude-(?:opus|sonnet|haiku|fable|mythos)-(?:5|4-6)|claude-opus-4-5/i.test(model);
 }
 
+/** Extract a JSON object from a text response (handling optional ```json fences or leading/trailing prose). */
+export function extractJsonFromText(text: string): unknown {
+  const trimmed = text.trim();
+  const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const candidate = fenced ? fenced[1].trim() : trimmed;
+  try {
+    return JSON.parse(candidate);
+  } catch {
+    const start = candidate.indexOf("{");
+    const end = candidate.lastIndexOf("}");
+    if (start >= 0 && end > start) return JSON.parse(candidate.slice(start, end + 1));
+    throw new AiUnavailableError("Could not parse JSON from model output");
+  }
+}
+
+/** Fallback when structured outputs (`messages.parse`) returns HTTP 400: plain `messages.create` + local Zod validation. */
+async function parseViaPlainJson<T extends z.ZodType>(
+  step: AiStep,
+  model: string,
+  schema: T,
+  formatSchema: Record<string, unknown>,
+  system: string,
+  user: string | Anthropic.Messages.ContentBlockParam[],
+): Promise<{ out: z.infer<T>; model: string }> {
+  const jsonSystem = `${system}\n\nRespond with ONLY a single valid JSON object matching this JSON Schema (no markdown fences, no commentary):\n${JSON.stringify(formatSchema)}`;
+  const res = await getClient().messages.create({
+    model,
+    max_tokens: 8192,
+    system: jsonSystem,
+    messages: [{ role: "user", content: user }],
+  });
+  recordUsage(step, res.model, res.usage);
+  if (res.stop_reason === "refusal") throw new AiUnavailableError("The model declined this request");
+  if (res.stop_reason === "max_tokens") throw new AiUnavailableError("The response was cut off");
+  const text = res.content
+    .filter((b): b is Anthropic.Messages.TextBlock => b.type === "text")
+    .map((b) => b.text)
+    .join("\n");
+  if (!text.trim()) throw new AiUnavailableError("Model returned empty output");
+  const raw = extractJsonFromText(text);
+  const parsed = schema.safeParse(raw);
+  if (!parsed.success) {
+    console.error("[ai] fallback JSON validation failed:", step, model, parsed.error.issues.slice(0, 5));
+    throw new AiUnavailableError("Could not parse the model output");
+  }
+  return { out: parsed.data, model: res.model };
+}
+
+function recordUsage(
+  step: AiStep,
+  model: string,
+  u: { input_tokens: number; cache_read_input_tokens?: number | null; cache_creation_input_tokens?: number | null; output_tokens: number },
+): void {
+  const call: AiCall = {
+    step,
+    model,
+    inputTokens: u.input_tokens,
+    cacheReadTokens: u.cache_read_input_tokens ?? 0,
+    cacheWriteTokens: u.cache_creation_input_tokens ?? 0,
+    outputTokens: u.output_tokens,
+  };
+  calls.push(call);
+  if (calls.length > 50) calls.shift();
+  if (process.env.UNDERWRITE_AI_LOG === "1") console.info("[ai]", JSON.stringify(call));
+}
+
 async function parse<T extends z.ZodType>(
   step: AiStep,
   schema: T,
@@ -73,49 +139,34 @@ async function parse<T extends z.ZodType>(
   if (!hasAiKey()) throw new AiUnavailableError("No ANTHROPIC_API_KEY configured");
   const model = aiModel(step);
   const format = zodOutputFormat(schema);
-  const baseParams = {
-    model,
-    max_tokens: 8192,
-    // The instructions never change between calls, so the API can reuse them from its cache
-    // (about a tenth of the input price). Prefixes under the model's minimum just aren't cached.
-    system: [{ type: "text" as const, text: system, cache_control: { type: "ephemeral" as const } }],
-    messages: [{ role: "user" as const, content: user }],
-  };
-  const useEffort = supportsEffort(model);
-  let res;
+  // Only pass `effort` on heavier reasoning steps (`review`, `memo`) and models that support it.
+  const useEffort = (step === "review" || step === "memo") && supportsEffort(model);
   try {
-    res = await getClient().messages.parse({
-      ...baseParams,
+    const res = await getClient().messages.parse({
+      model,
+      max_tokens: 8192,
       output_config: useEffort ? { effort, format } : { format },
+      // The instructions never change between calls, so the API can reuse them from its cache
+      // (about a tenth of the input price). Prefixes under the model's minimum just aren't cached.
+      system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
+      messages: [{ role: "user", content: user }],
     });
+    recordUsage(step, res.model, res.usage);
+    if (res.stop_reason === "refusal") throw new AiUnavailableError("The model declined this request");
+    if (res.stop_reason === "max_tokens") throw new AiUnavailableError("The response was cut off");
+    if (!res.parsed_output) throw new AiUnavailableError("Could not parse the model output");
+    return { out: res.parsed_output as z.infer<T>, model: res.model };
   } catch (e) {
-    // If a custom/older model rejects `effort` with HTTP 400, retry once without `effort`.
-    if (useEffort && e instanceof Anthropic.BadRequestError && /effort/i.test(aiApiDetail(e) ?? e.message)) {
-      res = await getClient().messages.parse({
-        ...baseParams,
-        output_config: { format },
-      });
-    } else {
-      console.error("[ai] parse failed:", step, model, aiApiDetail(e) ?? (e instanceof Error ? e.message : String(e)));
-      throw e;
+    const detail = aiApiDetail(e) ?? (e instanceof Error ? e.message : String(e));
+    // If structured outputs / output_config / cache_control triggered a non-billing HTTP 400,
+    // fall back to plain `messages.create` + local Zod validation so extraction still succeeds.
+    if (e instanceof Anthropic.BadRequestError && !/credit balance/i.test(detail)) {
+      console.warn("[ai] messages.parse returned 400, retrying with plain JSON:", step, model, detail);
+      return parseViaPlainJson(step, model, schema, format.schema as Record<string, unknown>, system, user);
     }
+    console.error("[ai] parse failed:", step, model, detail);
+    throw e;
   }
-  const u = res.usage;
-  const call: AiCall = {
-    step,
-    model: res.model,
-    inputTokens: u.input_tokens,
-    cacheReadTokens: u.cache_read_input_tokens ?? 0,
-    cacheWriteTokens: u.cache_creation_input_tokens ?? 0,
-    outputTokens: u.output_tokens,
-  };
-  calls.push(call);
-  if (calls.length > 50) calls.shift();
-  if (process.env.UNDERWRITE_AI_LOG === "1") console.info("[ai]", JSON.stringify(call));
-  if (res.stop_reason === "refusal") throw new AiUnavailableError("The model declined this request");
-  if (res.stop_reason === "max_tokens") throw new AiUnavailableError("The response was cut off");
-  if (!res.parsed_output) throw new AiUnavailableError("Could not parse the model output");
-  return { out: res.parsed_output as z.infer<T>, model: res.model };
 }
 
 const EXTRACT_SYSTEM = `You extract structured facts from US small-business-for-sale listings (BizBuySell-style pages, broker teasers, emails, CIM excerpts).
@@ -247,9 +298,12 @@ function aiApiDetail(e: unknown): string | null {
   if (!(e instanceof Anthropic.APIError)) return null;
   const fromProp = (e as { apiMessage?: unknown }).apiMessage;
   if (typeof fromProp === "string" && fromProp.trim()) return fromProp.trim();
+  if (typeof e.error === "string" && e.error.trim()) return e.error.trim();
   const body = e.error as { error?: { message?: unknown }; message?: unknown } | undefined;
   const nested = body?.error?.message ?? body?.message;
   if (typeof nested === "string" && nested.trim()) return nested.trim();
+  const stripped = e.message.replace(/^\d{3}\s+/, "").trim();
+  if (stripped && stripped !== "status code (no body)") return stripped;
   return null;
 }
 

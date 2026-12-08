@@ -3,7 +3,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 import { FactsExtractionSchema, normalizeExtractedFacts, ReviewSchema } from "./ai-schemas";
-import { aiErrorMessage, AiUnavailableError } from "./server/ai";
+import { aiErrorMessage, AiUnavailableError, extractJsonFromText } from "./server/ai";
 
 describe("Anthropic Structured Output schemas", () => {
   it("keeps FactsExtractionSchema well under Anthropic's 16-union-parameter limit", () => {
@@ -105,9 +105,22 @@ describe("aiErrorMessage", () => {
     expect(aiErrorMessage(err)).toContain("no credits");
   });
 
+  it("falls back to raw message text if APIError body is non-JSON", () => {
+    const err = new Anthropic.BadRequestError(400, undefined, "Bad request payload", new Headers());
+    expect(aiErrorMessage(err)).toBe("AI service error (400): Bad request payload");
+  });
+
   it("handles AuthenticationError, RateLimitError, and AiUnavailableError", () => {
     expect(aiErrorMessage(new AiUnavailableError("No ANTHROPIC_API_KEY configured"))).toBe("No ANTHROPIC_API_KEY configured");
     expect(aiErrorMessage(new Anthropic.AuthenticationError(401, { error: { message: "invalid x-api-key" } }, undefined, new Headers()))).toContain("API key was rejected");
     expect(aiErrorMessage(new Anthropic.RateLimitError(429, { error: { message: "rate limit" } }, undefined, new Headers()))).toContain("rate limit");
+  });
+});
+
+describe("extractJsonFromText", () => {
+  it("parses raw JSON, fenced JSON, and JSON surrounded by prose", () => {
+    expect(extractJsonFromText('{"a":1}')).toEqual({ a: 1 });
+    expect(extractJsonFromText("```json\n{\"a\":2}\n```")).toEqual({ a: 2 });
+    expect(extractJsonFromText("Here is the JSON:\n{\"a\":3}\nThanks!")).toEqual({ a: 3 });
   });
 });

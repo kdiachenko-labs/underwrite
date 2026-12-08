@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { hasAiKey } from "@/lib/server/env";
+import { aiModel, hasAiKey } from "@/lib/server/env";
 import { createSupabaseServerClient, isSupabaseConfigured } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
@@ -26,10 +26,12 @@ export async function GET() {
   return NextResponse.json({
     ok: true,
     edition: "vercel-supabase",
+    commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
     supabase: supabaseOk,
     schemaReady,
     schemaError,
     ai: hasAiKey(),
+    models: { default: aiModel(), extract: aiModel("extract") },
     inviteOnly: Boolean(process.env.UNDERWRITE_INVITE_CODE?.trim()),
   });
 }
