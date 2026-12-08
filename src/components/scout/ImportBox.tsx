@@ -56,7 +56,7 @@ export function ImportBox() {
       />
       <div className="mt-2 flex items-center gap-3">
         <button className="btn-primary" disabled={busy || text.trim().length < 20} onClick={submit}>{busy ? "Reading…" : "Import"}</button>
-        <span className="text-xs text-slate-500">Up to 50 at a time. Everything stays on this computer.</span>
+        <span className="text-xs text-slate-500">Up to 50 at a time. Everything stays private to your account.</span>
       </div>
       {msg && <p className="mt-2 text-sm text-slate-700">{msg}</p>}
       {rows.length > 0 && (

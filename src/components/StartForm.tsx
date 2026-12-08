@@ -49,7 +49,7 @@ export function StartForm({ base, name: initialName, firstRun }: { base: BuyBox;
         {firstRun && <div className="text-sm font-medium text-brand-700">Welcome to Underwrite</div>}
         <h1 className="mt-1 text-2xl font-semibold tracking-tight">What business are you looking for?</h1>
         <p className="mt-1 text-slate-600">
-          {firstRun ? "Underwrite helps you find a small business to buy and take it from first look to closing. It runs on your computer: no account, and your data stays in a local file. " : ""}
+          {firstRun ? "Underwrite helps you find a small business to buy and take it from first look to closing. Your buy box, listings and deals stay private to your account. " : ""}
           Three questions set your buy box. Every deal you add is then sorted into <strong>worth a look</strong>, <strong>close</strong> and <strong>not for you</strong>. You can change any of it later.
         </p>
       </div>

@@ -53,7 +53,7 @@ export const SOURCES: ScoutSource[] = [
     id: "broker_inbox", name: "Broker emails", category: "inbox", market: "on", access: "forwarding",
     coverage: "Any broker or intermediary that emails you teasers, CIM invitations or new-listing blasts.",
     howItWorks: "Paste the emails into Find deals → Add listings. Underwrite extracts price, SDE, location and terms from each one.",
-    compliance: "You received these emails yourself, so reading them is fine. Everything stays on your computer; check an NDA before sharing a CIM with anyone else.",
+    compliance: "You received these emails yourself, so reading them is fine. Everything stays private to your account; check an NDA before sharing a CIM with anyone else.",
     cost: "Included", exclusivity: 2, defaultOn: true,
   },
   {
