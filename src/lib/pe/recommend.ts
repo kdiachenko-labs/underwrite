@@ -1,7 +1,9 @@
 // PE suggestions: what to offer, how to structure it, what to check first,
 // and how the business could be worth more. All numbers computed here.
 
+import { benchmarkFor } from "../config/benchmarks";
 import { SBA_RULES } from "../config/sba";
+import { sizePremium } from "../engine/analyze";
 import { maxPriceForDscr } from "../engine/financing";
 import { fmtMoney } from "../format";
 import type { Analysis, DealFacts, Structure } from "../types";
@@ -78,11 +80,14 @@ export function recommend(f: DealFacts, a: Analysis, q: QoeResult, lbo: LboResul
   let opening: number | null = null;
   let walk: number | null = null;
   if (sde != null && ask) {
-    const careful = maxPriceForDscr(s, sde, f.revenue, PE.comfortDscr);
-    const lender = maxPriceForDscr(s, sde, f.revenue, SBA_RULES.dscrLenderTarget);
+    // Use QoE's underwritable EBITDA (so a lower stated EBITDA caps lender debt capacity consistently with LBO/Stress).
+    const dscrSde = q.underwritableEbitda != null ? q.underwritableEbitda + s.ownerSalary : sde;
+    const careful = dscrSde > s.ownerSalary ? maxPriceForDscr(s, dscrSde, f.revenue, PE.comfortDscr) : 0;
+    const lender = dscrSde > s.ownerSalary ? maxPriceForDscr(s, dscrSde, f.revenue, SBA_RULES.dscrLenderTarget) : 0;
     const irrGood = priceForIrr(f, s, q, PE.targetIrr);
     const irrFloor = priceForIrr(f, s, q, PE.minIrr);
     const fair = round5k(sde * mm);
+    const highMult = benchmarkFor(f.industry).sdeMultiple.high + sizePremium(sde);
     anchors.push(
       { label: "Industry median price", price: fair, why: `${mm.toFixed(1)}x the adjusted cash flow of ${money(sde)}` },
       { label: `Careful debt coverage (${PE.comfortDscr}x)`, price: careful, why: "Room for a bad year after the loan payments" },
@@ -90,13 +95,16 @@ export function recommend(f: DealFacts, a: Analysis, q: QoeResult, lbo: LboResul
       { label: "Lender's limit (1.25x)", price: lender, why: "Above this the SBA loan usually won't approve at this structure" },
       { label: `${Math.round(PE.minIrr * 100)}% return floor`, price: irrFloor, why: "Below this return, an index fund is close for far less work" },
     );
-    const open = [fair, careful, irrGood].filter((x): x is number => x != null && x > 0);
-    const walkC = [lender, irrFloor, round5k(sde * (a.valuation.benchmark.high))].filter((x): x is number => x != null && x > 0);
-    walk = walkC.length ? Math.min(...walkC) : null;
-    opening = open.length ? Math.min(...open) : null;
-    if (opening != null && walk != null) opening = Math.min(opening, walk);
-    if (opening != null && opening >= ask) opening = round5k(ask * 0.95);
-    if (walk != null && walk > ask) walk = ask;
+    const unbankable = lender === 0 || (q.underwritableEbitda != null && q.underwritableEbitda <= 0);
+    if (!unbankable) {
+      const open = [fair, careful, irrGood].filter((x): x is number => x != null && x > 0);
+      const walkC = [lender, irrFloor, round5k(sde * highMult)].filter((x): x is number => x != null && x > 0);
+      walk = walkC.length ? Math.min(...walkC) : null;
+      opening = open.length ? Math.min(...open) : null;
+      if (opening != null && walk != null) opening = Math.min(opening, walk);
+      if (opening != null && opening >= ask) opening = round5k(ask * 0.95);
+      if (walk != null && walk > ask) walk = ask;
+    }
   }
 
   const structure: Term[] = [];

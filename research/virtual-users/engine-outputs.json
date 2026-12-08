@@ -740,7 +740,7 @@
       "PASS Industry: Car wash is one of your target industries.",
       "PASS Location: Tacoma, WA is in your target area.",
       "PASS Owner role: Compatible with a semi-absentee owner.",
-      "FAIL SBA financeable: You're not SBA-eligible (100% U.S.-citizen ownership required since March 2026). Numbers below assume SBA terms only for comparison — plan on conventional bank debt, more seller financing or a U.S.-citizen co-owner structure reviewed by counsel."
+      "FAIL SBA financeable: You're not SBA-eligible (100% U.S.-citizen ownership required since March 2026). The model assumes SBA terms for comparison only — plan on conventional bank debt, more seller financing or a U.S.-citizen co-owner structure reviewed by counsel."
     ],
     "multiple": 3.6538461538461537,
     "benchmark": {

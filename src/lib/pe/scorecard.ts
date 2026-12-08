@@ -91,9 +91,14 @@ export function decide(a: Analysis, card: Scorecard, lbo: LboResult | null, walk
   }
   const critical = a.flags.filter((f) => f.severity === "critical");
   critical.forEach((c) => why.push(c.title));
+  const notSbaEligible = a.flags.some((f) => f.title === "Not SBA-eligible");
   const d1 = lbo.years[0].dscr ?? 0;
   const worksAtAsk = d1 >= 1.25 && (lbo.irr ?? -1) >= PE.minIrr;
   if (critical.length || card.grade === "F") return { decision: "pass", why: why.length ? why : [`Scorecard ${card.overall}/5`] };
+  if (notSbaEligible) {
+    if (walkAway != null && walkAway < ask * 0.7) return { decision: "pass", why: [`Only works below $${Math.round(walkAway / 1000)}k: more than 30% under the $${Math.round(ask / 1000)}k ask`] };
+    return { decision: "risky", why: ["Not SBA-eligible: numbers assume SBA 10%-down terms for comparison only", `Grade ${card.grade} (${card.overall}/5) on SBA assumptions`] };
+  }
   if (worksAtAsk && (card.grade === "A" || card.grade === "B")) return { decision: "good", why: [`Grade ${card.grade} (${card.overall}/5)`, `Pays its loans ${d1.toFixed(2)}x`, `${Math.round(lbo.irr! * 100)}% a year on your cash`] };
   if (walkAway != null && walkAway < ask && walkAway >= ask * 0.7 && card.grade !== "D") return { decision: "good_at_lower_price", why: [`Works up to about $${Math.round(walkAway / 1000)}k, vs $${Math.round(ask / 1000)}k asked`, `Grade ${card.grade} (${card.overall}/5)`] };
   if (walkAway != null && walkAway < ask * 0.7) return { decision: "pass", why: [`Only works below $${Math.round(walkAway / 1000)}k: more than 30% under the $${Math.round(ask / 1000)}k ask`] };

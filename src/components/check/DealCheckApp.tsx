@@ -171,10 +171,10 @@ export function DealCheckApp({ example, aiOn, defaultCash }: { example: string; 
             {c.pe.lbo && (
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
                 {[
-                  ["Asking", money(c.suggestions.ask)],
+                  [c.priceEstimated ? "Asking (est.)" : "Asking", money(c.suggestions.ask)],
                   ["Open at", money(c.suggestions.openingOffer)],
                   ["Walk away above", money(c.suggestions.walkAway)],
-                  ["Return on your cash", `${pct(c.pe.lbo.irr)} a year`],
+                  ["Return on your cash", c.pe.lbo.irr != null ? `${pct(c.pe.lbo.irr)} a year` : "Loses money"],
                   ["Pays its loans", fmtX(c.pe.lbo.years[0].dscr)],
                 ].map(([k, v]) => (<div key={k} className="rounded-lg bg-white/70 px-3 py-2"><div className="text-[11px] opacity-70">{k}</div><div className="num text-lg font-semibold">{v}</div></div>))}
               </div>
@@ -212,7 +212,13 @@ export function DealCheckApp({ example, aiOn, defaultCash }: { example: string; 
               ["Seller note", money(c.numbers.financing.sellerNote)],
               ["SBA loan", `${money(c.numbers.financing.sbaLoan)} at ${fmtPct(c.numbers.financing.sbaRate, 2)}, ${c.numbers.structure.sbaYears} years`],
               ["Loan payments", `${money(c.numbers.financing.annualDebtService)} a year`],
-              ["Pays its loans (DSCR)", `${fmtX(c.numbers.financing.dscr)} after paying ${money(c.numbers.structure.ownerSalary)} a year to run it · lenders want 1.25x`],
+              [
+                "Pays its loans (DSCR)",
+                `${fmtX(c.numbers.financing.dscr)} after paying ${money(c.numbers.structure.ownerSalary)} a year to run it · lenders want 1.25x` +
+                  (c.pe.lbo?.years[0].dscr != null && c.numbers.financing.dscr != null && Math.abs(c.pe.lbo.years[0].dscr - c.numbers.financing.dscr) >= 0.05
+                    ? ` (Step 3 uses ${fmtX(c.pe.lbo.years[0].dscr)} after earnings adjustments)`
+                    : ""),
+              ],
               ["Price vs industry", c.numbers.valuation.sdeMultiple ? `${fmtX(c.numbers.valuation.sdeMultiple)} cash flow vs ${fmtX(c.numbers.valuation.benchmark.low)}–${fmtX(c.numbers.valuation.benchmark.high)} typical` : "—"],
             ]} />
             {c.numbers.flags.length > 0 && (
@@ -241,7 +247,15 @@ export function DealCheckApp({ example, aiOn, defaultCash }: { example: string; 
                   ["Haircut", c.pe.qoe.haircutPct ? `${c.pe.qoe.haircutPct}%` : "none"],
                   ["Cash flow we underwrite", money(c.pe.qoe.underwritableSde)],
                   ["Pay for whoever runs it (you or a manager)", money(c.pe.qoe.managerCost)],
-                  ["EBITDA after the manager", money(c.pe.qoe.underwritableEbitda)],
+                  [
+                    "EBITDA after the manager",
+                    c.pe.qoe.reportedEbitda != null &&
+                    c.pe.qoe.underwritableSde != null &&
+                    c.pe.qoe.underwritableEbitda != null &&
+                    c.pe.qoe.underwritableEbitda < c.pe.qoe.underwritableSde - c.pe.qoe.managerCost
+                      ? `${money(c.pe.qoe.underwritableEbitda)} (capped at stated EBITDA)`
+                      : money(c.pe.qoe.underwritableEbitda),
+                  ],
                 ]} />
                 {c.pe.qoe.haircutReasons.map((r) => <p key={r} className="mt-1 text-xs text-slate-600">· {r}</p>)}
               </div>
@@ -267,7 +281,10 @@ export function DealCheckApp({ example, aiOn, defaultCash }: { example: string; 
                   </table>
                 </div>
                 <p className="mt-2 text-xs text-slate-600">
-                  Put in {money(c.pe.lbo.equity)}; sell in year 5 for about {money(c.pe.lbo.exitValue)} ({c.pe.lbo.exitSdeMultiple.toFixed(1)}x, no higher than today). You get back {c.pe.lbo.moic?.toFixed(1)}x your money, {pct(c.pe.lbo.irr)} a year. Returns look high because the bank lends about 80% of the price: that leverage is also the risk.
+                  Put in {money(c.pe.lbo.equity)}; sell in year 5 for about {money(c.pe.lbo.exitValue)} ({c.pe.lbo.exitSdeMultiple.toFixed(1)}x, no higher than today).{" "}
+                  {c.pe.lbo.irr == null || c.pe.lbo.irr < 0 || (c.pe.lbo.moic ?? 0) < 1
+                    ? "At this price and cash flow, the deal loses money over 5 years — leverage works against you when cash flow doesn't cover the debt."
+                    : `You get back ${c.pe.lbo.moic?.toFixed(1)}x your money, ${pct(c.pe.lbo.irr)} a year.${c.pe.lbo.irr >= 0.25 ? " Returns look high because the bank lends about 80% of the price: that leverage is also the risk." : ""}`}
                 </p>
               </div>
             )}
@@ -277,7 +294,11 @@ export function DealCheckApp({ example, aiOn, defaultCash }: { example: string; 
             {c.suggestions.anchors.length > 0 && (
               <div>
                 <div className="section-title">What to offer</div>
-                <p className="mt-1 text-sm">Open around <strong>{money(c.suggestions.openingOffer)}</strong>. Walk away above <strong>{money(c.suggestions.walkAway)}</strong>. Asking: {money(c.suggestions.ask)}.</p>
+                {c.suggestions.openingOffer != null && c.suggestions.walkAway != null ? (
+                  <p className="mt-1 text-sm">Open around <strong>{money(c.suggestions.openingOffer)}</strong>. Walk away above <strong>{money(c.suggestions.walkAway)}</strong>. Asking: {money(c.suggestions.ask)}.</p>
+                ) : (
+                  <p className="mt-1 text-sm">No bankable offer price at this cash flow — after paying someone to run it, earnings don&apos;t cover debt. Asking: {money(c.suggestions.ask)}.</p>
+                )}
                 <ul className="mt-2 space-y-1 text-xs text-slate-600">{c.suggestions.anchors.map((a) => <li key={a.label} className="flex justify-between gap-3"><span>{a.label} <span className="text-slate-400">· {a.why}</span></span><span className="num shrink-0 font-medium text-slate-900">{money(a.price)}</span></li>)}</ul>
               </div>
             )}

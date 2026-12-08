@@ -133,7 +133,7 @@ export function heuristicExtract(text: string, sourceUrl: string | null): DealFa
         ? "part_time"
         : /owner involvement:?\s*absentee/i.test(t)
           ? "absentee"
-          : /semi-absentee|semi absentee|\b(gm|general manager|manager|management|director|administrator) (is )?in place|owner (works )?~?\d{1,2} ?(hrs|hours)/i.test(t)
+          : /semi-absentee|semi absentee|\b(gm|general manager|manager|management|director|administrator) (is )?in place|owner (works )?~?\d{1,2} ?(hrs|hours)|(?:owner|seller)[^.]{0,60}part[- ]time|part[- ]time (?:owner|seller)/i.test(t)
       ? "part_time"
       : /absentee/i.test(t)
         ? "absentee"

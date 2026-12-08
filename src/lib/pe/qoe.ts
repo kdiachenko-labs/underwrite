@@ -43,10 +43,13 @@ const KEY_FACTS: [keyof DealFacts, string][] = [
   ["recurringRevenue", "recurring revenue"],
 ];
 
-export function completeness(f: DealFacts) {
+export function completeness(f: DealFacts, opts?: { sdeSynthesized?: boolean }) {
   const have: string[] = [];
   const missing: string[] = [];
-  for (const [k, label] of KEY_FACTS) (f[k] == null || f[k] === "" ? missing : have).push(label);
+  for (const [k, label] of KEY_FACTS) {
+    const absent = (k === "sde" && opts?.sdeSynthesized) || f[k] == null || f[k] === "";
+    (absent ? missing : have).push(label);
+  }
   if (f.revenueTrend === "unknown") missing.push("revenue trend");
   else have.push("revenue trend");
   if (f.ownerInvolvement === "unknown") missing.push("owner's role");
@@ -55,7 +58,7 @@ export function completeness(f: DealFacts) {
 }
 
 /** `runCost`: what running the business costs a year; the buyer's own salary when we know it, else an industry manager. */
-export function assessQoe(f: DealFacts, runCost?: number): QoeResult {
+export function assessQoe(f: DealFacts, runCost?: number, opts?: { sdeSynthesized?: boolean }): QoeResult {
   const mc = runCost != null && runCost > 0 ? runCost : managerCost(f);
   const b = benchmarkFor(f.industry);
   const sde = f.sde != null && f.sde > 0 ? f.sde : null;
@@ -95,8 +98,8 @@ export function assessQoe(f: DealFacts, runCost?: number): QoeResult {
   if (f.revenueTrend === "growing") { score += 0.5; notes.push({ tone: "plus", text: "Revenue is growing." }); }
   if (f.revenueTrend === "declining") { score -= 1; notes.push({ tone: "minus", text: "Revenue is declining." }); }
   if (f.customerConcentrationPct != null && f.customerConcentrationPct > 25) { score -= 1; notes.push({ tone: "minus", text: `${f.customerConcentrationPct}% of revenue from the top customer(s): losing one hurts.` }); }
-  if (f.ebitda != null) { score += 0.25; notes.push({ tone: "neutral", text: "EBITDA is stated as well as SDE, so the add-backs can be seen." }); }
-  const comp = completeness(f);
+  if (f.ebitda != null && !opts?.sdeSynthesized) { score += 0.25; notes.push({ tone: "neutral", text: "EBITDA is stated as well as SDE, so the add-backs can be seen." }); }
+  const comp = completeness(f, opts);
   if (comp.pct < 50) { score -= 0.5; notes.push({ tone: "minus", text: `Only ${comp.pct}% of the key facts are in the listing.` }); }
   if (sde != null && normalizedEbitda != null && normalizedEbitda <= 0) notes.push({ tone: "minus", text: `After paying a manager (${fmtMoney(mc, { compact: true })} with payroll costs), nothing is left: this is a job, not an investment.` });
 

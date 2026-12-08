@@ -43,7 +43,8 @@ export async function POST(req: Request) {
   }
   const setUp = await isSetUp();
   const bb = setUp ? await getBuyBox() : null;
-  if (bb) input.buyBox = bb;
+  const effectiveBb = bb && input.cash ? { ...bb, liquidCash: input.cash + bb.personalReserve } : bb;
+  if (effectiveBb) input.buyBox = effectiveBb;
   const r = await checkDeal(input);
   if (!r.ok) return NextResponse.json({ error: r.error, hint: r.hint }, { status: 422 });
   const sourceUrl = r.read.source === "url" ? (input.text ?? "").trim() : null;
@@ -51,8 +52,8 @@ export async function POST(req: Request) {
     rememberCheck({ facts: r.check.facts, text: r.text.slice(0, 100_000), sourceUrl, extraction: r.read.extraction }),
     listDeals(),
   ]);
-  // How it fits your buy box, and whether it's already in your pipeline.
-  const a = bb ? analyzeDeal(r.check.facts, bb) : null;
+  // How it fits your buy box (using the cash entered on this check), and whether it's already in your pipeline.
+  const a = effectiveBb ? analyzeDeal(r.check.facts, effectiveBb) : null;
   const t = r.check.facts.title.trim().toLowerCase();
   const existing = deals.find((d) => (sourceUrl && d.sourceUrl === sourceUrl) || (d.facts.title.trim().toLowerCase() === t && d.facts.askingPrice === r.check.facts.askingPrice)) ?? null;
   return NextResponse.json({

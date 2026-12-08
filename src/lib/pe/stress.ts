@@ -32,8 +32,10 @@ export function runStress(f: DealFacts, s: Structure, fin: FinancingResult, q: Q
   const ebitda0 = q.underwritableEbitda ?? sde - q.managerCost;
   const ds0 = fin.annualDebtService;
   const rev = f.revenue != null && f.sde ? f.revenue * (sde / f.sde) : null;
+  // Contribution margin can never be lower than the business's own EBITDA margin (losing 100% of revenue loses >= 100% of EBITDA).
+  const cm = rev != null && rev > 0 ? Math.min(1, Math.max(PE.contributionMargin, ebitda0 / rev)) : PE.contributionMargin;
   /** Profit lost when revenue falls by `pct`. */
-  const lost = (pct: number) => (rev != null ? rev * pct * PE.contributionMargin : sde * pct * PE.operatingLeverage);
+  const lost = (pct: number) => (rev != null ? rev * pct * cm : sde * pct * PE.operatingLeverage);
   const mk = (name: string, what: string, ebitda: number, ds = ds0): StressCase => {
     const dscr = ds > 0 ? ebitda / ds : null;
     return { name, what, ebitda, debtService: ds, dscr, cashAfterDebt: ebitda - ds, result: resultFor(dscr) };
@@ -53,6 +55,7 @@ export function runStress(f: DealFacts, s: Structure, fin: FinancingResult, q: Q
 
   const room = ebitda0 - ds0; // profit that can disappear before DSCR = 1.0
   const breakevenCashFlowDrop = sde > 0 ? Math.max(0, room) / sde : null;
-  const breakevenRevenueDrop = rev != null && rev > 0 ? Math.max(0, room) / (rev * PE.contributionMargin) : breakevenCashFlowDrop != null ? breakevenCashFlowDrop / PE.operatingLeverage : null;
+  const rawRevDrop = rev != null && rev > 0 ? Math.max(0, room) / (rev * cm) : breakevenCashFlowDrop != null ? breakevenCashFlowDrop / PE.operatingLeverage : null;
+  const breakevenRevenueDrop = rawRevDrop != null ? Math.min(1, rawRevDrop) : null;
   return { cases, breakevenRevenueDrop, breakevenCashFlowDrop };
 }

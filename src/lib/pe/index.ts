@@ -138,13 +138,16 @@ export function rulesMemo(c: Omit<DealCheck, "memo">, questions: string[]): PeMe
 }
 
 /** Listings often give EBITDA but no SDE, or no price at all. Fill what a PE analyst would, and say so. */
-export function normalizeFacts(input: DealFacts): { facts: DealFacts; adjustments: string[]; priceEstimated: boolean } {
+export function normalizeFacts(input: DealFacts, runCost?: number): { facts: DealFacts; adjustments: string[]; priceEstimated: boolean; sdeSynthesized: boolean } {
   let f = input;
   const adjustments: string[] = [];
+  let sdeSynthesized = false;
   if (f.sde == null && f.ebitda != null && f.ebitda > 0) {
-    const mc = managerCost(f);
+    const mc = runCost != null && runCost > 0 ? runCost : managerCost(f);
     f = { ...f, sde: f.ebitda + mc };
-    adjustments.push(`No SDE stated: used EBITDA plus a manager's cost (${m(f.ebitda)} + ${m(mc)} = ${m(f.sde)}).`);
+    sdeSynthesized = true;
+    const costLabel = runCost != null && runCost > 0 ? "your salary" : "a manager's cost";
+    adjustments.push(`No SDE stated: used EBITDA plus ${costLabel} (${m(f.ebitda)} + ${m(mc)} = ${m(f.sde)}).`);
   }
   let priceEstimated = false;
   if (f.askingPrice == null && f.sde != null && f.sde > 0) {
@@ -153,14 +156,14 @@ export function normalizeFacts(input: DealFacts): { facts: DealFacts; adjustment
     priceEstimated = true;
     adjustments.push(`No asking price: modelled at the industry median, ${m(p)}. Use the offer range as the answer.`);
   }
-  return { facts: f, adjustments, priceEstimated };
+  return { facts: f, adjustments, priceEstimated, sdeSynthesized };
 }
 
 export function runDealCheck(input: DealFacts, o: DealCheckOptions = {}): DealCheck {
-  const { facts, adjustments, priceEstimated } = normalizeFacts(input);
+  const { facts, adjustments, priceEstimated, sdeSynthesized } = normalizeFacts(input, o.buyBox?.ownerSalary);
   const bb = o.buyBox ?? neutralBuyBox(facts, o);
   const numbers = analyzeDeal(facts, bb);
-  const qoe = assessQoe(facts, o.buyBox ? bb.ownerSalary : undefined);
+  const qoe = assessQoe(facts, o.buyBox ? bb.ownerSalary : undefined, { sdeSynthesized });
   const lbo = runLbo(facts, numbers.structure, numbers.financing, qoe);
   const stress = runStress(facts, numbers.structure, numbers.financing, qoe);
   const card = scorecard(facts, numbers, qoe, lbo, stress);

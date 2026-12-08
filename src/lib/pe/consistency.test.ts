@@ -119,6 +119,7 @@ describe("reading the listing", () => {
     expect(ownerHours("Open 60 hours a week.")).toBeNull();
     expect(heuristicExtract("Pool company. Asking $875,000. Cash flow $248,000. Owner handles sales, about 30 hours a week.", null).ownerInvolvement).toBe("part_time");
     expect(heuristicExtract("Pool company. Asking $875,000. Cash flow $248,000. Owner works 55 hours a week.", null).ownerInvolvement).toBe("full_time");
+    expect(heuristicExtract("E-commerce brand. Asking $800,000. EBITDA $522,000. Owner works part-time.", null).ownerInvolvement).toBe("part_time");
   });
 
   it("drafts say regions, not nine state codes", () => {
@@ -126,5 +127,84 @@ describe("reading the listing", () => {
     expect(whereLooking(["FL", "GA", "AL", "SC", "NC", "TN", "MS", "KY", "VA", "TX", "OK", "LA", "AR"])).toBe("the Southeast or Texas and the South Central states");
     expect(whereLooking(["TX", "FL"])).toBe("TX or FL");
     expect(whereLooking([])).toBe("the US");
+  });
+});
+
+describe("Deal Checker logic invariants", () => {
+  it("EBITDA-only listing uses buyer salary to synthesize SDE and does not count SDE as stated", () => {
+    const ecom = completeFacts({
+      title: "Scottsdale E-commerce Brand",
+      industry: "ecommerce",
+      city: "Scottsdale",
+      state: "AZ",
+      askingPrice: 800_000,
+      revenue: 1_040_000,
+      sde: null,
+      ebitda: 522_000,
+      yearEstablished: 2023,
+      employees: 6,
+      ownerInvolvement: "part_time",
+      revenueTrend: "growing",
+      recurringRevenue: true,
+    });
+    const c = runDealCheck(ecom, { buyBox: { ...buyer, ownerSalary: 100_000 } });
+    expect(c.facts.sde).toBe(622_000);
+    expect(c.numbers.financing.adjustedCashFlow).toBe(522_000);
+    expect(c.pe.qoe.completeness.missing).toContain("cash flow (SDE)");
+    expect(c.pe.qoe.notes.some((n) => n.text.includes("as well as SDE"))).toBe(false);
+    // High-margin stress test cannot allow a 99% revenue drop when DSCR is ~3.6x.
+    expect(c.pe.stress!.breakevenRevenueDrop!).toBeLessThan(0.8);
+  });
+
+  it("never suggests an offer price when earnings after operator pay are zero or negative", () => {
+    const job = completeFacts({
+      title: "Small Dry Cleaner",
+      industry: "laundromat",
+      city: "Dallas",
+      state: "TX",
+      askingPrice: 250_000,
+      revenue: 380_000,
+      sde: 90_000,
+      yearEstablished: 2015,
+      employees: 3,
+      ownerInvolvement: "full_time",
+      revenueTrend: "stable",
+    });
+    const c = runDealCheck(job, { buyBox: { ...buyer, ownerSalary: 100_000 } });
+    expect(c.decision).toBe("pass");
+    expect(c.suggestions.openingOffer).toBeNull();
+    expect(c.suggestions.walkAway).toBeNull();
+    expect(c.numbers.flags.some((f) => f.title === "Unusually cheap")).toBe(false);
+  });
+
+  it("caps Step 4 lender limit using QoE underwritable EBITDA when stated EBITDA is far below SDE", () => {
+    const hvac = completeFacts({
+      title: "Commercial HVAC",
+      industry: "hvac_plumbing",
+      city: "Austin",
+      state: "TX",
+      askingPrice: 1_200_000,
+      revenue: 2_000_000,
+      sde: 400_000,
+      ebitda: 180_000,
+      yearEstablished: 2010,
+      employees: 12,
+      ownerInvolvement: "full_time",
+      revenueTrend: "stable",
+    });
+    const c = runDealCheck(hvac, { buyBox: { ...buyer, ownerSalary: 100_000 } });
+    const lender = c.suggestions.anchors.find((a) => a.label.includes("1.25x"))!.price!;
+    // Year-1 DSCR at $1.2M is < 1.0x, so lender's 1.25x ceiling MUST be well below $1.2M.
+    expect(c.pe.lbo!.years[0].dscr!).toBeLessThan(1.0);
+    expect(lender).toBeLessThan(1_000_000);
+    expect(c.suggestions.walkAway!).toBeLessThanOrEqual(lender);
+  });
+
+  it("downgrades non-SBA-eligible deals from green 'good' to 'risky'", () => {
+    const cheapPool = { ...pool, askingPrice: 650_000 };
+    expect(runDealCheck(cheapPool, { buyBox: { ...buyer, sbaEligible: true } }).decision).toBe("good");
+    const c = runDealCheck(cheapPool, { buyBox: { ...buyer, sbaEligible: false } });
+    expect(c.decision).toBe("risky");
+    expect(c.decisionWhy[0]).toContain("Not SBA-eligible");
   });
 });

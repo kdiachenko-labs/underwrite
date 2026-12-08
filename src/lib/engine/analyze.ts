@@ -141,7 +141,7 @@ export function scoreFit(
   // 7. Financeability
   const target = comfortDscr(buyBox);
   if (buyBox.sbaEligible === false) {
-    checks.push({ key: "dscr", label: "SBA financeable", status: "fail", detail: "You're not SBA-eligible (100% U.S.-citizen ownership required since March 2026). Numbers below assume SBA terms only for comparison — plan on conventional bank debt, more seller financing or a U.S.-citizen co-owner structure reviewed by counsel.", weight: 20 });
+    checks.push({ key: "dscr", label: "SBA financeable", status: "fail", detail: "You're not SBA-eligible (100% U.S.-citizen ownership required since March 2026). The model assumes SBA terms for comparison only — plan on conventional bank debt, more seller financing or a U.S.-citizen co-owner structure reviewed by counsel.", weight: 20 });
   } else if (fin.dscr == null) {
     checks.push({ key: "dscr", label: "SBA financeable", status: "unknown", detail: "Can't compute debt coverage without price and cash flow.", weight: 20 });
   } else if (fin.dscr >= target) {
@@ -195,7 +195,7 @@ export function ruleFlags(
     add("high", "Priced above market", `${fmtX(val.sdeMultiple)} SDE vs a typical ${fmtX(val.benchmark.low)}–${fmtX(val.benchmark.high)} for ${val.industryLabel}. Fair range on stated SDE: ${fmtMoney(val.fairPriceLow)}–${fmtMoney(val.fairPriceHigh)}.`);
   else if (val.sdeMultiple != null && val.sdeMultiple > val.benchmark.median * 1.1)
     add("medium", "Upper end of the price range", `${fmtX(val.sdeMultiple)} SDE is above the ~${fmtX(val.benchmark.median)} median for ${val.industryLabel}.`);
-  else if (val.position === "below")
+  else if (val.position === "below" && (fin.dscr == null || fin.dscr >= SBA_RULES.dscrCantPay))
     add("medium", "Unusually cheap", `${val.sdeMultiple != null ? fmtX(val.sdeMultiple) : ""} SDE is below the usual range. Cheap deals often hide declining revenue, a lease problem or inflated add-backs.`);
 
   if (val.sdeMargin != null && val.sdeMargin > val.typicalMargin.high + 10)
