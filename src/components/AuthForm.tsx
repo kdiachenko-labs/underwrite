@@ -20,13 +20,11 @@ export function AuthForm({ mode, configured, inviteRequired }: Props) {
   const [inviteCode, setInviteCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const [info, setInfo] = useState<string | null>(null);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
     setErr(null);
-    setInfo(null);
 
     try {
       if (mode === "signup") {
@@ -38,9 +36,6 @@ export function AuthForm({ mode, configured, inviteRequired }: Props) {
         const data = await res.json().catch(() => ({}));
         setBusy(false);
         if (!res.ok) return setErr(data.error ?? "Couldn't create your account.");
-        if (data.needsConfirmation) {
-          return setInfo("Account created! Check your email for the confirmation link, then sign in.");
-        }
         router.push("/start");
         router.refresh();
         return;
@@ -143,7 +138,6 @@ export function AuthForm({ mode, configured, inviteRequired }: Props) {
           )}
 
           {err && <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-900">{err}</p>}
-          {info && <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900">{info}</p>}
 
           <button type="submit" className="btn-brand w-full py-2.5" disabled={busy || !configured}>
             {busy ? (mode === "login" ? "Signing in…" : "Creating account…") : mode === "login" ? "Sign in" : "Create account"}

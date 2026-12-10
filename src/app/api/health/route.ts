@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { aiModel, hasAiKey } from "@/lib/server/env";
-import { createSupabaseServerClient, isSupabaseConfigured } from "@/lib/supabase/server";
+import { createSupabaseServerClient, isSupabaseConfigured, supabaseServiceKey } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -32,6 +32,7 @@ export async function GET() {
     schemaError,
     ai: hasAiKey(),
     models: { default: aiModel(), extract: aiModel("extract") },
+    instantSignupAdmin: Boolean(supabaseServiceKey()),
     inviteOnly: Boolean(process.env.UNDERWRITE_INVITE_CODE?.trim()),
   });
 }

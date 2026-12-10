@@ -14,7 +14,7 @@ This branch (`vercel-supabase`) is the hosted multi-user release candidate of Un
    - This creates all 9 tables, indexes, and strict per-user RLS policies (safe to re-run).
 3. Go to **Authentication -> Providers -> Email**:
    - Confirm **Email** is enabled.
-   - *(Optional, fastest for sharing with a friend)* Turn off **Confirm email** if you want immediate sign-in right after `/signup` without waiting for a confirmation email.
+   - Turn **OFF** **Confirm email** (so new users are signed in immediately after `/signup` with no confirmation email), **or** add `SUPABASE_SECRET_KEY` in Vercel to auto-confirm server-side.
 4. Go to **Project Settings -> API** and copy:
    - **Project URL** -> `NEXT_PUBLIC_SUPABASE_URL`
    - **anon / public key** -> `NEXT_PUBLIC_SUPABASE_ANON_KEY`
