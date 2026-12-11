@@ -92,15 +92,34 @@ export default async function SearchResults({ params }: { params: Promise<{ id: 
       </div>
 
       {nothingYet && (
-        <div className="card p-5">
-          <h2 className="font-semibold text-slate-900">No listings yet</h2>
-          <p className="mt-1 max-w-3xl text-sm text-slate-600">
-            Paste in the broker emails, marketplace alerts and newsletters you receive. Each business is checked against your buy box and lands in one of three piles: worth a look, close, or not for you.
-          </p>
-          <div className="mt-4"><ImportBox /></div>
-          <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-4 text-sm text-slate-600">
-            <SampleDataButton mode="load" />
-            <span>Or look around with fictional listings first.</span>
+        <div className="card space-y-5 p-5">
+          <div>
+            <h2 className="font-semibold text-slate-900">How this works (it&apos;s a deal screener, not a marketplace scraper)</h2>
+            <p className="mt-1 max-w-3xl text-sm text-slate-600">
+              Marketplaces like BizBuySell, BizQuest and LoopNet block automated scraping, so Underwrite doesn&apos;t search them directly. Instead, bring in the listings you already receive and Underwrite screens all of them at once against your buy box and SBA loan math.
+            </p>
+            <ol className="mt-3 grid gap-2.5 text-xs text-slate-600 sm:grid-cols-3">
+              <li className="rounded-lg bg-slate-50 p-3">
+                <div className="font-semibold text-slate-900">1. Grab listings you browse</div>
+                <p className="mt-0.5">Copy broker emails, saved-search alert emails (BizBuySell, BizQuest, LoopNet) or a CSV export.</p>
+              </li>
+              <li className="rounded-lg bg-slate-50 p-3">
+                <div className="font-semibold text-slate-900">2. Paste up to 50 below</div>
+                <p className="mt-0.5">Underwrite extracts the numbers, runs SBA financing and checks each one against your buy box.</p>
+              </li>
+              <li className="rounded-lg bg-slate-50 p-3">
+                <div className="font-semibold text-slate-900">3. Review 3 clear piles</div>
+                <p className="mt-0.5">Matches sort into <strong>Worth a look</strong>, <strong>Close</strong> (missed by 1 check) and <strong>Not for you</strong>.</p>
+              </li>
+            </ol>
+          </div>
+          <div><ImportBox /></div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 text-sm text-slate-600">
+            <div className="flex flex-wrap items-center gap-3">
+              <SampleDataButton mode="load" />
+              <span>Want to see how the piles look first? Load fictional sample listings (removable anytime).</span>
+            </div>
+            <Link href="/check" className="text-xs font-medium text-brand-700 hover:underline">Just checking one deal? Use Check a deal →</Link>
           </div>
         </div>
       )}

@@ -11,8 +11,9 @@ export function SampleDataButton({ mode, className }: { mode: "load" | "remove";
     setBusy(true);
     setErr(null);
     const r = await fetch("/api/sample-data", { method: mode === "load" ? "POST" : "DELETE" }).catch(() => null);
+    const data = r ? ((await r.json().catch(() => ({}))) as { error?: string }) : null;
     setBusy(false);
-    if (!r?.ok) return setErr("That didn't work. Is the app still running?");
+    if (!r?.ok) return setErr(data?.error ?? "Couldn't update sample data. Please try again.");
     router.refresh();
   };
   return (

@@ -4,6 +4,7 @@ import {
   looksLikeEmail, looksLikeOwnerList, ownerRowFacts, parseOwnerList, SAMPLE_INBOX, SAMPLE_OWNER_LIST, SAMPLE_OWNER_LIST_ID, sourceForKind, splitEmail,
   type EmailKind,
 } from "../scout/inbox";
+import { heuristicExtract } from "./heuristic";
 import { splitBulk } from "./ingest";
 import { createImport, deleteSampleImports } from "./scoutDb";
 import { extractForImport, MAX_IMPORT, splitImport } from "./scoutImport";
@@ -60,7 +61,10 @@ async function run(jobs: Job[], sample: boolean): Promise<EmailResult[]> {
         }
         continue;
       }
-      const { facts: raw, extraction } = await extractForImport(w.text);
+      // Built-in fictional sample emails parse instantaneously with rules (no wasted AI credits or serverless timeout).
+      const { facts: raw, extraction } = sample
+        ? { facts: heuristicExtract(w.text, null), extraction: "rules" as const }
+        : await extractForImport(w.text);
       let facts = raw;
       // Many newsletters quote EBITDA only. SDE is EBITDA plus one owner's pay, so using EBITDA as cash flow understates it: the safe side.
       if (facts.sde == null && facts.ebitda) {
