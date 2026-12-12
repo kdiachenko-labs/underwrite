@@ -65,6 +65,19 @@ export function DealCheckApp({ example, aiOn, defaultCash }: { example: string; 
   const fileRef = useRef<HTMLInputElement>(null);
   const top = useRef<HTMLDivElement>(null);
 
+  // Pick up a listing passed from Live Search ("Run Deal Check ->").
+  useEffect(() => {
+    try {
+      const prefill = window.sessionStorage.getItem("underwrite:prefill_check");
+      if (prefill) {
+        window.sessionStorage.removeItem("underwrite:prefill_check");
+        setText(prefill);
+      }
+    } catch {
+      // Ignore storage errors.
+    }
+  }, []);
+
   // One request runs all four steps; the stepper shows where it probably is.
   useEffect(() => {
     if (!busy) return;
